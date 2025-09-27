@@ -1,0 +1,25 @@
+/// @use-src 44:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/libraries/TakerTraitsLib.sol"
+object "TakerTraitsLib_44538" {
+    code {
+        {
+            /// @src 44:1300:5348  "library TakerTraitsLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("TakerTraitsLib_44538_deployed")
+            codecopy(_1, dataoffset("TakerTraitsLib_44538_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 44:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/libraries/TakerTraitsLib.sol"
+    object "TakerTraitsLib_44538_deployed" {
+        code {
+            {
+                /// @src 44:1300:5348  "library TakerTraitsLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212208929ecf95e0cfa8d40047a32bb2cd69cada5ff2b64e4a39f4df026972897279164736f6c63430008170033"
+    }
+}

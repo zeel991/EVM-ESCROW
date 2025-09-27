@@ -1,0 +1,25 @@
+/// @use-src 122:"dependencies/solidity-utils-1/contracts/libraries/RevertReasonForwarder.sol"
+object "RevertReasonForwarder_96721" {
+    code {
+        {
+            /// @src 122:201:1393  "library RevertReasonForwarder {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("RevertReasonForwarder_96721_deployed")
+            codecopy(_1, dataoffset("RevertReasonForwarder_96721_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 122:"dependencies/solidity-utils-1/contracts/libraries/RevertReasonForwarder.sol"
+    object "RevertReasonForwarder_96721_deployed" {
+        code {
+            {
+                /// @src 122:201:1393  "library RevertReasonForwarder {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212204d400ecaf24464576c989151951744a6703457e34641d73dc969119a55d77f6a64736f6c63430008170033"
+    }
+}

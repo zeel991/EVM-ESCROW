@@ -1,0 +1,263 @@
+/// @use-src 7:"dependencies/cross-chain-swap-1/contracts/MerkleStorageInvalidator.sol", 13:"dependencies/cross-chain-swap-1/contracts/interfaces/IMerkleStorageInvalidator.sol", 40:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/interfaces/ITakerInteraction.sol"
+object "MerkleStorageInvalidator_1643" {
+    code {
+        {
+            /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+            let _1 := memoryguard(0xa0)
+            if callvalue() { revert(0, 0) }
+            let programSize := datasize("MerkleStorageInvalidator_1643")
+            let argSize := sub(codesize(), programSize)
+            let newFreePtr := add(_1, and(add(argSize, 31), not(31)))
+            if or(gt(newFreePtr, sub(shl(64, 1), 1)), lt(newFreePtr, _1))
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ shl(224, 0x4e487b71))
+                mstore(4, 0x41)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 0x24)
+            }
+            mstore(64, newFreePtr)
+            codecopy(_1, programSize, argSize)
+            if slt(sub(add(_1, argSize), _1), 32)
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+            let value := mload(_1)
+            if iszero(eq(value, and(value, sub(shl(160, 1), 1))))
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 7:1493:1535  "_LIMIT_ORDER_PROTOCOL = limitOrderProtocol"
+            mstore(128, value)
+            /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+            let _2 := mload(64)
+            let _3 := datasize("MerkleStorageInvalidator_1643_deployed")
+            codecopy(_2, dataoffset("MerkleStorageInvalidator_1643_deployed"), _3)
+            setimmutable(_2, "1505", mload(/** @src 7:1493:1535  "_LIMIT_ORDER_PROTOCOL = limitOrderProtocol" */ 128))
+            /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+            return(_2, _3)
+        }
+    }
+    /// @use-src 7:"dependencies/cross-chain-swap-1/contracts/MerkleStorageInvalidator.sol", 41:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/libraries/ExtensionLib.sol", 43:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/libraries/OffsetsLib.sol", 109:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/Hashes.sol", 110:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/MerkleProof.sol"
+    object "MerkleStorageInvalidator_1643_deployed" {
+        code {
+            {
+                /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                let _1 := memoryguard(0x80)
+                let _2 := 64
+                mstore(_2, _1)
+                let _3 := 4
+                if iszero(lt(calldatasize(), _3))
+                {
+                    switch shr(224, calldataload(0))
+                    case 0xacf4ce5c {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        mstore(0, calldataload(_3))
+                        mstore(32, 0)
+                        let dataSlot := keccak256(0, _2)
+                        let _4 := sload(/** @src 7:1172:1231  "mapping(bytes32 key => ValidationData) public lastValidated" */ dataSlot)
+                        /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                        let _5 := sload(/** @src 7:1172:1231  "mapping(bytes32 key => ValidationData) public lastValidated" */ add(dataSlot, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 1))
+                        mstore(_1, _4)
+                        mstore(add(_1, 32), _5)
+                        return(_1, _2)
+                    }
+                    case 0xadf38ba1 {
+                        if callvalue() { revert(0, 0) }
+                        let _6 := add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc)
+                        if slt(_6, 480) { revert(0, 0) }
+                        if slt(_6, 256) { revert(0, 0) }
+                        let offset := calldataload(260)
+                        let _7 := 0xffffffffffffffff
+                        if gt(offset, _7) { revert(0, 0) }
+                        let value1, value2 := abi_decode_bytes_calldata(add(_3, offset), calldatasize())
+                        let value := calldataload(324)
+                        let _8 := 0xffffffffffffffffffffffffffffffffffffffff
+                        if iszero(eq(value, and(value, _8))) { revert(0, 0) }
+                        let offset_1 := calldataload(452)
+                        if gt(offset_1, _7) { revert(0, 0) }
+                        let value8, value9 := abi_decode_bytes_calldata(add(_3, offset_1), calldatasize())
+                        /// @src 7:1333:1420  "if (msg.sender != _LIMIT_ORDER_PROTOCOL) {..."
+                        if /** @src 7:1337:1372  "msg.sender != _LIMIT_ORDER_PROTOCOL" */ iszero(eq(/** @src 7:1337:1347  "msg.sender" */ caller(), /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ and(/** @src 7:1351:1372  "_LIMIT_ORDER_PROTOCOL" */ loadimmutable("1505"), /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ _8)))
+                        /// @src 7:1333:1420  "if (msg.sender != _LIMIT_ORDER_PROTOCOL) {..."
+                        {
+                            /// @src 7:1395:1409  "AccessDenied()"
+                            let _9 := /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ mload(_2)
+                            /// @src 7:1395:1409  "AccessDenied()"
+                            mstore(_9, 34673548213588684316933620132078856593082036727733237128428867751132662857728)
+                            revert(_9, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ _3)
+                        }
+                        /// @src 41:3857:3906  "_get(extension, DynamicField.PostInteractionData)"
+                        let expr_offset, expr_length := fun_get(value1, value2)
+                        /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                        let value_1 := calldataload(/** @src 7:2294:2481  "assembly (\"memory-safe\") {..." */ add(add(expr_offset, expr_length), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff60))
+                        /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                        let _10 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+                        /// @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)"
+                        let expr_mpos := /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ mload(_2)
+                        /// @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)"
+                        let _11 := 0x20
+                        let _12 := add(expr_mpos, _11)
+                        /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                        mstore(_12, calldataload(292))
+                        mstore(add(/** @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)" */ expr_mpos, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ _2), and(shl(16, value_1), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000))
+                        /// @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)"
+                        mstore(expr_mpos, 62)
+                        finalize_allocation(expr_mpos)
+                        /// @src 7:2582:2635  "keccak256(abi.encodePacked(orderHash, rootShortened))"
+                        let expr := keccak256(/** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ _12, mload(/** @src 7:2582:2635  "keccak256(abi.encodePacked(orderHash, rootShortened))" */ expr_mpos))
+                        /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                        let rel_offset_of_tail := calldataload(value8)
+                        if iszero(slt(rel_offset_of_tail, add(sub(calldatasize(), value8), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe1))) { revert(0, 0) }
+                        let addr := add(value8, rel_offset_of_tail)
+                        let length := calldataload(addr)
+                        if gt(length, _7) { revert(0, 0) }
+                        let _13 := 5
+                        if sgt(add(addr, /** @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)" */ _11), /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ sub(calldatasize(), shl(5, length))) { revert(0, 0) }
+                        let value_2 := calldataload(/** @src 7:2754:2767  "takerData.idx" */ add(value8, /** @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)" */ _11))
+                        /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                        let value_3 := calldataload(/** @src 7:2770:2790  "takerData.secretHash" */ add(value8, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ _2))
+                        /// @src 7:2730:2791  "abi.encodePacked(uint64(takerData.idx), takerData.secretHash)"
+                        let expr_mpos_1 := /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ mload(_2)
+                        /// @src 7:2730:2791  "abi.encodePacked(uint64(takerData.idx), takerData.secretHash)"
+                        let _14 := add(expr_mpos_1, /** @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)" */ _11)
+                        /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                        mstore(_14, and(shl(192, value_2), 0xffffffffffffffff000000000000000000000000000000000000000000000000))
+                        mstore(add(/** @src 7:2730:2791  "abi.encodePacked(uint64(takerData.idx), takerData.secretHash)" */ expr_mpos_1, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 40), value_3)
+                        /// @src 7:2730:2791  "abi.encodePacked(uint64(takerData.idx), takerData.secretHash)"
+                        mstore(expr_mpos_1, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 40)
+                        /// @src 7:2730:2791  "abi.encodePacked(uint64(takerData.idx), takerData.secretHash)"
+                        finalize_allocation(expr_mpos_1)
+                        /// @src 110:2494:2521  "bytes32 computedHash = leaf"
+                        let var_computedHash := /** @src 7:2720:2792  "keccak256(abi.encodePacked(uint64(takerData.idx), takerData.secretHash))" */ keccak256(/** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ _14, mload(/** @src 7:2720:2792  "keccak256(abi.encodePacked(uint64(takerData.idx), takerData.secretHash))" */ expr_mpos_1))
+                        /// @src 110:2536:2549  "uint256 i = 0"
+                        let var_i := /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 0
+                        /// @src 110:2531:2665  "for (uint256 i = 0; i < proof.length; i++) {..."
+                        for { }
+                        /** @src 110:2551:2567  "i < proof.length" */ lt(var_i, /** @src 110:2555:2567  "proof.length" */ length)
+                        /// @src 110:2536:2549  "uint256 i = 0"
+                        {
+                            /// @src 110:2569:2572  "i++"
+                            var_i := /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ add(/** @src 110:2569:2572  "i++" */ var_i, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 1)
+                        }
+                        /// @src 110:2569:2572  "i++"
+                        {
+                            /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                            let value_4 := calldataload(add(add(addr, shl(_13, var_i)), /** @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)" */ _11))
+                            /// @src 109:494:555  "a < b ? _efficientKeccak256(a, b) : _efficientKeccak256(b, a)"
+                            let expr_1 := /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 0
+                            /// @src 109:494:555  "a < b ? _efficientKeccak256(a, b) : _efficientKeccak256(b, a)"
+                            switch /** @src 109:494:499  "a < b" */ lt(var_computedHash, value_4)
+                            case /** @src 109:494:555  "a < b ? _efficientKeccak256(a, b) : _efficientKeccak256(b, a)" */ 0 {
+                                /// @src 109:823:942  "assembly {..."
+                                mstore(/** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 0, /** @src 109:823:942  "assembly {..." */ value_4)
+                                mstore(/** @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)" */ _11, /** @src 109:823:942  "assembly {..." */ var_computedHash)
+                                /// @src 109:494:555  "a < b ? _efficientKeccak256(a, b) : _efficientKeccak256(b, a)"
+                                expr_1 := /** @src 109:823:942  "assembly {..." */ keccak256(/** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 0, _2)
+                            }
+                            default /// @src 109:494:555  "a < b ? _efficientKeccak256(a, b) : _efficientKeccak256(b, a)"
+                            {
+                                /// @src 109:823:942  "assembly {..."
+                                mstore(/** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 0, /** @src 109:823:942  "assembly {..." */ var_computedHash)
+                                mstore(/** @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)" */ _11, /** @src 109:823:942  "assembly {..." */ value_4)
+                                /// @src 109:494:555  "a < b ? _efficientKeccak256(a, b) : _efficientKeccak256(b, a)"
+                                expr_1 := /** @src 109:823:942  "assembly {..." */ keccak256(/** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 0, _2)
+                            }
+                            /// @src 110:2588:2654  "computedHash = Hashes.commutativeKeccak256(computedHash, proof[i])"
+                            var_computedHash := expr_1
+                        }
+                        /// @src 7:2812:2888  "if (uint240(uint256(rootCalculated)) != rootShortened) revert InvalidProof()"
+                        if /** @src 7:2816:2865  "uint240(uint256(rootCalculated)) != rootShortened" */ iszero(eq(/** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ and(var_computedHash, _10), and(value_1, _10)))
+                        /// @src 7:2812:2888  "if (uint240(uint256(rootCalculated)) != rootShortened) revert InvalidProof()"
+                        {
+                            /// @src 7:2874:2888  "InvalidProof()"
+                            let _15 := /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ mload(_2)
+                            /// @src 7:2874:2888  "InvalidProof()"
+                            mstore(_15, 4406317965630193619217376654952692704854572153964832825157817575727087747072)
+                            revert(_15, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ _3)
+                        }
+                        let sum := add(value_2, 1)
+                        if gt(value_2, sum)
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x11)
+                            revert(0, 0x24)
+                        }
+                        let memPtr := mload(_2)
+                        let newFreePtr := add(memPtr, _2)
+                        if or(gt(newFreePtr, _7), lt(newFreePtr, memPtr))
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x41)
+                            revert(0, 0x24)
+                        }
+                        mstore(_2, newFreePtr)
+                        mstore(memPtr, sum)
+                        /// @src 7:2919:2974  "ValidationData(takerData.idx + 1, takerData.secretHash)"
+                        let _16 := add(memPtr, /** @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)" */ _11)
+                        /// @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..."
+                        mstore(_16, value_3)
+                        mstore(0, expr)
+                        mstore(/** @src 7:2592:2634  "abi.encodePacked(orderHash, rootShortened)" */ _11, /** @src 7:895:2983  "contract MerkleStorageInvalidator is IMerkleStorageInvalidator, ITakerInteraction {..." */ 0)
+                        let dataSlot_1 := keccak256(0, _2)
+                        sstore(dataSlot_1, mload(memPtr))
+                        sstore(add(dataSlot_1, 1), mload(_16))
+                        return(0, 0)
+                    }
+                }
+                revert(0, 0)
+            }
+            function abi_decode_bytes_calldata(offset, end) -> arrayPos, length
+            {
+                if iszero(slt(add(offset, 0x1f), end)) { revert(0, 0) }
+                length := calldataload(offset)
+                if gt(length, 0xffffffffffffffff) { revert(0, 0) }
+                arrayPos := add(offset, 0x20)
+                if gt(add(add(offset, length), 0x20), end) { revert(0, 0) }
+            }
+            function finalize_allocation(memPtr)
+            {
+                let newFreePtr := add(memPtr, 96)
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            /// @ast-id 43936 @src 41:4901:5430  "function _get(bytes calldata extension, DynamicField field) private pure returns(bytes calldata) {..."
+            function fun_get(var_extension_offset, var_extension_length) -> var_offset, var_length
+            {
+                /// @src 41:5008:5056  "if (extension.length < 0x20) return msg.data[:0]"
+                if /** @src 41:5012:5035  "extension.length < 0x20" */ lt(var_extension_length, /** @src 41:5031:5035  "0x20" */ 0x20)
+                /// @src 41:5008:5056  "if (extension.length < 0x20) return msg.data[:0]"
+                {
+                    /// @src 41:5037:5056  "return msg.data[:0]"
+                    var_offset := /** @src 41:5044:5052  "msg.data" */ 0
+                    /// @src 41:5037:5056  "return msg.data[:0]"
+                    var_length := /** @src 41:5044:5052  "msg.data" */ 0
+                    /// @src 41:5037:5056  "return msg.data[:0]"
+                    leave
+                }
+                /// @src 41:5123:5371  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..."
+                let var_offsets := calldataload(var_extension_offset)
+                /// @src 43:1449:2101  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..."
+                let _1 := and(shr(192, var_offsets), 0xffffffff)
+                let _2 := shr(224, var_offsets)
+                if gt(_2, /** @src 41:5123:5371  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..." */ add(var_extension_length, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0))
+                /// @src 43:1449:2101  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..."
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 43:1413:1439  "OffsetOutOfBounds.selector" */ 0x9605a01000000000000000000000000000000000000000000000000000000000)
+                    /// @src 43:1449:2101  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..."
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 43:1449:2101  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..." */ 4)
+                }
+                /// @src 41:5381:5423  "return offsets.get(concat, uint256(field))"
+                var_offset := /** @src 43:1449:2101  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..." */ add(add(/** @src 41:5123:5371  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..." */ var_extension_offset, /** @src 43:1449:2101  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..." */ _1), /** @src 41:5031:5035  "0x20" */ 0x20)
+                /// @src 41:5381:5423  "return offsets.get(concat, uint256(field))"
+                var_length := /** @src 43:1449:2101  "assembly (\"memory-safe\") {  // solhint-disable-line no-inline-assembly..." */ sub(_2, _1)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220565019987a293dea82d3f23dd9aa840847b0bc2bf1a584b0374617af9d2779a764736f6c63430008170033"
+    }
+}

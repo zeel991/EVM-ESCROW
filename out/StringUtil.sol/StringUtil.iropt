@@ -1,0 +1,25 @@
+/// @use-src 124:"dependencies/solidity-utils-1/contracts/libraries/StringUtil.sol"
+object "StringUtil_97292" {
+    code {
+        {
+            /// @src 124:141:4383  "library StringUtil {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("StringUtil_97292_deployed")
+            codecopy(_1, dataoffset("StringUtil_97292_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 124:"dependencies/solidity-utils-1/contracts/libraries/StringUtil.sol"
+    object "StringUtil_97292_deployed" {
+        code {
+            {
+                /// @src 124:141:4383  "library StringUtil {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a264697066735822122068eff2f96db24c6f9f10cfd50ba05214a85f522965075c4119d8302244f4d3ac64736f6c63430008170033"
+    }
+}

@@ -1,0 +1,25 @@
+/// @use-src 114:"dependencies/openzepplin-contracts-1/contracts/utils/math/SignedMath.sol"
+object "SignedMath_96085" {
+    code {
+        {
+            /// @src 114:216:1868  "library SignedMath {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("SignedMath_96085_deployed")
+            codecopy(_1, dataoffset("SignedMath_96085_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 114:"dependencies/openzepplin-contracts-1/contracts/utils/math/SignedMath.sol"
+    object "SignedMath_96085_deployed" {
+        code {
+            {
+                /// @src 114:216:1868  "library SignedMath {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a264697066735822122032e89430baf48f1e8779351634b8b804edbd3dd5676d491509c5d28a32ceaac464736f6c63430008170033"
+    }
+}

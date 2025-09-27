@@ -1,0 +1,25 @@
+/// @use-src 22:"dependencies/cross-chain-swap-1/lib/forge-std/src/StdMath.sol"
+object "stdMath_6561" {
+    code {
+        {
+            /// @src 22:65:1359  "library stdMath {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("stdMath_6561_deployed")
+            codecopy(_1, dataoffset("stdMath_6561_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 22:"dependencies/cross-chain-swap-1/lib/forge-std/src/StdMath.sol"
+    object "stdMath_6561_deployed" {
+        code {
+            {
+                /// @src 22:65:1359  "library stdMath {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212201cda5ec273778295408706263f5610a9145e675a53add95ad62ef4e34649567b64736f6c63430008170033"
+    }
+}

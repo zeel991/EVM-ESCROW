@@ -1,0 +1,81 @@
+/// @use-src 133:"src/libs/MakerTraitsLib.sol"
+object "MakerTraitsLib_100198" {
+    code {
+        {
+            /// @src 133:1403:9776  "library MakerTraitsLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("MakerTraitsLib_100198_deployed")
+            codecopy(_1, dataoffset("MakerTraitsLib_100198_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 133:"src/libs/MakerTraitsLib.sol"
+    object "MakerTraitsLib_100198_deployed" {
+        code {
+            {
+                /// @src 133:1403:9776  "library MakerTraitsLib {..."
+                let _1 := memoryguard(0x80)
+                mstore(64, _1)
+                if iszero(lt(calldatasize(), 4))
+                {
+                    if eq(0x481b0ea8, shr(224, calldataload(0)))
+                    {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 160) { revert(0, 0) }
+                        let value := calldataload(4)
+                        let _2 := and(value, 0xffffffffffffffffffffffffffffffffffffffff)
+                        if iszero(eq(value, _2)) { revert(0, 0) }
+                        let value_1 := calldataload(36)
+                        let value_2 := calldataload(68)
+                        if iszero(eq(value_2, iszero(iszero(value_2)))) { revert(0, 0) }
+                        let value_3 := calldataload(100)
+                        if iszero(eq(value_3, iszero(iszero(value_3)))) { revert(0, 0) }
+                        /// @src 133:2629:2652  "uint256 makerTraits = 0"
+                        let var_makerTraits := /** @src 133:1403:9776  "library MakerTraitsLib {..." */ 0
+                        /// @src 133:2662:2704  "makerTraits |= _POST_INTERACTION_CALL_FLAG"
+                        var_makerTraits := /** @src 133:2206:2214  "1 << 251" */ 0x0800000000000000000000000000000000000000000000000000000000000000
+                        /// @src 133:2714:2818  "if (sender != address(0)) {..."
+                        if /** @src 133:2718:2738  "sender != address(0)" */ iszero(iszero(/** @src 133:1403:9776  "library MakerTraitsLib {..." */ _2))
+                        /// @src 133:2714:2818  "if (sender != address(0)) {..."
+                        {
+                            /// @src 133:2754:2807  "makerTraits |= uint160(sender) & _ALLOWED_SENDER_MASK"
+                            var_makerTraits := or(/** @src 133:2206:2214  "1 << 251" */ var_makerTraits, /** @src 133:2769:2807  "uint160(sender) & _ALLOWED_SENDER_MASK" */ and(/** @src 133:1403:9776  "library MakerTraitsLib {..." */ value, /** @src 133:2206:2214  "1 << 251" */ 0xffffffffffffffffffff))
+                        }
+                        /// @src 133:2827:2941  "if (expiration != 0) {..."
+                        if /** @src 133:2831:2846  "expiration != 0" */ iszero(iszero(value_1))
+                        /// @src 133:2827:2941  "if (expiration != 0) {..."
+                        {
+                            /// @src 133:2862:2930  "makerTraits |= (expiration & _EXPIRATION_MASK) << _EXPIRATION_OFFSET"
+                            var_makerTraits := or(var_makerTraits, /** @src 133:1634:1636  "80" */ and(shl(0x50, /** @src 133:2878:2907  "expiration & _EXPIRATION_MASK" */ value_1), /** @src 133:1634:1636  "80" */ 0xffffffffff00000000000000000000))
+                        }
+                        /// @src 133:2950:3139  "if (allowPartialFills_) {..."
+                        switch value_2
+                        case 0 {
+                            /// @src 133:3075:3112  "makerTraits |= _NO_PARTIAL_FILLS_FLAG"
+                            var_makerTraits := or(var_makerTraits, /** @src 133:2001:2009  "1 << 255" */ 0x8000000000000000000000000000000000000000000000000000000000000000)
+                        }
+                        default /// @src 133:2950:3139  "if (allowPartialFills_) {..."
+                        {
+                            /// @src 133:2988:3026  "makerTraits &= ~_NO_PARTIAL_FILLS_FLAG"
+                            var_makerTraits := and(var_makerTraits, /** @src 133:3003:3026  "~_NO_PARTIAL_FILLS_FLAG" */ 0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
+                        }
+                        /// @src 133:3148:3251  "if (hasExtension) {..."
+                        if value_3
+                        {
+                            /// @src 133:3180:3214  "makerTraits |= _HAS_EXTENSION_FLAG"
+                            var_makerTraits := or(var_makerTraits, /** @src 133:2339:2347  "1 << 249" */ 0x0200000000000000000000000000000000000000000000000000000000000000)
+                        }
+                        /// @src 133:1403:9776  "library MakerTraitsLib {..."
+                        mstore(_1, /** @src 133:3285:3357  "makerTraits  |= (nonce & _NONCE_OR_EPOCH_MASK) << _NONCE_OR_EPOCH_OFFSET" */ or(var_makerTraits, /** @src 133:1634:1636  "80" */ and(shl(/** @src 133:1758:1761  "120" */ 0x78, /** @src 133:1403:9776  "library MakerTraitsLib {..." */ calldataload(132)), /** @src 133:1634:1636  "80" */ 0xffffffffff000000000000000000000000000000)))
+                        /// @src 133:1403:9776  "library MakerTraitsLib {..."
+                        return(_1, 32)
+                    }
+                }
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212203f9f55af78a4516177497cbd67fe4fb960cbd4870f9cc089c679e210ee555dad64736f6c63430008170033"
+    }
+}

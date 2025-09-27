@@ -1,0 +1,25 @@
+/// @use-src 106:"dependencies/openzepplin-contracts-1/contracts/utils/Strings.sol"
+object "Strings_91462" {
+    code {
+        {
+            /// @src 106:251:3098  "library Strings {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("Strings_91462_deployed")
+            codecopy(_1, dataoffset("Strings_91462_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 106:"dependencies/openzepplin-contracts-1/contracts/utils/Strings.sol"
+    object "Strings_91462_deployed" {
+        code {
+            {
+                /// @src 106:251:3098  "library Strings {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212205c54c2567da49fd6d8bb4d78b16769773d1c1d052c75c2dc51142727673da11964736f6c63430008170033"
+    }
+}

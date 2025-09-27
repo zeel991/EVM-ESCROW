@@ -1,0 +1,124 @@
+{
+  "compiler": {
+    "version": "0.8.23+commit.f704f362"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [],
+        "type": "event",
+        "name": "EIP712DomainChanged",
+        "anonymous": false
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "eip712Domain",
+        "outputs": [
+          {
+            "internalType": "bytes1",
+            "name": "fields",
+            "type": "bytes1"
+          },
+          {
+            "internalType": "string",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "chainId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "verifyingContract",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "salt",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "extensions",
+            "type": "uint256[]"
+          }
+        ]
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {
+        "eip712Domain()": {
+          "details": "returns the fields and values that describe the domain separator used by this contract for EIP-712 signature."
+        }
+      },
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {},
+      "version": 1
+    }
+  },
+  "settings": {
+    "remappings": [
+      "@1inch/limit-order-protocol-contract/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "@1inch/limit-order-settlement/=dependencies/cross-chain-swap-1/lib/limit-order-settlement/",
+      "@1inch/solidity-utils/=dependencies/solidity-utils-1/",
+      "@openzeppelin/=dependencies/openzepplin-contracts-1/",
+      "cross-chain-swap-1/=dependencies/cross-chain-swap-1/",
+      "cross-chain-swap@1/=dependencies/cross-chain-swap-1/contracts/",
+      "ds-test/=dependencies/cross-chain-swap-1/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=dependencies/cross-chain-swap-1/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std-1.9.6/=dependencies/forge-std-1.9.6/src/",
+      "forge-std/=dependencies/cross-chain-swap-1/lib/forge-std/src/",
+      "forge-std@v1/=dependencies/forge-std-1.9.6/",
+      "limit-order-protocol-4.3.2/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-protocol/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "limit-order-protocol@4/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-settlement-1/=dependencies/limit-order-settlement-1/contracts/",
+      "limit-order-settlement/=dependencies/limit-order-settlement-1/",
+      "murky-1/=dependencies/murky-1/",
+      "murky/=dependencies/murky-1/",
+      "openzeppelin-contracts/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts-1/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts/=dependencies/openzepplin-contracts-1/",
+      "solidity-utils-1/=dependencies/solidity-utils-1/contracts/",
+      "solidity-utils/=dependencies/solidity-utils-1/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "dependencies/openzepplin-contracts-1/contracts/interfaces/IERC5267.sol": "IERC5267"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": {
+    "dependencies/openzepplin-contracts-1/contracts/interfaces/IERC5267.sol": {
+      "keccak256": "0x92aa1df62dc3d33f1656d63bede0923e0df0b706ad4137c8b10b0a8fe549fd92",
+      "urls": [
+        "bzz-raw://c5c0f29195ad64cbe556da8e257dac8f05f78c53f90323c0d2accf8e6922d33a",
+        "dweb:/ipfs/QmQ61TED8uaCZwcbh8KkgRSsCav7x7HbcGHwHts3U4DmUP"
+      ],
+      "license": "MIT"
+    }
+  },
+  "version": 1
+}

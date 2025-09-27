@@ -1,0 +1,561 @@
+/// @use-src 36:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/interfaces/IAmountGetter.sol", 38:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/interfaces/IPostInteraction.sol", 39:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/interfaces/IPreInteraction.sol", 83:"dependencies/limit-order-settlement-1/contracts/extensions/BaseExtension.sol"
+object "BaseExtension_88679" {
+    code {
+        {
+            /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+            let _1 := memoryguard(0xa0)
+            if callvalue() { revert(0, 0) }
+            let programSize := datasize("BaseExtension_88679")
+            let argSize := sub(codesize(), programSize)
+            let newFreePtr := add(_1, and(add(argSize, 31), not(31)))
+            if or(gt(newFreePtr, sub(shl(64, 1), 1)), lt(newFreePtr, _1))
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ shl(224, 0x4e487b71))
+                mstore(4, 0x41)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0x24)
+            }
+            mstore(64, newFreePtr)
+            codecopy(_1, programSize, argSize)
+            if slt(sub(add(_1, argSize), _1), 32)
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+            let value := mload(_1)
+            if iszero(eq(value, and(value, sub(shl(160, 1), 1))))
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 83:1410:1452  "_LIMIT_ORDER_PROTOCOL = limitOrderProtocol"
+            mstore(128, value)
+            /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+            let _2 := mload(64)
+            let _3 := datasize("BaseExtension_88679_deployed")
+            codecopy(_2, dataoffset("BaseExtension_88679_deployed"), _3)
+            setimmutable(_2, "88174", mload(/** @src 83:1410:1452  "_LIMIT_ORDER_PROTOCOL = limitOrderProtocol" */ 128))
+            /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+            return(_2, _3)
+        }
+    }
+    /// @use-src 83:"dependencies/limit-order-settlement-1/contracts/extensions/BaseExtension.sol", 102:"dependencies/openzepplin-contracts-1/contracts/utils/Panic.sol", 112:"dependencies/openzepplin-contracts-1/contracts/utils/math/Math.sol", 113:"dependencies/openzepplin-contracts-1/contracts/utils/math/SafeCast.sol"
+    object "BaseExtension_88679_deployed" {
+        code {
+            {
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                let _1 := memoryguard(0x80)
+                mstore(64, _1)
+                if iszero(lt(calldatasize(), 4))
+                {
+                    let _2 := 0
+                    switch shr(224, calldataload(0))
+                    case 0x0986bdd5 {
+                        if callvalue() { revert(0, 0) }
+                        let param, param_1, param_2, param_3, param_4, param_5, param_6, param_7, param_8, param_9 := abi_decode_struct_Order_calldatat_bytes_calldatat_bytes32t_addresst_uint256t_uint256t_uint256t_bytes_calldata(calldatasize())
+                        /// @src 83:1139:1211  "if (msg.sender != _LIMIT_ORDER_PROTOCOL) revert OnlyLimitOrderProtocol()"
+                        if /** @src 83:1143:1178  "msg.sender != _LIMIT_ORDER_PROTOCOL" */ iszero(eq(/** @src 83:1143:1153  "msg.sender" */ caller(), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ and(/** @src 83:1157:1178  "_LIMIT_ORDER_PROTOCOL" */ loadimmutable("88174"), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0xffffffffffffffffffffffffffffffffffffffff)))
+                        /// @src 83:1139:1211  "if (msg.sender != _LIMIT_ORDER_PROTOCOL) revert OnlyLimitOrderProtocol()"
+                        {
+                            /// @src 83:1187:1211  "OnlyLimitOrderProtocol()"
+                            mstore(_1, 95145825781237509431734186178702079200525636517119466862327309992629268119552)
+                            revert(_1, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 4)
+                        }
+                        return(0, 0)
+                    }
+                    case 0x1d9671c3 {
+                        if callvalue() { revert(0, 0) }
+                        let param_10, param_11, param_12, param_13, param_14, param_15, param_16, param_17, param_18 := abi_decode_struct_Order_calldatat_bytes_calldatat_bytes32t_addresst_uint256t_uint256t_bytes_calldata(calldatasize())
+                        /// @src 83:1869:1892  "_getRateBump(extraData)"
+                        let expr := fun_getRateBump(param_17, param_18)
+                        /// @src 83:856:866  "10_000_000"
+                        let _3 := 0x989680
+                        let product := mul(param_15, _3)
+                        if iszero(or(iszero(param_15), eq(_3, div(product, param_15))))
+                        {
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0, /** @src 83:856:866  "10_000_000" */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 4, /** @src 83:856:866  "10_000_000" */ 0x11)
+                            revert(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0, /** @src 83:856:866  "10_000_000" */ 0x24)
+                        }
+                        let sum := add(_3, expr)
+                        if gt(_3, sum)
+                        {
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0, /** @src 83:856:866  "10_000_000" */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 4, /** @src 83:856:866  "10_000_000" */ 0x11)
+                            revert(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0, /** @src 83:856:866  "10_000_000" */ 0x24)
+                        }
+                        /// @src 83:1902:2017  "return Math.mulDiv(order.makingAmount, takingAmount * _BASE_POINTS, order.takingAmount * (_BASE_POINTS + rateBump))"
+                        let var := /** @src 83:1909:2017  "Math.mulDiv(order.makingAmount, takingAmount * _BASE_POINTS, order.takingAmount * (_BASE_POINTS + rateBump))" */ fun_mulDiv(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ calldataload(/** @src 83:1921:1939  "order.makingAmount" */ add(param_10, 160)), /** @src 83:1909:2017  "Math.mulDiv(order.makingAmount, takingAmount * _BASE_POINTS, order.takingAmount * (_BASE_POINTS + rateBump))" */ product, /** @src 83:1970:2016  "order.takingAmount * (_BASE_POINTS + rateBump)" */ checked_mul_uint256(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ calldataload(/** @src 83:1970:1988  "order.takingAmount" */ add(param_10, 192)), /** @src 83:1992:2015  "_BASE_POINTS + rateBump" */ sum))
+                        /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                        let memPos := mload(64)
+                        mstore(memPos, var)
+                        return(memPos, 32)
+                    }
+                    case 0x462ebde2 {
+                        if callvalue() { revert(0, 0) }
+                        let param_19, param_20, param_21, param_22, param_23, param_24, param_25, param_26, param_27, param_28 := abi_decode_struct_Order_calldatat_bytes_calldatat_bytes32t_addresst_uint256t_uint256t_uint256t_bytes_calldata(calldatasize())
+                        /// @src 83:1139:1211  "if (msg.sender != _LIMIT_ORDER_PROTOCOL) revert OnlyLimitOrderProtocol()"
+                        if /** @src 83:1143:1178  "msg.sender != _LIMIT_ORDER_PROTOCOL" */ iszero(eq(/** @src 83:1143:1153  "msg.sender" */ caller(), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ and(/** @src 83:1157:1178  "_LIMIT_ORDER_PROTOCOL" */ loadimmutable("88174"), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0xffffffffffffffffffffffffffffffffffffffff)))
+                        /// @src 83:1139:1211  "if (msg.sender != _LIMIT_ORDER_PROTOCOL) revert OnlyLimitOrderProtocol()"
+                        {
+                            /// @src 83:1187:1211  "OnlyLimitOrderProtocol()"
+                            let _4 := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mload(64)
+                            /// @src 83:1187:1211  "OnlyLimitOrderProtocol()"
+                            mstore(_4, 95145825781237509431734186178702079200525636517119466862327309992629268119552)
+                            revert(_4, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 4)
+                        }
+                        /// @src 83:4335:4573  "if (extraData.length > 20) {..."
+                        if /** @src 83:4339:4360  "extraData.length > 20" */ gt(param_28, /** @src 83:4358:4360  "20" */ 0x14)
+                        /// @src 83:4335:4573  "if (extraData.length > 20) {..."
+                        {
+                            /// @src 83:4401:4419  "bytes20(extraData)"
+                            let value := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0
+                            let _5 := calldataload(param_27)
+                            let _6 := 0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000
+                            value := and(_5, _6)
+                            if lt(param_28, /** @src 83:4358:4360  "20" */ 0x14)
+                            /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                            {
+                                value := and(and(_5, shl(shl(3, sub(/** @src 83:4358:4360  "20" */ 0x14, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ param_28)), _6)), _6)
+                            }
+                            let _7 := shr(96, value)
+                            let diff := add(param_28, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
+                            if gt(diff, param_28)
+                            {
+                                /// @src 83:856:866  "10_000_000"
+                                mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0, /** @src 83:856:866  "10_000_000" */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                                mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 4, /** @src 83:856:866  "10_000_000" */ 0x11)
+                                revert(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0, /** @src 83:856:866  "10_000_000" */ 0x24)
+                            }
+                            /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                            if gt(/** @src 83:4358:4360  "20" */ 0x14, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ diff) { revert(0, 0) }
+                            /// @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])"
+                            if iszero(extcodesize(_7))
+                            {
+                                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                                revert(0, 0)
+                            }
+                            /// @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])"
+                            let _8 := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mload(64)
+                            /// @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])"
+                            mstore(_8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0x462ebde200000000000000000000000000000000000000000000000000000000)
+                            mstore(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ add(_8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 4), calldataload(param_19))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 36), calldataload(add(param_19, 0x20)))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 68), calldataload(add(param_19, 64)))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 100), calldataload(add(param_19, 96)))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 132), calldataload(add(param_19, 0x80)))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 164), calldataload(add(param_19, 0xa0)))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 196), calldataload(add(param_19, 0xc0)))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 228), calldataload(add(param_19, 224)))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 260), 480)
+                            let tail := abi_encode_bytes_calldata(param_20, param_21, add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 484))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 292), param_22)
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 324), and(param_23, 0xffffffffffffffffffffffffffffffffffffffff))
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 356), param_24)
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 388), param_25)
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 420), param_26)
+                            mstore(add(/** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 452), add(sub(tail, /** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc))
+                            /// @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])"
+                            let _9 := call(gas(), _7, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0, /** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8, sub(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ abi_encode_bytes_calldata(add(param_27, /** @src 83:4358:4360  "20" */ 0x14), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ add(param_28, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeb), tail), /** @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])" */ _8), _8, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0)
+                            /// @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])"
+                            if iszero(_9)
+                            {
+                                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                                let pos := mload(64)
+                                returndatacopy(pos, 0, returndatasize())
+                                revert(pos, returndatasize())
+                            }
+                            /// @src 83:4376:4562  "IPostInteraction(address(bytes20(extraData))).postInteraction(order, extension, orderHash, taker, makingAmount, takingAmount, remainingMakingAmount, extraData[20 : extraData.length - 1])"
+                            if _9
+                            {
+                                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                                if gt(_8, 0xffffffffffffffff)
+                                {
+                                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                                    mstore(4, 0x41)
+                                    revert(0, 36)
+                                }
+                                mstore(64, _8)
+                                _2 := 0
+                            }
+                        }
+                        return(_2, _2)
+                    }
+                    case 0xd7ff8a80 {
+                        if callvalue() { revert(_2, _2) }
+                        let param_29, param_30, param_31, param_32, param_33, param_34, param_35, param_36, param_37 := abi_decode_struct_Order_calldatat_bytes_calldatat_bytes32t_addresst_uint256t_uint256t_bytes_calldata(calldatasize())
+                        /// @src 83:2434:2457  "_getRateBump(extraData)"
+                        let expr_1 := fun_getRateBump(param_36, param_37)
+                        /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                        let value_1 := calldataload(/** @src 83:2486:2504  "order.takingAmount" */ add(param_29, 192))
+                        /// @src 83:856:866  "10_000_000"
+                        let _10 := 0x989680
+                        let sum_1 := add(_10, expr_1)
+                        if gt(_10, sum_1)
+                        {
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ _2, /** @src 83:856:866  "10_000_000" */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 4, /** @src 83:856:866  "10_000_000" */ 0x11)
+                            revert(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ _2, /** @src 83:856:866  "10_000_000" */ 0x24)
+                        }
+                        /// @src 83:2506:2546  "makingAmount * (_BASE_POINTS + rateBump)"
+                        let expr_2 := checked_mul_uint256(param_34, /** @src 83:2522:2545  "_BASE_POINTS + rateBump" */ sum_1)
+                        /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                        let value_2 := calldataload(/** @src 83:2548:2566  "order.makingAmount" */ add(param_29, 160))
+                        /// @src 83:856:866  "10_000_000"
+                        let product_1 := mul(value_2, _10)
+                        if iszero(or(iszero(value_2), eq(_10, div(product_1, value_2))))
+                        {
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ _2, /** @src 83:856:866  "10_000_000" */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 4, /** @src 83:856:866  "10_000_000" */ 0x11)
+                            revert(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ _2, /** @src 83:856:866  "10_000_000" */ 0x24)
+                        }
+                        /// @src 112:8768:8793  "mulDiv(x, y, denominator)"
+                        let expr_3 := fun_mulDiv(value_1, expr_2, product_1)
+                        /// @src 112:8842:8867  "mulmod(x, y, denominator)"
+                        if iszero(product_1)
+                        {
+                            /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                            mstore(_2, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(4, 0x12)
+                            revert(_2, 0x24)
+                        }
+                        /// @src 83:856:866  "10_000_000"
+                        let sum_2 := add(expr_3, /** @src 112:8842:8871  "mulmod(x, y, denominator) > 0" */ iszero(iszero(/** @src 112:8842:8867  "mulmod(x, y, denominator)" */ mulmod(value_1, expr_2, product_1))))
+                        /// @src 83:856:866  "10_000_000"
+                        if gt(expr_3, sum_2)
+                        {
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0, /** @src 83:856:866  "10_000_000" */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 4, /** @src 83:856:866  "10_000_000" */ 0x11)
+                            revert(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ 0, /** @src 83:856:866  "10_000_000" */ 0x24)
+                        }
+                        /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                        let memPos_1 := mload(64)
+                        mstore(memPos_1, sum_2)
+                        return(memPos_1, 32)
+                    }
+                }
+                revert(0, 0)
+            }
+            function abi_decode_bytes_calldata(offset, end) -> arrayPos, length
+            {
+                if iszero(slt(add(offset, 0x1f), end)) { revert(0, 0) }
+                length := calldataload(offset)
+                if gt(length, 0xffffffffffffffff) { revert(0, 0) }
+                arrayPos := add(offset, 0x20)
+                if gt(add(add(offset, length), 0x20), end) { revert(0, 0) }
+            }
+            function abi_decode_struct_Order_calldatat_bytes_calldatat_bytes32t_addresst_uint256t_uint256t_uint256t_bytes_calldata(dataEnd) -> value0, value1, value2, value3, value4, value5, value6, value7, value8, value9
+            {
+                let _1 := add(dataEnd, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc)
+                if slt(_1, 480) { revert(0, 0) }
+                if slt(_1, 256)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                value0 := 4
+                let offset := calldataload(260)
+                let _2 := 0xffffffffffffffff
+                if gt(offset, _2)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                let value1_1, value2_1 := abi_decode_bytes_calldata(add(4, offset), dataEnd)
+                value1 := value1_1
+                value2 := value2_1
+                value3 := calldataload(292)
+                let value := calldataload(324)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                value4 := value
+                value5 := calldataload(356)
+                value6 := calldataload(388)
+                value7 := calldataload(420)
+                let offset_1 := calldataload(452)
+                if gt(offset_1, _2)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                let value8_1, value9_1 := abi_decode_bytes_calldata(add(4, offset_1), dataEnd)
+                value8 := value8_1
+                value9 := value9_1
+            }
+            function abi_decode_struct_Order_calldatat_bytes_calldatat_bytes32t_addresst_uint256t_uint256t_bytes_calldata(dataEnd) -> value0, value1, value2, value3, value4, value5, value6, value7, value8
+            {
+                let _1 := add(dataEnd, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc)
+                if slt(_1, 448) { revert(0, 0) }
+                if slt(_1, 256)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                value0 := 4
+                let offset := calldataload(260)
+                let _2 := 0xffffffffffffffff
+                if gt(offset, _2)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                let value1_1, value2_1 := abi_decode_bytes_calldata(add(4, offset), dataEnd)
+                value1 := value1_1
+                value2 := value2_1
+                value3 := calldataload(292)
+                let value := calldataload(324)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                value4 := value
+                value5 := calldataload(356)
+                value6 := calldataload(388)
+                let offset_1 := calldataload(420)
+                if gt(offset_1, _2)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                let value7_1, value8_1 := abi_decode_bytes_calldata(add(4, offset_1), dataEnd)
+                value7 := value7_1
+                value8 := value8_1
+            }
+            /// @src 83:856:866  "10_000_000"
+            function checked_mul_uint256(x, y) -> product
+            {
+                product := mul(x, y)
+                if iszero(or(iszero(x), eq(y, div(product, x))))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x11)
+                    revert(0, 0x24)
+                }
+            }
+            /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+            function wrapping_div_uint256(x, y) -> r
+            {
+                if iszero(y)
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x12)
+                    revert(0, 0x24)
+                }
+                r := div(x, y)
+            }
+            /// @ast-id 88550 @src 83:5249:6121  "function _getRateBump(bytes calldata auctionDetails) private view returns (uint256) {..."
+            function fun_getRateBump(var_auctionDetails_offset, var_auctionDetails_length) -> var
+            {
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                if gt(/** @src 83:5424:5425  "3" */ 0x03, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ var_auctionDetails_length)
+                {
+                    revert(/** @src 83:5422:5423  "0" */ 0x00, 0x00)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                let _1 := shr(232, calldataload(/** @src 83:5400:5427  "bytes3(auctionDetails[0:3])" */ var_auctionDetails_offset))
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                if gt(/** @src 83:5500:5501  "7" */ 0x07, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ var_auctionDetails_length)
+                {
+                    revert(/** @src 83:5422:5423  "0" */ 0x00, 0x00)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                let _2 := shr(224, calldataload(add(var_auctionDetails_offset, /** @src 83:5424:5425  "3" */ 0x03)))
+                /// @src 83:5536:5581  "gasBumpEstimate == 0 || gasPriceEstimate == 0"
+                let expr := /** @src 83:5536:5556  "gasBumpEstimate == 0" */ iszero(_1)
+                /// @src 83:5536:5581  "gasBumpEstimate == 0 || gasPriceEstimate == 0"
+                if iszero(expr)
+                {
+                    expr := /** @src 83:5560:5581  "gasPriceEstimate == 0" */ iszero(_2)
+                }
+                /// @src 83:5536:5656  "gasBumpEstimate == 0 || gasPriceEstimate == 0 ? 0 : gasBumpEstimate * block.basefee / gasPriceEstimate / _GAS_PRICE_BASE"
+                let expr_1 := /** @src 83:5422:5423  "0" */ 0x00
+                /// @src 83:5536:5656  "gasBumpEstimate == 0 || gasPriceEstimate == 0 ? 0 : gasBumpEstimate * block.basefee / gasPriceEstimate / _GAS_PRICE_BASE"
+                switch expr
+                case 0 {
+                    expr_1 := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ div(/** @src 83:5588:5638  "gasBumpEstimate * block.basefee / gasPriceEstimate" */ wrapping_div_uint256(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 83:5588:5619  "gasBumpEstimate * block.basefee" */ _1, /** @src 83:5606:5619  "block.basefee" */ basefee()), /** @src 83:5588:5638  "gasBumpEstimate * block.basefee / gasPriceEstimate" */ _2), /** @src 83:923:932  "1_000_000" */ 0x0f4240)
+                }
+                default /// @src 83:5536:5656  "gasBumpEstimate == 0 || gasPriceEstimate == 0 ? 0 : gasBumpEstimate * block.basefee / gasPriceEstimate / _GAS_PRICE_BASE"
+                {
+                    expr_1 := /** @src 83:5422:5423  "0" */ 0x00
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                if gt(/** @src 83:5728:5730  "11" */ 0x0b, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ var_auctionDetails_length)
+                {
+                    revert(/** @src 83:5422:5423  "0" */ 0x00, 0x00)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                let _3 := shr(224, calldataload(add(var_auctionDetails_offset, /** @src 83:5500:5501  "7" */ 0x07)))
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                if gt(/** @src 83:5826:5828  "14" */ 0x0e, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ var_auctionDetails_length)
+                {
+                    revert(/** @src 83:5422:5423  "0" */ 0x00, 0x00)
+                }
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                if gt(/** @src 83:5903:5905  "17" */ 0x11, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ var_auctionDetails_length)
+                {
+                    revert(/** @src 83:5422:5423  "0" */ 0x00, 0x00)
+                }
+                /// @src 83:5944:6034  "_getAuctionBump(auctionStartTime, auctionFinishTime, initialRateBump, auctionDetails[17:])"
+                let expr_2 := fun_getAuctionBump(_3, /** @src 83:923:932  "1_000_000" */ add(_3, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ shr(232, calldataload(add(var_auctionDetails_offset, /** @src 83:5728:5730  "11" */ 0x0b)))), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ shr(232, calldataload(add(var_auctionDetails_offset, /** @src 83:5826:5828  "14" */ 0x0e))), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ add(var_auctionDetails_offset, /** @src 83:5903:5905  "17" */ 0x11), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ add(var_auctionDetails_length, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef))
+                /// @src 83:6055:6104  "auctionBump > gasBump ? auctionBump - gasBump : 0"
+                let expr_3 := /** @src 83:5422:5423  "0" */ 0x00
+                /// @src 83:6055:6104  "auctionBump > gasBump ? auctionBump - gasBump : 0"
+                switch /** @src 83:6055:6076  "auctionBump > gasBump" */ gt(expr_2, expr_1)
+                case /** @src 83:6055:6104  "auctionBump > gasBump ? auctionBump - gasBump : 0" */ 0 {
+                    expr_3 := /** @src 83:5422:5423  "0" */ 0x00
+                }
+                default /// @src 83:6055:6104  "auctionBump > gasBump ? auctionBump - gasBump : 0"
+                {
+                    expr_3 := /** @src 83:923:932  "1_000_000" */ sub(/** @src 83:6079:6100  "auctionBump - gasBump" */ expr_2, expr_1)
+                }
+                /// @src 83:6048:6104  "return auctionBump > gasBump ? auctionBump - gasBump : 0"
+                var := expr_3
+            }
+            /// @ast-id 93061 @src 112:4289:8512  "function mulDiv(uint256 x, uint256 y, uint256 denominator) internal pure returns (uint256 result) {..."
+            function fun_mulDiv(var_x, var_y, var_denominator) -> var_result
+            {
+                /// @src 112:4746:4751  "x * y"
+                let expr := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:4746:4751  "x * y" */ var_x, var_y)
+                /// @src 112:4881:5012  "assembly {..."
+                let usr$mm := mulmod(var_x, var_y, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
+                let _1 := lt(usr$mm, expr)
+                let _2 := sub(usr$mm, expr)
+                let var_prod1 := sub(_2, _1)
+                /// @src 112:5089:5457  "if (prod1 == 0) {..."
+                if /** @src 112:5093:5103  "prod1 == 0" */ eq(/** @src 112:4881:5012  "assembly {..." */ _2, _1)
+                /// @src 112:5089:5457  "if (prod1 == 0) {..."
+                {
+                    /// @src 112:5416:5442  "return prod0 / denominator"
+                    var_result := /** @src 112:5423:5442  "prod0 / denominator" */ wrapping_div_uint256(expr, var_denominator)
+                    /// @src 112:5416:5442  "return prod0 / denominator"
+                    leave
+                }
+                /// @src 112:5563:5699  "if (denominator <= prod1) {..."
+                if /** @src 112:5567:5587  "denominator <= prod1" */ iszero(gt(var_denominator, var_prod1))
+                /// @src 112:5563:5699  "if (denominator <= prod1) {..."
+                {
+                    /// @src 112:5619:5683  "denominator == 0 ? Panic.DIVISION_BY_ZERO : Panic.UNDER_OVERFLOW"
+                    let expr_1 := /** @src -1:-1:-1 */ 0
+                    /// @src 112:5619:5683  "denominator == 0 ? Panic.DIVISION_BY_ZERO : Panic.UNDER_OVERFLOW"
+                    switch /** @src 112:5619:5635  "denominator == 0" */ iszero(var_denominator)
+                    case /** @src 112:5619:5683  "denominator == 0 ? Panic.DIVISION_BY_ZERO : Panic.UNDER_OVERFLOW" */ 0 {
+                        expr_1 := /** @src 102:844:848  "0x11" */ 0x11
+                    }
+                    default /// @src 112:5619:5683  "denominator == 0 ? Panic.DIVISION_BY_ZERO : Panic.UNDER_OVERFLOW"
+                    {
+                        expr_1 := /** @src 102:939:943  "0x12" */ 0x12
+                    }
+                    /// @src 102:1776:1895  "assembly {..."
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 102:1776:1895  "assembly {..." */ 0x4e487b71)
+                    mstore(0x20, expr_1)
+                    revert(0x1c, 0x24)
+                }
+                /// @src 112:5985:6285  "assembly {..."
+                let var_remainder := mulmod(var_x, var_y, var_denominator)
+                /// @src 112:6504:6535  "denominator & (0 - denominator)"
+                let expr_2 := and(var_denominator, /** @src 83:923:932  "1_000_000" */ sub(/** @src -1:-1:-1 */ 0, /** @src 112:6519:6534  "0 - denominator" */ var_denominator))
+                /// @src 112:6549:6924  "assembly {..."
+                let var_denominator_1 := div(var_denominator, expr_2)
+                /// @src 112:7384:7385  "2"
+                let _3 := 0x02
+                /// @src 112:7364:7385  "(3 * denominator) ^ 2"
+                let expr_3 := xor(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7365:7366  "3" */ 0x03, /** @src 112:7365:7380  "3 * denominator" */ var_denominator_1), /** @src 112:7384:7385  "2" */ _3)
+                /// @src 112:7602:7638  "inverse *= 2 - denominator * inverse"
+                let expr_4 := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7602:7638  "inverse *= 2 - denominator * inverse" */ expr_3, /** @src 83:923:932  "1_000_000" */ sub(/** @src 112:7384:7385  "2" */ _3, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7617:7638  "denominator * inverse" */ var_denominator_1, expr_3)))
+                /// @src 112:7672:7708  "inverse *= 2 - denominator * inverse"
+                let expr_5 := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7672:7708  "inverse *= 2 - denominator * inverse" */ expr_4, /** @src 83:923:932  "1_000_000" */ sub(/** @src 112:7384:7385  "2" */ _3, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7687:7708  "denominator * inverse" */ var_denominator_1, expr_4)))
+                /// @src 112:7744:7780  "inverse *= 2 - denominator * inverse"
+                let expr_6 := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7744:7780  "inverse *= 2 - denominator * inverse" */ expr_5, /** @src 83:923:932  "1_000_000" */ sub(/** @src 112:7384:7385  "2" */ _3, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7759:7780  "denominator * inverse" */ var_denominator_1, expr_5)))
+                /// @src 112:7815:7851  "inverse *= 2 - denominator * inverse"
+                let expr_7 := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7815:7851  "inverse *= 2 - denominator * inverse" */ expr_6, /** @src 83:923:932  "1_000_000" */ sub(/** @src 112:7384:7385  "2" */ _3, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7830:7851  "denominator * inverse" */ var_denominator_1, expr_6)))
+                /// @src 112:7888:7924  "inverse *= 2 - denominator * inverse"
+                let expr_8 := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7888:7924  "inverse *= 2 - denominator * inverse" */ expr_7, /** @src 83:923:932  "1_000_000" */ sub(/** @src 112:7384:7385  "2" */ _3, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7903:7924  "denominator * inverse" */ var_denominator_1, expr_7)))
+                /// @src 112:8482:8495  "return result"
+                var_result := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:6990:7011  "prod0 |= prod1 * twos" */ or(/** @src 112:6549:6924  "assembly {..." */ div(/** @src 112:5985:6285  "assembly {..." */ sub(expr, var_remainder), /** @src 112:6549:6924  "assembly {..." */ expr_2), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:5985:6285  "assembly {..." */ sub(var_prod1, gt(var_remainder, expr)), /** @src 112:6549:6924  "assembly {..." */ add(div(sub(/** @src -1:-1:-1 */ 0, /** @src 112:6549:6924  "assembly {..." */ expr_2), expr_2), 1))), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7962:7998  "inverse *= 2 - denominator * inverse" */ expr_8, /** @src 83:923:932  "1_000_000" */ sub(/** @src 112:7384:7385  "2" */ _3, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 112:7977:7998  "denominator * inverse" */ var_denominator_1, expr_8))))
+            }
+            /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+            function abi_encode_bytes_calldata(start, length, pos) -> end
+            {
+                mstore(pos, length)
+                calldatacopy(add(pos, 0x20), start, length)
+                mstore(add(add(pos, length), 0x20), /** @src -1:-1:-1 */ 0)
+                /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                end := add(add(pos, and(add(length, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)), 0x20)
+            }
+            /// @ast-id 88678 @src 83:6868:8160  "function _getAuctionBump(uint256 auctionStartTime, uint256 auctionFinishTime, uint256 initialRateBump, bytes calldata pointsAndTimeDeltas) private view returns (uint256) {..."
+            function fun_getAuctionBump(var_auctionStartTime, var_auctionFinishTime, var_initialRateBump, var_pointsAndTimeDeltas_offset, var_pointsAndTimeDeltas_length) -> var
+            {
+                /// @src 83:7072:7257  "if (block.timestamp <= auctionStartTime) {..."
+                switch /** @src 83:7076:7111  "block.timestamp <= auctionStartTime" */ iszero(gt(/** @src 83:7076:7091  "block.timestamp" */ timestamp(), /** @src 83:7076:7111  "block.timestamp <= auctionStartTime" */ var_auctionStartTime))
+                case /** @src 83:7072:7257  "if (block.timestamp <= auctionStartTime) {..." */ 0 {
+                    /// @src 83:7174:7257  "if (block.timestamp >= auctionFinishTime) {..."
+                    if /** @src 83:7178:7214  "block.timestamp >= auctionFinishTime" */ iszero(lt(/** @src 83:7076:7091  "block.timestamp" */ timestamp(), /** @src 83:7178:7214  "block.timestamp >= auctionFinishTime" */ var_auctionFinishTime))
+                    /// @src 83:7174:7257  "if (block.timestamp >= auctionFinishTime) {..."
+                    {
+                        /// @src 83:7234:7242  "return 0"
+                        var := /** @src 83:7241:7242  "0" */ 0x00
+                        /// @src 83:7234:7242  "return 0"
+                        leave
+                    }
+                }
+                default /// @src 83:7072:7257  "if (block.timestamp <= auctionStartTime) {..."
+                {
+                    /// @src 83:7131:7153  "return initialRateBump"
+                    var := var_initialRateBump
+                    leave
+                }
+                /// @src 83:7271:7314  "uint256 currentPointTime = auctionStartTime"
+                let var_currentPointTime := var_auctionStartTime
+                /// @src 83:7328:7369  "uint256 currentRateBump = initialRateBump"
+                let var_currentRateBump := var_initialRateBump
+                /// @src 83:7384:8027  "while (pointsAndTimeDeltas.length > 0) {..."
+                for { }
+                /** @src 83:7391:7417  "pointsAndTimeDeltas.length" */ var_pointsAndTimeDeltas_length
+                /// @src 83:7384:8027  "while (pointsAndTimeDeltas.length > 0) {..."
+                { }
+                {
+                    /// @src 83:7499:7500  "3"
+                    let _1 := 0x03
+                    /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                    if gt(/** @src 83:7499:7500  "3" */ _1, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ var_pointsAndTimeDeltas_length)
+                    {
+                        revert(/** @src 83:7420:7421  "0" */ 0x00, 0x00)
+                    }
+                    /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                    let _2 := shr(232, calldataload(/** @src 83:7471:7502  "bytes3(pointsAndTimeDeltas[:3])" */ var_pointsAndTimeDeltas_offset))
+                    /// @src 83:7600:7601  "5"
+                    let _3 := 0x05
+                    /// @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..."
+                    if gt(/** @src 83:7600:7601  "5" */ _3, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ var_pointsAndTimeDeltas_length)
+                    {
+                        revert(/** @src 83:7420:7421  "0" */ 0x00, 0x00)
+                    }
+                    /// @src 83:923:932  "1_000_000"
+                    let sum := add(var_currentPointTime, /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ shr(240, calldataload(add(var_pointsAndTimeDeltas_offset, /** @src 83:7499:7500  "3" */ _1))))
+                    /// @src 83:7622:7852  "if (block.timestamp <= nextPointTime) {..."
+                    if /** @src 83:7626:7658  "block.timestamp <= nextPointTime" */ iszero(gt(/** @src 83:7076:7091  "block.timestamp" */ timestamp(), /** @src 83:7626:7658  "block.timestamp <= nextPointTime" */ sum))
+                    /// @src 83:7622:7852  "if (block.timestamp <= nextPointTime) {..."
+                    {
+                        /// @src 83:7682:7833  "return ((block.timestamp - currentPointTime) * nextRateBump + (nextPointTime - block.timestamp) * currentRateBump) / (nextPointTime - currentPointTime)"
+                        var := /** @src 83:7689:7833  "((block.timestamp - currentPointTime) * nextRateBump + (nextPointTime - block.timestamp) * currentRateBump) / (nextPointTime - currentPointTime)" */ wrapping_div_uint256(/** @src 83:923:932  "1_000_000" */ add(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 83:923:932  "1_000_000" */ sub(/** @src 83:7076:7091  "block.timestamp" */ timestamp(), /** @src 83:7691:7725  "block.timestamp - currentPointTime" */ var_currentPointTime), /** @src 83:7690:7741  "(block.timestamp - currentPointTime) * nextRateBump" */ _2), /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 83:923:932  "1_000_000" */ sub(/** @src 83:7745:7776  "nextPointTime - block.timestamp" */ sum, /** @src 83:7076:7091  "block.timestamp" */ timestamp()), /** @src 83:7744:7795  "(nextPointTime - block.timestamp) * currentRateBump" */ var_currentRateBump)), /** @src 83:923:932  "1_000_000" */ sub(/** @src 83:7800:7832  "nextPointTime - currentPointTime" */ sum, var_currentPointTime))
+                        /// @src 83:7682:7833  "return ((block.timestamp - currentPointTime) * nextRateBump + (nextPointTime - block.timestamp) * currentRateBump) / (nextPointTime - currentPointTime)"
+                        leave
+                    }
+                    /// @src 83:7869:7899  "currentRateBump = nextRateBump"
+                    var_currentRateBump := _2
+                    /// @src 83:7917:7949  "currentPointTime = nextPointTime"
+                    var_currentPointTime := sum
+                    /// @src 83:7967:8012  "pointsAndTimeDeltas = pointsAndTimeDeltas[5:]"
+                    var_pointsAndTimeDeltas_offset := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ add(var_pointsAndTimeDeltas_offset, /** @src 83:7600:7601  "5" */ _3)
+                    /// @src 83:7967:8012  "pointsAndTimeDeltas = pointsAndTimeDeltas[5:]"
+                    var_pointsAndTimeDeltas_length := /** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ add(var_pointsAndTimeDeltas_length, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffb)
+                }
+                /// @src 83:8040:8143  "return (auctionFinishTime - block.timestamp) * currentRateBump / (auctionFinishTime - currentPointTime)"
+                var := /** @src 83:8047:8143  "(auctionFinishTime - block.timestamp) * currentRateBump / (auctionFinishTime - currentPointTime)" */ wrapping_div_uint256(/** @src 83:698:8162  "contract BaseExtension is IPreInteraction, IPostInteraction, IAmountGetter {..." */ mul(/** @src 83:923:932  "1_000_000" */ sub(/** @src 83:8048:8083  "auctionFinishTime - block.timestamp" */ var_auctionFinishTime, /** @src 83:7076:7091  "block.timestamp" */ timestamp()), /** @src 83:8047:8102  "(auctionFinishTime - block.timestamp) * currentRateBump" */ var_currentRateBump), /** @src 83:923:932  "1_000_000" */ sub(/** @src 83:8106:8142  "auctionFinishTime - currentPointTime" */ var_auctionFinishTime, var_currentPointTime))
+            }
+        }
+        data ".metadata" hex"a2646970667358221220d5bdb350e2d5a2b364d5fb98f8ab08aa8c0e376e3a642a359f0aa0a523ad27d264736f6c63430008170033"
+    }
+}

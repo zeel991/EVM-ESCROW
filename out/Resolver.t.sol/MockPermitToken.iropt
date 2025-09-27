@@ -1,0 +1,1447 @@
+/// @use-src 72:"dependencies/openzepplin-contracts-1/contracts/interfaces/IERC5267.sol", 73:"dependencies/openzepplin-contracts-1/contracts/interfaces/draft-IERC6093.sol", 75:"dependencies/openzepplin-contracts-1/contracts/token/ERC20/ERC20.sol", 76:"dependencies/openzepplin-contracts-1/contracts/token/ERC20/IERC20.sol", 77:"dependencies/openzepplin-contracts-1/contracts/token/ERC20/extensions/ERC20Permit.sol", 78:"dependencies/openzepplin-contracts-1/contracts/token/ERC20/extensions/IERC20Metadata.sol", 79:"dependencies/openzepplin-contracts-1/contracts/token/ERC20/extensions/IERC20Permit.sol", 80:"dependencies/openzepplin-contracts-1/contracts/utils/Context.sol", 83:"dependencies/openzepplin-contracts-1/contracts/utils/Nonces.sol", 86:"dependencies/openzepplin-contracts-1/contracts/utils/ShortStrings.sol", 87:"dependencies/openzepplin-contracts-1/contracts/utils/StorageSlot.sol", 90:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/EIP712.sol", 116:"test/Resolver.t.sol"
+object "MockPermitToken_67078" {
+    code {
+        {
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            let _1 := memoryguard(0x0160)
+            let _2 := 64
+            mstore(_2, _1)
+            if callvalue() { revert(0, 0) }
+            finalize_allocation(_1)
+            mstore(_1, 13)
+            let _3 := 32
+            let _4 := add(_1, _3)
+            let _5 := "MyPermitToken"
+            mstore(_4, _5)
+            let memPtr := mload(_2)
+            finalize_allocation(memPtr)
+            mstore(memPtr, 13)
+            mstore(add(memPtr, _3), _5)
+            let memPtr_1 := mload(_2)
+            finalize_allocation(memPtr_1)
+            let _6 := 3
+            mstore(memPtr_1, _6)
+            mstore(add(memPtr_1, _3), "MPT")
+            let memPtr_2 := mload(_2)
+            finalize_allocation(memPtr_2)
+            let _7 := 1
+            mstore(memPtr_2, _7)
+            let _8 := add(memPtr_2, _3)
+            mstore(_8, "1")
+            let newLen := mload(memPtr)
+            let _9 := sub(shl(64, 1), 1)
+            if gt(newLen, _9)
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ shl(224, 0x4e487b71))
+                mstore(4, 0x41)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x24)
+            }
+            let _10 := sload(_6)
+            let length := /** @src -1:-1:-1 */ 0
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            length := shr(_7, _10)
+            let outOfPlaceEncoding := and(_10, _7)
+            if iszero(outOfPlaceEncoding) { length := and(length, 0x7f) }
+            if eq(outOfPlaceEncoding, lt(length, _3))
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ shl(224, 0x4e487b71))
+                mstore(4, 0x22)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x24)
+            }
+            let _11 := 31
+            if gt(length, _11)
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _6)
+                let data := keccak256(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3)
+                let deleteStart := add(data, shr(5, add(newLen, _11)))
+                if lt(newLen, _3) { deleteStart := data }
+                let _12 := add(data, shr(5, add(length, _11)))
+                let start := deleteStart
+                for { } lt(start, _12) { start := add(start, _7) }
+                {
+                    sstore(start, /** @src -1:-1:-1 */ 0)
+                }
+            }
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            let srcOffset := /** @src -1:-1:-1 */ 0
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            srcOffset := _3
+            switch gt(newLen, _11)
+            case 1 {
+                let loopEnd := and(newLen, not(31))
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _6)
+                let dstPtr := keccak256(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3)
+                let i := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                for { } lt(i, loopEnd) { i := add(i, _3) }
+                {
+                    sstore(dstPtr, mload(add(memPtr, srcOffset)))
+                    dstPtr := add(dstPtr, _7)
+                    srcOffset := add(srcOffset, _3)
+                }
+                if lt(loopEnd, newLen)
+                {
+                    let lastValue := mload(add(memPtr, srcOffset))
+                    sstore(dstPtr, and(lastValue, not(shr(and(shl(_6, newLen), 248), not(0)))))
+                }
+                sstore(_6, add(shl(_7, newLen), _7))
+            }
+            default {
+                let value := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                if newLen
+                {
+                    value := mload(add(memPtr, srcOffset))
+                }
+                sstore(_6, or(and(value, not(shr(shl(_6, newLen), not(0)))), shl(_7, newLen)))
+            }
+            let newLen_1 := mload(memPtr_1)
+            if gt(newLen_1, _9)
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ shl(224, 0x4e487b71))
+                mstore(/** @src 75:1690:1707  "_symbol = symbol_" */ 0x04, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x41)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x24)
+            }
+            /// @src 75:1690:1707  "_symbol = symbol_"
+            let _13 := 0x04
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            let _14 := sload(/** @src 75:1690:1707  "_symbol = symbol_" */ _13)
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            let length_1 := /** @src -1:-1:-1 */ 0
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            length_1 := shr(_7, _14)
+            let outOfPlaceEncoding_1 := and(_14, _7)
+            if iszero(outOfPlaceEncoding_1)
+            {
+                length_1 := and(length_1, 0x7f)
+            }
+            if eq(outOfPlaceEncoding_1, lt(length_1, _3))
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ shl(224, 0x4e487b71))
+                mstore(/** @src 75:1690:1707  "_symbol = symbol_" */ _13, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x22)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x24)
+            }
+            if gt(length_1, _11)
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 75:1690:1707  "_symbol = symbol_" */ _13)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let data_1 := keccak256(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3)
+                let deleteStart_1 := add(data_1, shr(5, add(newLen_1, _11)))
+                if lt(newLen_1, _3) { deleteStart_1 := data_1 }
+                let _15 := add(data_1, shr(5, add(length_1, _11)))
+                let start_1 := deleteStart_1
+                for { } lt(start_1, _15) { start_1 := add(start_1, _7) }
+                {
+                    sstore(start_1, /** @src -1:-1:-1 */ 0)
+                }
+            }
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            let srcOffset_1 := /** @src -1:-1:-1 */ 0
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            srcOffset_1 := _3
+            switch gt(newLen_1, _11)
+            case 1 {
+                let loopEnd_1 := and(newLen_1, not(31))
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 75:1690:1707  "_symbol = symbol_" */ _13)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let dstPtr_1 := keccak256(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3)
+                let i_1 := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                for { } lt(i_1, loopEnd_1) { i_1 := add(i_1, _3) }
+                {
+                    sstore(dstPtr_1, mload(add(memPtr_1, srcOffset_1)))
+                    dstPtr_1 := add(dstPtr_1, _7)
+                    srcOffset_1 := add(srcOffset_1, _3)
+                }
+                if lt(loopEnd_1, newLen_1)
+                {
+                    let lastValue_1 := mload(add(memPtr_1, srcOffset_1))
+                    sstore(dstPtr_1, and(lastValue_1, not(shr(and(shl(_6, newLen_1), 248), not(0)))))
+                }
+                sstore(/** @src 75:1690:1707  "_symbol = symbol_" */ _13, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(shl(_7, newLen_1), _7))
+            }
+            default {
+                let value_1 := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                if newLen_1
+                {
+                    value_1 := mload(add(memPtr_1, srcOffset_1))
+                }
+                sstore(/** @src 75:1690:1707  "_symbol = symbol_" */ _13, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ or(and(value_1, not(shr(shl(_6, newLen_1), not(0)))), shl(_7, newLen_1)))
+            }
+            /// @src 90:3401:3446  "name.toShortStringWithFallback(_nameFallback)"
+            let _16 := fun_toShortStringWithFallback_7662(_1)
+            /// @src 90:3393:3446  "_name = name.toShortStringWithFallback(_nameFallback)"
+            let _17 := 288
+            mstore(_17, /** @src 90:3401:3446  "name.toShortStringWithFallback(_nameFallback)" */ _16)
+            /// @src 90:3467:3518  "version.toShortStringWithFallback(_versionFallback)"
+            let _18 := fun_toShortStringWithFallback(memPtr_2)
+            /// @src 90:3456:3518  "_version = version.toShortStringWithFallback(_versionFallback)"
+            let _19 := 320
+            mstore(_19, /** @src 90:3467:3518  "version.toShortStringWithFallback(_versionFallback)" */ _18)
+            /// @src 90:3542:3564  "keccak256(bytes(name))"
+            let _20 := keccak256(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _4, mload(/** @src 90:3542:3564  "keccak256(bytes(name))" */ _1))
+            /// @src 90:3528:3564  "_hashedName = keccak256(bytes(name))"
+            mstore(224, /** @src 90:3542:3564  "keccak256(bytes(name))" */ _20)
+            /// @src 90:3591:3616  "keccak256(bytes(version))"
+            let _21 := keccak256(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _8, mload(/** @src 90:3591:3616  "keccak256(bytes(version))" */ memPtr_2))
+            /// @src 90:3574:3616  "_hashedVersion = keccak256(bytes(version))"
+            let _22 := 256
+            mstore(_22, /** @src 90:3591:3616  "keccak256(bytes(version))" */ _21)
+            /// @src 90:3627:3657  "_cachedChainId = block.chainid"
+            mstore(160, /** @src 90:3644:3657  "block.chainid" */ chainid())
+            /// @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))"
+            let expr_mpos := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+            /// @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))"
+            let _23 := add(expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3)
+            /// @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")"
+            mstore(_23, 0x8b73c3c69bb8fe3d512ecc4cf759cc79239f7b179b0ffacaa9a75d522b39400f)
+            mstore(add(/** @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))" */ expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _2), /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ _20)
+            mstore(add(/** @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))" */ expr_mpos, /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 96), _21)
+            mstore(add(/** @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))" */ expr_mpos, /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 128), /** @src 90:3644:3657  "block.chainid" */ chainid())
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            mstore(/** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ add(/** @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))" */ expr_mpos, /** @src 90:3627:3657  "_cachedChainId = block.chainid" */ 160), /** @src 90:4278:4282  "this" */ address())
+            /// @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))"
+            mstore(expr_mpos, /** @src 90:3627:3657  "_cachedChainId = block.chainid" */ 160)
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            let newFreePtr := add(expr_mpos, /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 192)
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            if or(gt(newFreePtr, _9), lt(newFreePtr, expr_mpos))
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ shl(224, 0x4e487b71))
+                mstore(/** @src 75:1690:1707  "_symbol = symbol_" */ _13, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x41)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x24)
+            }
+            mstore(_2, newFreePtr)
+            /// @src 90:3667:3715  "_cachedDomainSeparator = _buildDomainSeparator()"
+            mstore(/** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 128, /** @src 90:4194:4285  "keccak256(abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this)))" */ keccak256(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _23, mload(/** @src 90:4194:4285  "keccak256(abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this)))" */ expr_mpos)))
+            /// @src 90:3725:3752  "_cachedThis = address(this)"
+            mstore(/** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 192, /** @src 90:4278:4282  "this" */ address())
+            /// @src 75:7524:7615  "if (account == address(0)) {..."
+            if /** @src 75:7528:7549  "account == address(0)" */ iszero(/** @src 116:1065:1075  "msg.sender" */ caller())
+            /// @src 75:7524:7615  "if (account == address(0)) {..."
+            {
+                /// @src 75:7572:7604  "ERC20InvalidReceiver(address(0))"
+                mstore(newFreePtr, shl(224, 0xec442f05))
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                mstore(/** @src 75:7572:7604  "ERC20InvalidReceiver(address(0))" */ add(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ expr_mpos, /** @src 75:7572:7604  "ERC20InvalidReceiver(address(0))" */ 196), /** @src -1:-1:-1 */ 0)
+                /// @src 75:7572:7604  "ERC20InvalidReceiver(address(0))"
+                revert(newFreePtr, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+            }
+            let _24 := sload(/** @src 75:6233:6254  "_totalSupply += value" */ 0x02)
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            let _25 := 0xd3c21bcecceda1000000
+            let sum := add(_24, _25)
+            if gt(_24, sum)
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ shl(224, 0x4e487b71))
+                mstore(/** @src 75:1690:1707  "_symbol = symbol_" */ _13, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x11)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x24)
+            }
+            sstore(/** @src 75:6233:6254  "_totalSupply += value" */ 0x02, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ sum)
+            mstore(/** @src -1:-1:-1 */ 0, /** @src 116:1065:1075  "msg.sender" */ caller())
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            mstore(_3, /** @src -1:-1:-1 */ 0)
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            let dataSlot := keccak256(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _2)
+            sstore(dataSlot, add(sload(/** @src 75:7021:7043  "_balances[to] += value" */ dataSlot), /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _25))
+            /// @src 75:7083:7108  "Transfer(from, to, value)"
+            let _26 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+            /// @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")"
+            mstore(_26, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _25)
+            /// @src 75:7083:7108  "Transfer(from, to, value)"
+            log3(_26, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3, /** @src 75:7083:7108  "Transfer(from, to, value)" */ 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef, /** @src -1:-1:-1 */ 0, /** @src 116:1065:1075  "msg.sender" */ caller())
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            let _27 := mload(_2)
+            let _28 := datasize("MockPermitToken_67078_deployed")
+            codecopy(_27, dataoffset("MockPermitToken_67078_deployed"), _28)
+            setimmutable(_27, "58714", mload(/** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 128))
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            setimmutable(_27, "58716", mload(/** @src 90:3627:3657  "_cachedChainId = block.chainid" */ 160))
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            setimmutable(_27, "58718", mload(/** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 192))
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            setimmutable(_27, "58720", mload(/** @src 90:3528:3564  "_hashedName = keccak256(bytes(name))" */ 224))
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            setimmutable(_27, "58722", mload(/** @src 90:3574:3616  "_hashedVersion = keccak256(bytes(version))" */ _22))
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            setimmutable(_27, "58725", mload(/** @src 90:3393:3446  "_name = name.toShortStringWithFallback(_nameFallback)" */ _17))
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            setimmutable(_27, "58728", mload(/** @src 90:3456:3518  "_version = version.toShortStringWithFallback(_versionFallback)" */ _19))
+            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+            return(_27, _28)
+        }
+        function finalize_allocation(memPtr)
+        {
+            let newFreePtr := add(memPtr, 64)
+            if or(gt(newFreePtr, sub(shl(64, 1), 1)), lt(newFreePtr, memPtr))
+            {
+                mstore(0, shl(224, 0x4e487b71))
+                mstore(4, 0x41)
+                revert(0, 0x24)
+            }
+            mstore(64, newFreePtr)
+        }
+        /// @ast-id 57907 @src 86:2914:3254  "function toShortStringWithFallback(string memory value, string storage store) internal returns (ShortString) {..."
+        function fun_toShortStringWithFallback_7662(var_value_mpos) -> var_
+        {
+            /// @src 86:3037:3056  "bytes(value).length"
+            let expr := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(/** @src 86:3037:3049  "bytes(value)" */ var_value_mpos)
+            /// @src 86:3059:3061  "32"
+            let _1 := 0x20
+            /// @src 86:3033:3248  "if (bytes(value).length < 32) {..."
+            switch /** @src 86:3037:3061  "bytes(value).length < 32" */ lt(expr, /** @src 86:3059:3061  "32" */ _1)
+            case /** @src 86:3033:3248  "if (bytes(value).length < 32) {..." */ 0 {
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                if gt(expr, sub(shl(64, 1), 1))
+                {
+                    mstore(0, shl(224, 0x4e487b71))
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                /// @src 90:3432:3445  "_nameFallback"
+                let _2 := 0x05
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let _3 := sload(/** @src 90:3432:3445  "_nameFallback" */ _2)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let length := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let _4 := 1
+                length := shr(_4, _3)
+                let outOfPlaceEncoding := and(_3, _4)
+                if iszero(outOfPlaceEncoding) { length := and(length, 0x7f) }
+                if eq(outOfPlaceEncoding, lt(length, /** @src 86:3059:3061  "32" */ _1))
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ shl(224, 0x4e487b71))
+                    mstore(4, 0x22)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x24)
+                }
+                if gt(length, 31)
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 90:3432:3445  "_nameFallback" */ _2)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let data := keccak256(/** @src -1:-1:-1 */ 0, /** @src 86:3059:3061  "32" */ _1)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let _5 := add(data, shr(/** @src 90:3432:3445  "_nameFallback" */ _2, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(length, 31)))
+                    let start := add(data, shr(/** @src 90:3432:3445  "_nameFallback" */ _2, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(expr, 31)))
+                    for { } lt(start, _5) { start := add(start, _4) }
+                    {
+                        sstore(start, /** @src -1:-1:-1 */ 0)
+                    }
+                }
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let srcOffset := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                srcOffset := /** @src 86:3059:3061  "32" */ _1
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                switch gt(expr, 31)
+                case 1 {
+                    let loopEnd := and(expr, not(31))
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 90:3432:3445  "_nameFallback" */ _2)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let dstPtr := keccak256(/** @src -1:-1:-1 */ 0, /** @src 86:3059:3061  "32" */ _1)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let i := /** @src -1:-1:-1 */ 0
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    for { }
+                    lt(i, loopEnd)
+                    {
+                        i := add(i, /** @src 86:3059:3061  "32" */ _1)
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    {
+                        sstore(dstPtr, mload(add(var_value_mpos, srcOffset)))
+                        dstPtr := add(dstPtr, _4)
+                        srcOffset := add(srcOffset, /** @src 86:3059:3061  "32" */ _1)
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    if lt(loopEnd, expr)
+                    {
+                        let lastValue := mload(add(var_value_mpos, srcOffset))
+                        sstore(dstPtr, and(lastValue, not(shr(and(shl(3, expr), 248), not(0)))))
+                    }
+                    sstore(/** @src 90:3432:3445  "_nameFallback" */ _2, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(shl(_4, expr), _4))
+                }
+                default {
+                    let value := /** @src -1:-1:-1 */ 0
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    if expr
+                    {
+                        value := mload(add(var_value_mpos, srcOffset))
+                    }
+                    sstore(/** @src 90:3432:3445  "_nameFallback" */ _2, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ or(and(value, not(shr(shl(3, expr), not(0)))), shl(_4, expr)))
+                }
+                /// @src 86:3195:3237  "return ShortString.wrap(FALLBACK_SENTINEL)"
+                var_ := /** @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF" */ 0xff
+                /// @src 86:3195:3237  "return ShortString.wrap(FALLBACK_SENTINEL)"
+                leave
+            }
+            default /// @src 86:3033:3248  "if (bytes(value).length < 32) {..."
+            {
+                /// @src 86:1836:1908  "if (bstr.length > 31) {..."
+                if /** @src 86:1840:1856  "bstr.length > 31" */ gt(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(/** @src 86:1840:1851  "bstr.length" */ var_value_mpos), /** @src 86:1854:1856  "31" */ 0x1f)
+                /// @src 86:1836:1908  "if (bstr.length > 31) {..."
+                {
+                    /// @src 86:1879:1897  "StringTooLong(str)"
+                    let _6 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                    /// @src 86:1879:1897  "StringTooLong(str)"
+                    mstore(_6, shl(224, 0x305a27a9))
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 86:1879:1897  "StringTooLong(str)" */ add(_6, 4), /** @src 86:3059:3061  "32" */ _1)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let length_1 := mload(var_value_mpos)
+                    mstore(add(/** @src 86:1879:1897  "StringTooLong(str)" */ _6, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36), length_1)
+                    let i_1 := /** @src -1:-1:-1 */ 0
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    for { }
+                    lt(i_1, length_1)
+                    {
+                        i_1 := add(i_1, /** @src 86:3059:3061  "32" */ _1)
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    {
+                        mstore(add(add(/** @src 86:1879:1897  "StringTooLong(str)" */ _6, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ i_1), 68), mload(add(add(var_value_mpos, i_1), /** @src 86:3059:3061  "32" */ _1)))
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(add(add(/** @src 86:1879:1897  "StringTooLong(str)" */ _6, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ length_1), 68), /** @src -1:-1:-1 */ 0)
+                    /// @src 86:1879:1897  "StringTooLong(str)"
+                    revert(_6, add(sub(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(/** @src 86:1879:1897  "StringTooLong(str)" */ _6, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ and(add(length_1, /** @src 86:1854:1856  "31" */ 0x1f), /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ not(31))), /** @src 86:1879:1897  "StringTooLong(str)" */ _6), /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 68))
+                }
+                /// @src 86:1957:1970  "bytes32(bstr)"
+                let value_1 := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let length_2 := mload(var_value_mpos)
+                value_1 := /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ mload(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(var_value_mpos, /** @src 86:3059:3061  "32" */ _1))
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                if lt(length_2, /** @src 86:3059:3061  "32" */ _1)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                {
+                    value_1 := and(value_1, shl(shl(3, sub(/** @src 86:3059:3061  "32" */ _1, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ length_2)), not(0)))
+                }
+                /// @src 86:3077:3104  "return toShortString(value)"
+                var_ := /** @src 86:1949:1985  "uint256(bytes32(bstr)) | bstr.length" */ or(value_1, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ length_2)
+                /// @src 86:3077:3104  "return toShortString(value)"
+                leave
+            }
+        }
+        /// @ast-id 57907 @src 86:2914:3254  "function toShortStringWithFallback(string memory value, string storage store) internal returns (ShortString) {..."
+        function fun_toShortStringWithFallback(var_value_mpos) -> var
+        {
+            /// @src 86:3037:3056  "bytes(value).length"
+            let expr := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(/** @src 86:3037:3049  "bytes(value)" */ var_value_mpos)
+            /// @src 86:3059:3061  "32"
+            let _1 := 0x20
+            /// @src 86:3033:3248  "if (bytes(value).length < 32) {..."
+            switch /** @src 86:3037:3061  "bytes(value).length < 32" */ lt(expr, /** @src 86:3059:3061  "32" */ _1)
+            case /** @src 86:3033:3248  "if (bytes(value).length < 32) {..." */ 0 {
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                if gt(expr, sub(shl(64, 1), 1))
+                {
+                    mstore(0, shl(224, 0x4e487b71))
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                let _2 := sload(/** @src 90:3501:3517  "_versionFallback" */ 0x06)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let length := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let _3 := 1
+                length := shr(_3, _2)
+                let outOfPlaceEncoding := and(_2, _3)
+                if iszero(outOfPlaceEncoding) { length := and(length, 0x7f) }
+                if eq(outOfPlaceEncoding, lt(length, /** @src 86:3059:3061  "32" */ _1))
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ shl(224, 0x4e487b71))
+                    mstore(4, 0x22)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x24)
+                }
+                if gt(length, 31)
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 90:3501:3517  "_versionFallback" */ 0x06)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let data := keccak256(/** @src -1:-1:-1 */ 0, /** @src 86:3059:3061  "32" */ _1)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let _4 := add(data, shr(5, add(length, 31)))
+                    let start := add(data, shr(5, add(expr, 31)))
+                    for { } lt(start, _4) { start := add(start, _3) }
+                    {
+                        sstore(start, /** @src -1:-1:-1 */ 0)
+                    }
+                }
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let srcOffset := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                srcOffset := /** @src 86:3059:3061  "32" */ _1
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                switch gt(expr, 31)
+                case 1 {
+                    let loopEnd := and(expr, not(31))
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 90:3501:3517  "_versionFallback" */ 0x06)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let dstPtr := keccak256(/** @src -1:-1:-1 */ 0, /** @src 86:3059:3061  "32" */ _1)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let i := /** @src -1:-1:-1 */ 0
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    for { }
+                    lt(i, loopEnd)
+                    {
+                        i := add(i, /** @src 86:3059:3061  "32" */ _1)
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    {
+                        sstore(dstPtr, mload(add(var_value_mpos, srcOffset)))
+                        dstPtr := add(dstPtr, _3)
+                        srcOffset := add(srcOffset, /** @src 86:3059:3061  "32" */ _1)
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    if lt(loopEnd, expr)
+                    {
+                        let lastValue := mload(add(var_value_mpos, srcOffset))
+                        sstore(dstPtr, and(lastValue, not(shr(and(shl(3, expr), 248), not(0)))))
+                    }
+                    sstore(/** @src 90:3501:3517  "_versionFallback" */ 0x06, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(shl(_3, expr), _3))
+                }
+                default {
+                    let value := /** @src -1:-1:-1 */ 0
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    if expr
+                    {
+                        value := mload(add(var_value_mpos, srcOffset))
+                    }
+                    sstore(/** @src 90:3501:3517  "_versionFallback" */ 0x06, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ or(and(value, not(shr(shl(3, expr), not(0)))), shl(_3, expr)))
+                }
+                /// @src 86:3195:3237  "return ShortString.wrap(FALLBACK_SENTINEL)"
+                var := /** @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF" */ 0xff
+                /// @src 86:3195:3237  "return ShortString.wrap(FALLBACK_SENTINEL)"
+                leave
+            }
+            default /// @src 86:3033:3248  "if (bytes(value).length < 32) {..."
+            {
+                /// @src 86:1836:1908  "if (bstr.length > 31) {..."
+                if /** @src 86:1840:1856  "bstr.length > 31" */ gt(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(/** @src 86:1840:1851  "bstr.length" */ var_value_mpos), /** @src 86:1854:1856  "31" */ 0x1f)
+                /// @src 86:1836:1908  "if (bstr.length > 31) {..."
+                {
+                    /// @src 86:1879:1897  "StringTooLong(str)"
+                    let _5 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                    /// @src 86:1879:1897  "StringTooLong(str)"
+                    mstore(_5, shl(224, 0x305a27a9))
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 86:1879:1897  "StringTooLong(str)" */ add(_5, 4), /** @src 86:3059:3061  "32" */ _1)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let length_1 := mload(var_value_mpos)
+                    mstore(add(/** @src 86:1879:1897  "StringTooLong(str)" */ _5, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36), length_1)
+                    let i_1 := /** @src -1:-1:-1 */ 0
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    for { }
+                    lt(i_1, length_1)
+                    {
+                        i_1 := add(i_1, /** @src 86:3059:3061  "32" */ _1)
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    {
+                        mstore(add(add(/** @src 86:1879:1897  "StringTooLong(str)" */ _5, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ i_1), 68), mload(add(add(var_value_mpos, i_1), /** @src 86:3059:3061  "32" */ _1)))
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(add(add(/** @src 86:1879:1897  "StringTooLong(str)" */ _5, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ length_1), 68), /** @src -1:-1:-1 */ 0)
+                    /// @src 86:1879:1897  "StringTooLong(str)"
+                    revert(_5, add(sub(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(/** @src 86:1879:1897  "StringTooLong(str)" */ _5, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ and(add(length_1, /** @src 86:1854:1856  "31" */ 0x1f), /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ not(31))), /** @src 86:1879:1897  "StringTooLong(str)" */ _5), /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 68))
+                }
+                /// @src 86:1957:1970  "bytes32(bstr)"
+                let value_1 := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let length_2 := mload(var_value_mpos)
+                value_1 := /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ mload(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(var_value_mpos, /** @src 86:3059:3061  "32" */ _1))
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                if lt(length_2, /** @src 86:3059:3061  "32" */ _1)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                {
+                    value_1 := and(value_1, shl(shl(3, sub(/** @src 86:3059:3061  "32" */ _1, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ length_2)), not(0)))
+                }
+                /// @src 86:3077:3104  "return toShortString(value)"
+                var := /** @src 86:1949:1985  "uint256(bytes32(bstr)) | bstr.length" */ or(value_1, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ length_2)
+                /// @src 86:3077:3104  "return toShortString(value)"
+                leave
+            }
+        }
+    }
+    /// @use-src 75:"dependencies/openzepplin-contracts-1/contracts/token/ERC20/ERC20.sol", 77:"dependencies/openzepplin-contracts-1/contracts/token/ERC20/extensions/ERC20Permit.sol", 80:"dependencies/openzepplin-contracts-1/contracts/utils/Context.sol", 83:"dependencies/openzepplin-contracts-1/contracts/utils/Nonces.sol", 86:"dependencies/openzepplin-contracts-1/contracts/utils/ShortStrings.sol", 89:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/ECDSA.sol", 90:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/EIP712.sol", 93:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/MessageHashUtils.sol", 116:"test/Resolver.t.sol"
+    object "MockPermitToken_67078_deployed" {
+        code {
+            {
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let _1 := memoryguard(0x80)
+                let _2 := 64
+                mstore(_2, _1)
+                let _3 := 4
+                if iszero(lt(calldatasize(), _3))
+                {
+                    switch shr(224, calldataload(0))
+                    case 0x06fdde03 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let ret := 0
+                        let slotValue := sload(/** @src 75:1856:1861  "_name" */ 0x03)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let length := extract_byte_array_length(slotValue)
+                        mstore(_1, length)
+                        let _4 := 0x20
+                        let _5 := 1
+                        switch and(slotValue, 1)
+                        case 0 {
+                            mstore(add(_1, _4), and(slotValue, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00))
+                            ret := add(add(_1, shl(5, iszero(iszero(length)))), _4)
+                        }
+                        case 1 {
+                            mstore(0, /** @src 75:1856:1861  "_name" */ 0x03)
+                            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                            let dataPos := 87903029871075914254377627908054574944891091886930582284385770809450030037083
+                            let i := 0
+                            for { } lt(i, length) { i := add(i, _4) }
+                            {
+                                mstore(add(add(_1, i), _4), sload(dataPos))
+                                dataPos := add(dataPos, _5)
+                            }
+                            ret := add(add(_1, i), _4)
+                        }
+                        finalize_allocation(_1, sub(ret, _1))
+                        let memPos := mload(_2)
+                        mstore(memPos, _4)
+                        return(memPos, sub(abi_encode_string(_1, add(memPos, _4)), memPos))
+                    }
+                    case 0x095ea7b3 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0 := abi_decode_address_6102()
+                        /// @src 75:8842:8846  "true"
+                        fun_approve(/** @src 80:735:745  "msg.sender" */ caller(), /** @src 75:8842:8846  "true" */ value0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ calldataload(36))
+                        let memPos_1 := mload(_2)
+                        mstore(memPos_1, 1)
+                        return(memPos_1, 32)
+                    }
+                    case 0x18160ddd {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let _6 := sload(/** @src 75:2927:2939  "_totalSupply" */ 0x02)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let memPos_2 := mload(_2)
+                        mstore(memPos_2, _6)
+                        return(memPos_2, 32)
+                    }
+                    case 0x23b872dd {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 96) { revert(0, 0) }
+                        let value0_1 := abi_decode_address_6102()
+                        let value1 := abi_decode_address()
+                        let value := calldataload(68)
+                        let _7 := and(value0_1, 0xffffffffffffffffffffffffffffffffffffffff)
+                        mstore(0, _7)
+                        mstore(32, 1)
+                        let _8 := keccak256(0, _2)
+                        mstore(0, /** @src 80:735:745  "msg.sender" */ caller())
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        mstore(32, _8)
+                        let _9 := sload(keccak256(0, _2))
+                        /// @src 75:10576:10886  "if (currentAllowance != type(uint256).max) {..."
+                        if /** @src 75:10580:10617  "currentAllowance != type(uint256).max" */ iszero(eq(_9, /** @src 75:10600:10617  "type(uint256).max" */ 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))
+                        /// @src 75:10576:10886  "if (currentAllowance != type(uint256).max) {..."
+                        {
+                            /// @src 75:10633:10763  "if (currentAllowance < value) {..."
+                            if /** @src 75:10637:10661  "currentAllowance < value" */ lt(_9, value)
+                            /// @src 75:10633:10763  "if (currentAllowance < value) {..."
+                            {
+                                /// @src 75:10688:10748  "ERC20InsufficientAllowance(spender, currentAllowance, value)"
+                                let _10 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+                                /// @src 75:10688:10748  "ERC20InsufficientAllowance(spender, currentAllowance, value)"
+                                mstore(_10, 113783637537046220580294842460202942996922804704387883571421304957560592269312)
+                                revert(_10, sub(abi_encode_address_uint256_uint256(add(_10, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3), /** @src 80:735:745  "msg.sender" */ caller(), /** @src 75:10688:10748  "ERC20InsufficientAllowance(spender, currentAllowance, value)" */ _9, value), _10))
+                            }
+                            /// @src 75:9809:9898  "if (owner == address(0)) {..."
+                            if /** @src 75:9813:9832  "owner == address(0)" */ iszero(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _7)
+                            /// @src 75:9809:9898  "if (owner == address(0)) {..."
+                            {
+                                /// @src 75:9855:9887  "ERC20InvalidApprover(address(0))"
+                                let _11 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+                                /// @src 75:9855:9887  "ERC20InvalidApprover(address(0))"
+                                mstore(_11, 104037028092515893726001520362636891260727956781316711601021079992931996139520)
+                                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                                mstore(/** @src 75:9855:9887  "ERC20InvalidApprover(address(0))" */ add(_11, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3), 0)
+                                /// @src 75:9855:9887  "ERC20InvalidApprover(address(0))"
+                                revert(_11, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                            }
+                            /// @src 75:9907:9997  "if (spender == address(0)) {..."
+                            if /** @src 75:9911:9932  "spender == address(0)" */ iszero(/** @src 80:735:745  "msg.sender" */ caller())
+                            /// @src 75:9907:9997  "if (spender == address(0)) {..."
+                            {
+                                /// @src 75:9955:9986  "ERC20InvalidSpender(address(0))"
+                                let _12 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+                                /// @src 75:9955:9986  "ERC20InvalidSpender(address(0))"
+                                mstore(_12, 67013067837691842510527244137371101597559497121555267467637600263595196678144)
+                                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                                mstore(/** @src 75:9955:9986  "ERC20InvalidSpender(address(0))" */ add(_12, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3), 0)
+                                /// @src 75:9955:9986  "ERC20InvalidSpender(address(0))"
+                                revert(_12, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                            }
+                            mstore(0, _7)
+                            mstore(32, 1)
+                            let _13 := keccak256(0, _2)
+                            mstore(0, /** @src 80:735:745  "msg.sender" */ caller())
+                            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                            mstore(32, _13)
+                            sstore(keccak256(0, _2), sub(/** @src 75:10829:10853  "currentAllowance - value" */ _9, value))
+                        }
+                        /// @src 75:4986:4991  "value"
+                        fun_transfer(value0_1, value1, value)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let memPos_3 := mload(_2)
+                        mstore(memPos_3, 1)
+                        return(memPos_3, 32)
+                    }
+                    case 0x313ce567 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let memPos_4 := mload(_2)
+                        mstore(memPos_4, /** @src 75:2780:2782  "18" */ 0x12)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        return(memPos_4, 32)
+                    }
+                    case 0x3644e515 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let ret_1 := /** @src 77:2744:2764  "_domainSeparatorV4()" */ fun_domainSeparatorV4()
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let memPos_5 := mload(_2)
+                        mstore(memPos_5, ret_1)
+                        return(memPos_5, 32)
+                    }
+                    case 0x40c10f19 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0_2 := abi_decode_address_6102()
+                        let value_1 := calldataload(36)
+                        let _14 := and(/** @src 75:7528:7549  "account == address(0)" */ value0_2, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0xffffffffffffffffffffffffffffffffffffffff)
+                        /// @src 75:7524:7615  "if (account == address(0)) {..."
+                        if /** @src 75:7528:7549  "account == address(0)" */ iszero(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _14)
+                        /// @src 75:7524:7615  "if (account == address(0)) {..."
+                        {
+                            /// @src 75:7572:7604  "ERC20InvalidReceiver(address(0))"
+                            let _15 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+                            /// @src 75:7572:7604  "ERC20InvalidReceiver(address(0))"
+                            mstore(_15, 106866302382933830282767374441795285966603954588932351183898184523139384344576)
+                            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                            mstore(/** @src 75:7572:7604  "ERC20InvalidReceiver(address(0))" */ add(_15, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3), 0)
+                            /// @src 75:7572:7604  "ERC20InvalidReceiver(address(0))"
+                            revert(_15, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                        }
+                        let _16 := sload(/** @src 75:6233:6254  "_totalSupply += value" */ 0x02)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let sum := add(_16, value_1)
+                        if gt(_16, sum)
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x11)
+                            revert(0, 36)
+                        }
+                        sstore(/** @src 75:6233:6254  "_totalSupply += value" */ 0x02, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ sum)
+                        mstore(0, _14)
+                        mstore(0x20, 0)
+                        let dataSlot := keccak256(0, _2)
+                        sstore(dataSlot, add(sload(/** @src 75:7021:7043  "_balances[to] += value" */ dataSlot), /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ value_1))
+                        /// @src 75:7083:7108  "Transfer(from, to, value)"
+                        let _17 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+                        mstore(_17, value_1)
+                        /// @src 75:7083:7108  "Transfer(from, to, value)"
+                        log3(_17, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x20, /** @src 75:7083:7108  "Transfer(from, to, value)" */ 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0, /** @src 75:7083:7108  "Transfer(from, to, value)" */ _14)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        return(0, 0)
+                    }
+                    case 0x70a08231 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        mstore(0, and(abi_decode_address_6102(), 0xffffffffffffffffffffffffffffffffffffffff))
+                        mstore(32, 0)
+                        let _18 := sload(keccak256(0, _2))
+                        let memPos_6 := mload(_2)
+                        mstore(memPos_6, _18)
+                        return(memPos_6, 32)
+                    }
+                    case 0x7ecebe00 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        mstore(0, and(abi_decode_address_6102(), 0xffffffffffffffffffffffffffffffffffffffff))
+                        mstore(32, /** @src 83:624:631  "_nonces" */ 0x07)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let _19 := sload(keccak256(0, _2))
+                        let memPos_7 := mload(_2)
+                        mstore(memPos_7, _19)
+                        return(memPos_7, 32)
+                    }
+                    case 0x84b0196e {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 90:6092:6140  "return _name.toStringWithFallback(_nameFallback)"
+                        let var_mpos := /** @src 90:6099:6140  "_name.toStringWithFallback(_nameFallback)" */ fun_toStringWithFallback(/** @src 90:6099:6104  "_name" */ loadimmutable("58725"))
+                        /// @src 90:6547:6601  "return _version.toStringWithFallback(_versionFallback)"
+                        let var_mpos_1 := /** @src 90:6554:6601  "_version.toStringWithFallback(_versionFallback)" */ fun_toStringWithFallback_6112(/** @src 90:6554:6562  "_version" */ loadimmutable("58728"))
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let memPtr := mload(_2)
+                        let _20 := 0x20
+                        let newFreePtr := add(memPtr, 0x20)
+                        if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x41)
+                            revert(0, 0x24)
+                        }
+                        mstore(_2, newFreePtr)
+                        mstore(memPtr, 0)
+                        let memPos_8 := mload(_2)
+                        mstore(memPos_8, 0x0f00000000000000000000000000000000000000000000000000000000000000)
+                        mstore(add(memPos_8, 0x20), 224)
+                        let tail := abi_encode_string(var_mpos, add(memPos_8, 224))
+                        mstore(add(memPos_8, _2), sub(tail, memPos_8))
+                        let tail_1 := abi_encode_string(var_mpos_1, tail)
+                        mstore(add(memPos_8, 96), /** @src 90:5590:5603  "block.chainid" */ chainid())
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        mstore(add(memPos_8, 128), /** @src 90:5625:5629  "this" */ address())
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        mstore(add(memPos_8, 160), 0)
+                        mstore(add(memPos_8, 192), sub(tail_1, memPos_8))
+                        let pos := tail_1
+                        let length_1 := mload(memPtr)
+                        mstore(tail_1, length_1)
+                        pos := add(tail_1, 0x20)
+                        let srcPtr := newFreePtr
+                        let i_1 := 0
+                        for { } lt(i_1, length_1) { i_1 := add(i_1, 1) }
+                        {
+                            mstore(pos, mload(srcPtr))
+                            pos := add(pos, _20)
+                            srcPtr := add(srcPtr, _20)
+                        }
+                        return(memPos_8, sub(pos, memPos_8))
+                    }
+                    case 0x95d89b41 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let memPtr_1 := mload(_2)
+                        let ret_2 := 0
+                        let slotValue_1 := sload(_3)
+                        let length_2 := extract_byte_array_length(slotValue_1)
+                        mstore(memPtr_1, length_2)
+                        let _21 := 0x20
+                        let _22 := 1
+                        switch and(slotValue_1, 1)
+                        case 0 {
+                            mstore(add(memPtr_1, _21), and(slotValue_1, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00))
+                            ret_2 := add(add(memPtr_1, shl(5, iszero(iszero(length_2)))), _21)
+                        }
+                        case 1 {
+                            mstore(0, _3)
+                            let dataPos_1 := 62514009886607029107290561805838585334079798074568712924583230797734656856475
+                            let i_2 := 0
+                            for { } lt(i_2, length_2) { i_2 := add(i_2, _21) }
+                            {
+                                mstore(add(add(memPtr_1, i_2), _21), sload(dataPos_1))
+                                dataPos_1 := add(dataPos_1, _22)
+                            }
+                            ret_2 := add(add(memPtr_1, i_2), _21)
+                        }
+                        finalize_allocation(memPtr_1, sub(ret_2, memPtr_1))
+                        let memPos_9 := mload(_2)
+                        mstore(memPos_9, _21)
+                        return(memPos_9, sub(abi_encode_string(memPtr_1, add(memPos_9, _21)), memPos_9))
+                    }
+                    case 0xa9059cbb {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0_3 := abi_decode_address_6102()
+                        /// @src 75:3459:3464  "value"
+                        fun_transfer(/** @src 80:735:745  "msg.sender" */ caller(), /** @src 75:3459:3464  "value" */ value0_3, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ calldataload(36))
+                        let memPos_10 := mload(_2)
+                        mstore(memPos_10, 1)
+                        return(memPos_10, 32)
+                    }
+                    case 0xd505accf {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 224) { revert(0, 0) }
+                        let value0_4 := abi_decode_address_6102()
+                        let value1_1 := abi_decode_address()
+                        let value_2 := calldataload(68)
+                        let value_3 := calldataload(100)
+                        let value_4 := calldataload(132)
+                        if iszero(eq(value_4, and(value_4, 0xff))) { revert(0, 0) }
+                        /// @src 77:1882:1979  "if (block.timestamp > deadline) {..."
+                        if /** @src 77:1886:1912  "block.timestamp > deadline" */ gt(/** @src 77:1886:1901  "block.timestamp" */ timestamp(), /** @src 77:1886:1912  "block.timestamp > deadline" */ value_3)
+                        /// @src 77:1882:1979  "if (block.timestamp > deadline) {..."
+                        {
+                            /// @src 77:1935:1968  "ERC2612ExpiredSignature(deadline)"
+                            let _23 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+                            /// @src 77:1935:1968  "ERC2612ExpiredSignature(deadline)"
+                            mstore(_23, 44540578843098772919478587545923646303017899474682238397713263778553124618240)
+                            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                            mstore(/** @src 77:1935:1968  "ERC2612ExpiredSignature(deadline)" */ add(_23, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3), value_3)
+                            /// @src 77:1935:1968  "ERC2612ExpiredSignature(deadline)"
+                            revert(_23, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                        }
+                        let _24 := 0xffffffffffffffffffffffffffffffffffffffff
+                        let _25 := and(value0_4, _24)
+                        mstore(0, _25)
+                        mstore(32, /** @src 83:1121:1128  "_nonces" */ 0x07)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let dataSlot_1 := keccak256(0, _2)
+                        let _26 := sload(/** @src 83:1121:1137  "_nonces[owner]++" */ dataSlot_1)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        sstore(dataSlot_1, add(/** @src 83:1121:1137  "_nonces[owner]++" */ _26, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 1))
+                        /// @src 77:2020:2098  "abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline)"
+                        let expr_mpos := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+                        /// @src 77:2020:2098  "abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline)"
+                        let _27 := add(expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 32)
+                        mstore(_27, /** @src 77:1024:1119  "keccak256(\"Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)\")" */ 0x6e71edae12b1b97f4d1f60370fef10105fa2faae0126114a169c64845d6126c9)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        mstore(/** @src 77:1024:1119  "keccak256(\"Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)\")" */ add(/** @src 77:2020:2098  "abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline)" */ expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _2), _25)
+                        mstore(/** @src 77:1024:1119  "keccak256(\"Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)\")" */ add(/** @src 77:2020:2098  "abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline)" */ expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 96), and(value1_1, _24))
+                        mstore(/** @src 77:1024:1119  "keccak256(\"Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)\")" */ add(/** @src 77:2020:2098  "abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline)" */ expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 128), value_2)
+                        mstore(/** @src 77:1024:1119  "keccak256(\"Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)\")" */ add(/** @src 77:2020:2098  "abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline)" */ expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 160), _26)
+                        mstore(/** @src 77:1024:1119  "keccak256(\"Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)\")" */ add(/** @src 77:2020:2098  "abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline)" */ expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 192), value_3)
+                        /// @src 77:2020:2098  "abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline)"
+                        mstore(expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 192)
+                        let newFreePtr_1 := add(expr_mpos, 224)
+                        if or(gt(newFreePtr_1, 0xffffffffffffffff), lt(newFreePtr_1, expr_mpos))
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x41)
+                            revert(0, 0x24)
+                        }
+                        mstore(_2, newFreePtr_1)
+                        /// @src 77:2010:2099  "keccak256(abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline))"
+                        let _28 := keccak256(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _27, mload(/** @src 77:2010:2099  "keccak256(abi.encode(PERMIT_TYPEHASH, owner, spender, value, _useNonce(owner), deadline))" */ expr_mpos))
+                        /// @src 90:5053:5073  "_domainSeparatorV4()"
+                        let _29 := fun_domainSeparatorV4()
+                        /// @src 93:3515:3748  "assembly {..."
+                        let usr$ptr := mload(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _2)
+                        /// @src 93:3515:3748  "assembly {..."
+                        mstore(usr$ptr, "\x19\x01")
+                        mstore(add(usr$ptr, 0x02), _29)
+                        mstore(add(usr$ptr, 0x22), _28)
+                        /// @src 89:6967:6992  "tryRecover(hash, v, r, s)"
+                        let expr_component, expr_component_1, expr_component_2 := fun_tryRecover(/** @src 93:3515:3748  "assembly {..." */ keccak256(usr$ptr, 0x42), /** @src 89:6967:6992  "tryRecover(hash, v, r, s)" */ value_4, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ calldataload(164), calldataload(196))
+                        /// @src 89:7021:7029  "errorArg"
+                        fun_throwError(expr_component_1, expr_component_2)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let _30 := and(/** @src 77:2223:2238  "signer != owner" */ expr_component, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _24)
+                        /// @src 77:2219:2307  "if (signer != owner) {..."
+                        if /** @src 77:2223:2238  "signer != owner" */ iszero(eq(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _30, _25))
+                        /// @src 77:2219:2307  "if (signer != owner) {..."
+                        {
+                            /// @src 77:2261:2296  "ERC2612InvalidSigner(signer, owner)"
+                            let _31 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(_2)
+                            /// @src 77:2261:2296  "ERC2612InvalidSigner(signer, owner)"
+                            mstore(_31, 34149718579681734090623783807632257043644090228937683185826250611175605665792)
+                            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                            mstore(/** @src 77:2261:2296  "ERC2612InvalidSigner(signer, owner)" */ add(_31, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _3), _30)
+                            mstore(/** @src 77:1024:1119  "keccak256(\"Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)\")" */ add(/** @src 77:2261:2296  "ERC2612InvalidSigner(signer, owner)" */ _31, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36), _25)
+                            /// @src 77:2261:2296  "ERC2612InvalidSigner(signer, owner)"
+                            revert(_31, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 68)
+                        }
+                        /// @src 75:8842:8846  "true"
+                        fun_approve(value0_4, value1_1, value_2)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        return(0, 0)
+                    }
+                    case 0xdd62ed3e {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0_5 := abi_decode_address_6102()
+                        let value1_2 := abi_decode_address()
+                        let _32 := 0xffffffffffffffffffffffffffffffffffffffff
+                        mstore(0, and(value0_5, _32))
+                        mstore(32, /** @src 75:3657:3668  "_allowances" */ 0x01)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let _33 := keccak256(0, _2)
+                        mstore(0, and(value1_2, _32))
+                        mstore(32, _33)
+                        let _34 := sload(keccak256(0, _2))
+                        let memPos_11 := mload(_2)
+                        mstore(memPos_11, _34)
+                        return(memPos_11, 32)
+                    }
+                }
+                revert(0, 0)
+            }
+            function abi_encode_string(value, pos) -> end
+            {
+                let length := mload(value)
+                mstore(pos, length)
+                let i := /** @src -1:-1:-1 */ 0
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                for { } lt(i, length) { i := add(i, 0x20) }
+                {
+                    let _1 := 0x20
+                    mstore(add(add(pos, i), _1), mload(add(add(value, i), _1)))
+                }
+                mstore(add(add(pos, length), 0x20), /** @src -1:-1:-1 */ 0)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                end := add(add(pos, and(add(length, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)), 0x20)
+            }
+            function abi_decode_address_6102() -> value
+            {
+                value := calldataload(4)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+            }
+            function abi_decode_address() -> value
+            {
+                value := calldataload(36)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+            }
+            function extract_byte_array_length(data) -> length
+            {
+                length := shr(1, data)
+                let outOfPlaceEncoding := and(data, 1)
+                if iszero(outOfPlaceEncoding) { length := and(length, 0x7f) }
+                if eq(outOfPlaceEncoding, lt(length, 32))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x22)
+                    revert(0, 0x24)
+                }
+            }
+            function finalize_allocation_11524(memPtr)
+            {
+                let newFreePtr := add(memPtr, 64)
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function finalize_allocation(memPtr, size)
+            {
+                let newFreePtr := add(memPtr, and(add(size, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0))
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function abi_encode_address_uint256_uint256(headStart, value0, value1, value2) -> tail
+            {
+                tail := add(headStart, 96)
+                mstore(headStart, and(value0, 0xffffffffffffffffffffffffffffffffffffffff))
+                mstore(add(headStart, 32), value1)
+                mstore(add(headStart, 64), value2)
+            }
+            /// @ast-id 56802 @src 75:5393:5693  "function _transfer(address from, address to, uint256 value) internal {..."
+            function fun_transfer(var_from, var_to, var_value)
+            {
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let _1 := 0xffffffffffffffffffffffffffffffffffffffff
+                let _2 := and(/** @src 75:5476:5494  "from == address(0)" */ var_from, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _1)
+                /// @src 75:5472:5558  "if (from == address(0)) {..."
+                if /** @src 75:5476:5494  "from == address(0)" */ iszero(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _2)
+                /// @src 75:5472:5558  "if (from == address(0)) {..."
+                {
+                    /// @src 75:5517:5547  "ERC20InvalidSender(address(0))"
+                    let _3 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                    /// @src 75:5517:5547  "ERC20InvalidSender(address(0))"
+                    mstore(_3, 68198509956940216380413531766918777571937613791289432329593386709229466812416)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 75:5517:5547  "ERC20InvalidSender(address(0))" */ add(_3, 4), /** @src 75:5492:5493  "0" */ 0x00)
+                    /// @src 75:5517:5547  "ERC20InvalidSender(address(0))"
+                    revert(_3, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                }
+                let _4 := and(/** @src 75:5571:5587  "to == address(0)" */ var_to, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _1)
+                /// @src 75:5567:5653  "if (to == address(0)) {..."
+                if /** @src 75:5571:5587  "to == address(0)" */ iszero(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _4)
+                /// @src 75:5567:5653  "if (to == address(0)) {..."
+                {
+                    /// @src 75:5610:5642  "ERC20InvalidReceiver(address(0))"
+                    let _5 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                    /// @src 75:5610:5642  "ERC20InvalidReceiver(address(0))"
+                    mstore(_5, 106866302382933830282767374441795285966603954588932351183898184523139384344576)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 75:5610:5642  "ERC20InvalidReceiver(address(0))" */ add(_5, 4), /** @src 75:5492:5493  "0" */ 0x00)
+                    /// @src 75:5610:5642  "ERC20InvalidReceiver(address(0))"
+                    revert(_5, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                }
+                mstore(/** @src 75:6093:6633  "if (from == address(0)) {..." */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _2)
+                mstore(0x20, /** @src 75:6093:6633  "if (from == address(0)) {..." */ 0)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let _6 := sload(keccak256(/** @src 75:6093:6633  "if (from == address(0)) {..." */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x40))
+                /// @src 75:6336:6451  "if (fromBalance < value) {..."
+                if /** @src 75:6340:6359  "fromBalance < value" */ lt(_6, var_value)
+                /// @src 75:6336:6451  "if (fromBalance < value) {..."
+                {
+                    /// @src 75:6386:6436  "ERC20InsufficientBalance(from, fromBalance, value)"
+                    let _7 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(0x40)
+                    /// @src 75:6386:6436  "ERC20InsufficientBalance(from, fromBalance, value)"
+                    mstore(_7, 103270137285038713505533292310291154048203540297779523971534925900267697209344)
+                    revert(_7, sub(abi_encode_address_uint256_uint256(add(_7, 4), var_from, _6, var_value), _7))
+                }
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                mstore(/** @src 75:6093:6633  "if (from == address(0)) {..." */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _2)
+                mstore(0x20, /** @src 75:6093:6633  "if (from == address(0)) {..." */ 0)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                sstore(keccak256(/** @src 75:6093:6633  "if (from == address(0)) {..." */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x40), sub(/** @src 75:6589:6608  "fromBalance - value" */ _6, var_value))
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                mstore(/** @src 75:6093:6633  "if (from == address(0)) {..." */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _4)
+                let dataSlot := keccak256(/** @src 75:6093:6633  "if (from == address(0)) {..." */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x40)
+                sstore(dataSlot, add(sload(/** @src 75:7021:7043  "_balances[to] += value" */ dataSlot), /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ var_value))
+                /// @src 75:7083:7108  "Transfer(from, to, value)"
+                let _8 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(0x40)
+                mstore(_8, var_value)
+                /// @src 75:7083:7108  "Transfer(from, to, value)"
+                log3(_8, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x20, /** @src 75:7083:7108  "Transfer(from, to, value)" */ 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef, _2, _4)
+            }
+            /// @ast-id 58816 @src 90:3845:4107  "function _domainSeparatorV4() internal view returns (bytes32) {..."
+            function fun_domainSeparatorV4() -> var
+            {
+                /// @src 90:3921:3984  "address(this) == _cachedThis && block.chainid == _cachedChainId"
+                let expr := /** @src 90:3921:3949  "address(this) == _cachedThis" */ eq(/** @src 90:3929:3933  "this" */ address(), /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ and(/** @src 90:3938:3949  "_cachedThis" */ loadimmutable("58718"), /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0xffffffffffffffffffffffffffffffffffffffff))
+                /// @src 90:3921:3984  "address(this) == _cachedThis && block.chainid == _cachedChainId"
+                if expr
+                {
+                    expr := /** @src 90:3953:3984  "block.chainid == _cachedChainId" */ eq(/** @src 90:3953:3966  "block.chainid" */ chainid(), /** @src 90:3970:3984  "_cachedChainId" */ loadimmutable("58716"))
+                }
+                /// @src 90:3917:4101  "if (address(this) == _cachedThis && block.chainid == _cachedChainId) {..."
+                switch expr
+                case 0 {
+                    /// @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))"
+                    let expr_mpos := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                    /// @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))"
+                    let _1 := add(expr_mpos, 0x20)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(_1, /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 0x8b73c3c69bb8fe3d512ecc4cf759cc79239f7b179b0ffacaa9a75d522b39400f)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ add(/** @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))" */ expr_mpos, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 64), /** @src 90:4226:4237  "_hashedName" */ loadimmutable("58720"))
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ add(/** @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))" */ expr_mpos, /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 96), /** @src 90:4239:4253  "_hashedVersion" */ loadimmutable("58722"))
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ add(/** @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))" */ expr_mpos, /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 128), /** @src 90:4255:4268  "block.chainid" */ chainid())
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ add(/** @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))" */ expr_mpos, /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 160), /** @src 90:3929:3933  "this" */ address())
+                    /// @src 90:4204:4284  "abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this))"
+                    mstore(expr_mpos, /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 160)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let newFreePtr := add(expr_mpos, /** @src 90:2079:2174  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 192)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, expr_mpos))
+                    {
+                        mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                        mstore(4, 0x41)
+                        revert(0, 0x24)
+                    }
+                    mstore(64, newFreePtr)
+                    /// @src 90:4060:4090  "return _buildDomainSeparator()"
+                    var := /** @src 90:4194:4285  "keccak256(abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this)))" */ keccak256(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _1, mload(/** @src 90:4194:4285  "keccak256(abi.encode(TYPE_HASH, _hashedName, _hashedVersion, block.chainid, address(this)))" */ expr_mpos))
+                    /// @src 90:4060:4090  "return _buildDomainSeparator()"
+                    leave
+                }
+                default /// @src 90:3917:4101  "if (address(this) == _cachedThis && block.chainid == _cachedChainId) {..."
+                {
+                    /// @src 90:4000:4029  "return _cachedDomainSeparator"
+                    var := /** @src 90:4007:4029  "_cachedDomainSeparator" */ loadimmutable("58714")
+                    /// @src 90:4000:4029  "return _cachedDomainSeparator"
+                    leave
+                }
+            }
+            /// @ast-id 57023 @src 75:9701:10133  "function _approve(address owner, address spender, uint256 value, bool emitEvent) internal virtual {..."
+            function fun_approve(var_owner, var_spender, var_value)
+            {
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let _1 := 0xffffffffffffffffffffffffffffffffffffffff
+                let _2 := and(/** @src 75:9813:9832  "owner == address(0)" */ var_owner, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _1)
+                /// @src 75:9809:9898  "if (owner == address(0)) {..."
+                if /** @src 75:9813:9832  "owner == address(0)" */ iszero(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _2)
+                /// @src 75:9809:9898  "if (owner == address(0)) {..."
+                {
+                    /// @src 75:9855:9887  "ERC20InvalidApprover(address(0))"
+                    let _3 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                    /// @src 75:9855:9887  "ERC20InvalidApprover(address(0))"
+                    mstore(_3, 104037028092515893726001520362636891260727956781316711601021079992931996139520)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 75:9855:9887  "ERC20InvalidApprover(address(0))" */ add(_3, 4), /** @src 75:9830:9831  "0" */ 0x00)
+                    /// @src 75:9855:9887  "ERC20InvalidApprover(address(0))"
+                    revert(_3, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                }
+                let _4 := and(/** @src 75:9911:9932  "spender == address(0)" */ var_spender, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _1)
+                /// @src 75:9907:9997  "if (spender == address(0)) {..."
+                if /** @src 75:9911:9932  "spender == address(0)" */ iszero(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _4)
+                /// @src 75:9907:9997  "if (spender == address(0)) {..."
+                {
+                    /// @src 75:9955:9986  "ERC20InvalidSpender(address(0))"
+                    let _5 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                    /// @src 75:9955:9986  "ERC20InvalidSpender(address(0))"
+                    mstore(_5, 67013067837691842510527244137371101597559497121555267467637600263595196678144)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    mstore(/** @src 75:9955:9986  "ERC20InvalidSpender(address(0))" */ add(_5, 4), /** @src 75:9830:9831  "0" */ 0x00)
+                    /// @src 75:9955:9986  "ERC20InvalidSpender(address(0))"
+                    revert(_5, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                }
+                mstore(/** @src 75:9830:9831  "0" */ 0x00, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _2)
+                mstore(0x20, /** @src 75:8842:8846  "true" */ 0x01)
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                let _6 := keccak256(/** @src 75:9830:9831  "0" */ 0x00, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x40)
+                mstore(/** @src 75:9830:9831  "0" */ 0x00, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ _4)
+                mstore(0x20, _6)
+                sstore(keccak256(/** @src 75:9830:9831  "0" */ 0x00, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x40), var_value)
+                /// @src 75:10085:10116  "Approval(owner, spender, value)"
+                let _7 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(0x40)
+                mstore(_7, var_value)
+                /// @src 75:10085:10116  "Approval(owner, spender, value)"
+                log3(_7, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x20, /** @src 75:10085:10116  "Approval(owner, spender, value)" */ 0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925, _2, _4)
+            }
+            /// @ast-id 57934 @src 86:3385:3652  "function toStringWithFallback(ShortString value, string storage store) internal pure returns (string memory) {..."
+            function fun_toStringWithFallback(var_value) -> var_mpos
+            {
+                /// @src 86:3504:3646  "if (ShortString.unwrap(value) != FALLBACK_SENTINEL) {..."
+                switch /** @src 86:3508:3554  "ShortString.unwrap(value) != FALLBACK_SENTINEL" */ iszero(eq(var_value, /** @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF" */ 0xff))
+                case /** @src 86:3504:3646  "if (ShortString.unwrap(value) != FALLBACK_SENTINEL) {..." */ 0 {
+                    /// @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF"
+                    let memPtr := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                    /// @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF"
+                    let ret := /** @src -1:-1:-1 */ 0
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let slotValue := sload(/** @src 90:6126:6139  "_nameFallback" */ 0x05)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let length := extract_byte_array_length(slotValue)
+                    mstore(memPtr, length)
+                    let _1 := 0x20
+                    let _2 := 1
+                    switch and(slotValue, 1)
+                    case 0 {
+                        mstore(add(memPtr, 0x20), and(slotValue, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00))
+                        ret := add(add(memPtr, shl(/** @src 90:6126:6139  "_nameFallback" */ 0x05, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ iszero(iszero(length)))), 0x20)
+                    }
+                    case 1 {
+                        mstore(/** @src -1:-1:-1 */ 0, /** @src 90:6126:6139  "_nameFallback" */ 0x05)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let dataPos := 1546678032441257452667456735582814959992782782816731922691272282333561699760
+                        let i := /** @src -1:-1:-1 */ 0
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        for { } lt(i, length) { i := add(i, _1) }
+                        {
+                            mstore(add(add(memPtr, i), _1), sload(dataPos))
+                            dataPos := add(dataPos, _2)
+                        }
+                        ret := add(add(memPtr, i), 0x20)
+                    }
+                    /// @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF"
+                    finalize_allocation(memPtr, sub(ret, memPtr))
+                    /// @src 86:3623:3635  "return store"
+                    var_mpos := memPtr
+                    leave
+                }
+                default /// @src 86:3504:3646  "if (ShortString.unwrap(value) != FALLBACK_SENTINEL) {..."
+                {
+                    /// @src 86:2652:2692  "uint256(ShortString.unwrap(sstr)) & 0xFF"
+                    let expr := and(var_value, /** @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF" */ 0xff)
+                    /// @src 86:2702:2771  "if (result > 31) {..."
+                    if /** @src 86:2706:2717  "result > 31" */ gt(expr, /** @src 86:2715:2717  "31" */ 0x1f)
+                    /// @src 86:2702:2771  "if (result > 31) {..."
+                    {
+                        /// @src 86:2740:2760  "InvalidShortString()"
+                        let _3 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                        /// @src 86:2740:2760  "InvalidShortString()"
+                        mstore(_3, 81107411607264004649571809002109933425390671767406824669681074432122657177600)
+                        revert(_3, 4)
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let memPtr_1 := mload(64)
+                    finalize_allocation_11524(memPtr_1)
+                    /// @src 86:2367:2457  "assembly {..."
+                    mstore(memPtr_1, expr)
+                    mstore(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(memPtr_1, /** @src 86:2311:2313  "32" */ 0x20), /** @src 86:2367:2457  "assembly {..." */ var_value)
+                    /// @src 86:3570:3592  "return toString(value)"
+                    var_mpos := memPtr_1
+                    leave
+                }
+            }
+            /// @ast-id 57934 @src 86:3385:3652  "function toStringWithFallback(ShortString value, string storage store) internal pure returns (string memory) {..."
+            function fun_toStringWithFallback_6112(var_value) -> var_mpos
+            {
+                /// @src 86:3504:3646  "if (ShortString.unwrap(value) != FALLBACK_SENTINEL) {..."
+                switch /** @src 86:3508:3554  "ShortString.unwrap(value) != FALLBACK_SENTINEL" */ iszero(eq(var_value, /** @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF" */ 0xff))
+                case /** @src 86:3504:3646  "if (ShortString.unwrap(value) != FALLBACK_SENTINEL) {..." */ 0 {
+                    /// @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF"
+                    let memPtr := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                    /// @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF"
+                    let ret := /** @src -1:-1:-1 */ 0
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let slotValue := sload(/** @src 90:6584:6600  "_versionFallback" */ 0x06)
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let length := extract_byte_array_length(slotValue)
+                    mstore(memPtr, length)
+                    let _1 := 0x20
+                    let _2 := 1
+                    switch and(slotValue, 1)
+                    case 0 {
+                        mstore(add(memPtr, 0x20), and(slotValue, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00))
+                        ret := add(add(memPtr, shl(5, iszero(iszero(length)))), 0x20)
+                    }
+                    case 1 {
+                        mstore(/** @src -1:-1:-1 */ 0, /** @src 90:6584:6600  "_versionFallback" */ 0x06)
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        let dataPos := 111414077815863400510004064629973595961579173665589224203503662149373724986687
+                        let i := /** @src -1:-1:-1 */ 0
+                        /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                        for { } lt(i, length) { i := add(i, _1) }
+                        {
+                            mstore(add(add(memPtr, i), _1), sload(dataPos))
+                            dataPos := add(dataPos, _2)
+                        }
+                        ret := add(add(memPtr, i), 0x20)
+                    }
+                    /// @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF"
+                    finalize_allocation(memPtr, sub(ret, memPtr))
+                    /// @src 86:3623:3635  "return store"
+                    var_mpos := memPtr
+                    leave
+                }
+                default /// @src 86:3504:3646  "if (ShortString.unwrap(value) != FALLBACK_SENTINEL) {..."
+                {
+                    /// @src 86:2652:2692  "uint256(ShortString.unwrap(sstr)) & 0xFF"
+                    let expr := and(var_value, /** @src 86:1390:1456  "0x00000000000000000000000000000000000000000000000000000000000000FF" */ 0xff)
+                    /// @src 86:2702:2771  "if (result > 31) {..."
+                    if /** @src 86:2706:2717  "result > 31" */ gt(expr, /** @src 86:2715:2717  "31" */ 0x1f)
+                    /// @src 86:2702:2771  "if (result > 31) {..."
+                    {
+                        /// @src 86:2740:2760  "InvalidShortString()"
+                        let _3 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                        /// @src 86:2740:2760  "InvalidShortString()"
+                        mstore(_3, 81107411607264004649571809002109933425390671767406824669681074432122657177600)
+                        revert(_3, 4)
+                    }
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let memPtr_1 := mload(64)
+                    finalize_allocation_11524(memPtr_1)
+                    /// @src 86:2367:2457  "assembly {..."
+                    mstore(memPtr_1, expr)
+                    mstore(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ add(memPtr_1, /** @src 86:2311:2313  "32" */ 0x20), /** @src 86:2367:2457  "assembly {..." */ var_value)
+                    /// @src 86:3570:3592  "return toString(value)"
+                    var_mpos := memPtr_1
+                    leave
+                }
+            }
+            /// @ast-id 58607 @src 89:5140:6670  "function tryRecover(..."
+            function fun_tryRecover(var_hash, var_v, var_r, var_s) -> var, var_1, var_2
+            {
+                /// @src 89:6182:6346  "if (uint256(s) > 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0) {..."
+                if /** @src 89:6186:6265  "uint256(s) > 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0" */ gt(var_s, /** @src 89:6199:6265  "0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0" */ 0x7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a0)
+                /// @src 89:6182:6346  "if (uint256(s) > 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0) {..."
+                {
+                    /// @src 89:6281:6335  "return (address(0), RecoverError.InvalidSignatureS, s)"
+                    var := /** @src 89:6297:6298  "0" */ 0x00
+                    /// @src 89:6281:6335  "return (address(0), RecoverError.InvalidSignatureS, s)"
+                    var_1 := /** @src 89:6301:6331  "RecoverError.InvalidSignatureS" */ 3
+                    /// @src 89:6281:6335  "return (address(0), RecoverError.InvalidSignatureS, s)"
+                    var_2 := var_s
+                    leave
+                }
+                /// @src 89:6457:6481  "ecrecover(hash, v, r, s)"
+                let _1 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                mstore(_1, var_hash)
+                mstore(add(_1, 32), and(var_v, 0xff))
+                mstore(add(_1, 64), var_r)
+                mstore(add(_1, 96), var_s)
+                /// @src 89:6457:6481  "ecrecover(hash, v, r, s)"
+                mstore(/** @src -1:-1:-1 */ 0, 0)
+                /// @src 89:6457:6481  "ecrecover(hash, v, r, s)"
+                if iszero(staticcall(gas(), 1, _1, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 128, /** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 32))
+                /// @src 89:6457:6481  "ecrecover(hash, v, r, s)"
+                {
+                    /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                    let pos := mload(64)
+                    returndatacopy(pos, /** @src -1:-1:-1 */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ returndatasize())
+                    revert(pos, returndatasize())
+                }
+                /// @src 89:6457:6481  "ecrecover(hash, v, r, s)"
+                let _2 := mload(/** @src -1:-1:-1 */ 0)
+                /// @src 89:6491:6604  "if (signer == address(0)) {..."
+                if /** @src 89:6495:6515  "signer == address(0)" */ iszero(/** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ and(/** @src 89:6495:6515  "signer == address(0)" */ _2, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0xffffffffffffffffffffffffffffffffffffffff))
+                /// @src 89:6491:6604  "if (signer == address(0)) {..."
+                {
+                    /// @src 89:6531:6593  "return (address(0), RecoverError.InvalidSignature, bytes32(0))"
+                    var := /** @src -1:-1:-1 */ 0
+                    /// @src 89:6531:6593  "return (address(0), RecoverError.InvalidSignature, bytes32(0))"
+                    var_1 := /** @src 89:6457:6481  "ecrecover(hash, v, r, s)" */ 1
+                    /// @src 89:6531:6593  "return (address(0), RecoverError.InvalidSignature, bytes32(0))"
+                    var_2 := /** @src -1:-1:-1 */ 0
+                    /// @src 89:6531:6593  "return (address(0), RecoverError.InvalidSignature, bytes32(0))"
+                    leave
+                }
+                /// @src 89:6614:6663  "return (signer, RecoverError.NoError, bytes32(0))"
+                var := _2
+                var_1 := /** @src -1:-1:-1 */ 0
+                /// @src 89:6614:6663  "return (signer, RecoverError.NoError, bytes32(0))"
+                var_2 := /** @src -1:-1:-1 */ 0
+            }
+            /// @ast-id 58692 @src 89:7196:7728  "function _throwError(RecoverError error, bytes32 errorArg) private pure {..."
+            function fun_throwError(var_error, var_errorArg)
+            {
+                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                if iszero(lt(var_error, 4))
+                {
+                    mstore(/** @src 89:7291:7311  "RecoverError.NoError" */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x21)
+                    revert(/** @src 89:7291:7311  "RecoverError.NoError" */ 0, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 0x24)
+                }
+                /// @src 89:7278:7722  "if (error == RecoverError.NoError) {..."
+                switch /** @src 89:7282:7311  "error == RecoverError.NoError" */ iszero(var_error)
+                case /** @src 89:7278:7722  "if (error == RecoverError.NoError) {..." */ 0 {
+                    /// @src 89:7374:7722  "if (error == RecoverError.InvalidSignature) {..."
+                    switch /** @src 89:7378:7416  "error == RecoverError.InvalidSignature" */ eq(var_error, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 1)
+                    case /** @src 89:7374:7722  "if (error == RecoverError.InvalidSignature) {..." */ 0 {
+                        /// @src 89:7479:7722  "if (error == RecoverError.InvalidSignatureLength) {..."
+                        switch /** @src 89:7483:7527  "error == RecoverError.InvalidSignatureLength" */ eq(var_error, /** @src 89:7492:7527  "RecoverError.InvalidSignatureLength" */ 2)
+                        case /** @src 89:7479:7722  "if (error == RecoverError.InvalidSignatureLength) {..." */ 0 {
+                            /// @src 89:7613:7722  "if (error == RecoverError.InvalidSignatureS) {..."
+                            if /** @src 89:7617:7656  "error == RecoverError.InvalidSignatureS" */ eq(var_error, /** @src 89:7626:7656  "RecoverError.InvalidSignatureS" */ 3)
+                            /// @src 89:7613:7722  "if (error == RecoverError.InvalidSignatureS) {..."
+                            {
+                                /// @src 89:7679:7711  "ECDSAInvalidSignatureS(errorArg)"
+                                let _1 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                                /// @src 89:7679:7711  "ECDSAInvalidSignatureS(errorArg)"
+                                mstore(_1, 97494276270673267784024661889205310896323506957793778660309341834358892265472)
+                                /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                                mstore(/** @src 89:7679:7711  "ECDSAInvalidSignatureS(errorArg)" */ add(_1, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 4), var_errorArg)
+                                /// @src 89:7679:7711  "ECDSAInvalidSignatureS(errorArg)"
+                                revert(_1, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                            }
+                        }
+                        default /// @src 89:7479:7722  "if (error == RecoverError.InvalidSignatureLength) {..."
+                        {
+                            /// @src 89:7550:7596  "ECDSAInvalidSignatureLength(uint256(errorArg))"
+                            let _2 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                            /// @src 89:7550:7596  "ECDSAInvalidSignatureLength(uint256(errorArg))"
+                            mstore(_2, 114390268392433697217785566158741823153420511408459764852986816220360538587136)
+                            /// @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..."
+                            mstore(/** @src 89:7550:7596  "ECDSAInvalidSignatureLength(uint256(errorArg))" */ add(_2, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 4), var_errorArg)
+                            /// @src 89:7550:7596  "ECDSAInvalidSignatureLength(uint256(errorArg))"
+                            revert(_2, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 36)
+                        }
+                    }
+                    default /// @src 89:7374:7722  "if (error == RecoverError.InvalidSignature) {..."
+                    {
+                        /// @src 89:7439:7462  "ECDSAInvalidSignature()"
+                        let _3 := /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ mload(64)
+                        /// @src 89:7439:7462  "ECDSAInvalidSignature()"
+                        mstore(_3, 111392521826651882987353074616976884167779045863541979993324454927363563585536)
+                        revert(_3, /** @src 116:930:1204  "contract MockPermitToken is ERC20Permit {..." */ 4)
+                    }
+                }
+                default /// @src 89:7278:7722  "if (error == RecoverError.NoError) {..."
+                {
+                    /// @src 89:7327:7334  "return;"
+                    leave
+                }
+            }
+        }
+        data ".metadata" hex"a26469706673582212204da46af20765b8ca7476871dbfe2a49a8be095d00083876ef49762914e8b2ef464736f6c63430008170033"
+    }
+}

@@ -1,0 +1,25 @@
+/// @use-src 75:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/Errors.sol"
+object "Errors_86658" {
+    code {
+        {
+            /// @src 75:58:136  "library Errors {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("Errors_86658_deployed")
+            codecopy(_1, dataoffset("Errors_86658_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 75:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/Errors.sol"
+    object "Errors_86658_deployed" {
+        code {
+            {
+                /// @src 75:58:136  "library Errors {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220e1a6a6a2a46859574bceda57cd97743ea375638ecadce119bd7972e980d0b88d64736f6c63430008170033"
+    }
+}

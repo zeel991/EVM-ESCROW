@@ -1,0 +1,25 @@
+/// @use-src 15:"dependencies/cross-chain-swap-1/contracts/libraries/ProxyHashLib.sol"
+object "ProxyHashLib_1980" {
+    code {
+        {
+            /// @src 15:174:1057  "library ProxyHashLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("ProxyHashLib_1980_deployed")
+            codecopy(_1, dataoffset("ProxyHashLib_1980_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 15:"dependencies/cross-chain-swap-1/contracts/libraries/ProxyHashLib.sol"
+    object "ProxyHashLib_1980_deployed" {
+        code {
+            {
+                /// @src 15:174:1057  "library ProxyHashLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220f7f454ff897c2618884de4eeed1c0dea9b0cbb8f0d3de6e8462c4793c55fb47964736f6c63430008170033"
+    }
+}

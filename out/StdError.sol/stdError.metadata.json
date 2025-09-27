@@ -1,0 +1,188 @@
+{
+  "compiler": {
+    "version": "0.8.23+commit.f704f362"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "arithmeticError",
+        "outputs": [
+          {
+            "internalType": "bytes",
+            "name": "",
+            "type": "bytes"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "assertionError",
+        "outputs": [
+          {
+            "internalType": "bytes",
+            "name": "",
+            "type": "bytes"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "divisionError",
+        "outputs": [
+          {
+            "internalType": "bytes",
+            "name": "",
+            "type": "bytes"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "encodeStorageError",
+        "outputs": [
+          {
+            "internalType": "bytes",
+            "name": "",
+            "type": "bytes"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "enumConversionError",
+        "outputs": [
+          {
+            "internalType": "bytes",
+            "name": "",
+            "type": "bytes"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "indexOOBError",
+        "outputs": [
+          {
+            "internalType": "bytes",
+            "name": "",
+            "type": "bytes"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "memOverflowError",
+        "outputs": [
+          {
+            "internalType": "bytes",
+            "name": "",
+            "type": "bytes"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "popError",
+        "outputs": [
+          {
+            "internalType": "bytes",
+            "name": "",
+            "type": "bytes"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "zeroVarError",
+        "outputs": [
+          {
+            "internalType": "bytes",
+            "name": "",
+            "type": "bytes"
+          }
+        ]
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {},
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {},
+      "version": 1
+    }
+  },
+  "settings": {
+    "remappings": [
+      "@1inch/limit-order-protocol-contract/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "@1inch/limit-order-settlement/=dependencies/cross-chain-swap-1/lib/limit-order-settlement/",
+      "@1inch/solidity-utils/=dependencies/solidity-utils-1/",
+      "@openzeppelin/=dependencies/openzepplin-contracts-1/",
+      "cross-chain-swap-1/=dependencies/cross-chain-swap-1/",
+      "cross-chain-swap@1/=dependencies/cross-chain-swap-1/contracts/",
+      "ds-test/=dependencies/cross-chain-swap-1/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=dependencies/cross-chain-swap-1/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std-1.9.6/=dependencies/forge-std-1.9.6/src/",
+      "forge-std/=dependencies/cross-chain-swap-1/lib/forge-std/src/",
+      "forge-std@v1/=dependencies/forge-std-1.9.6/",
+      "limit-order-protocol-4.3.2/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-protocol/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "limit-order-protocol@4/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-settlement-1/=dependencies/limit-order-settlement-1/contracts/",
+      "limit-order-settlement/=dependencies/limit-order-settlement-1/",
+      "murky-1/=dependencies/murky-1/",
+      "murky/=dependencies/murky-1/",
+      "openzeppelin-contracts/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts-1/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts/=dependencies/openzepplin-contracts-1/",
+      "solidity-utils-1/=dependencies/solidity-utils-1/contracts/",
+      "solidity-utils/=dependencies/solidity-utils-1/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "dependencies/forge-std-1.9.6/src/StdError.sol": "stdError"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": {
+    "dependencies/forge-std-1.9.6/src/StdError.sol": {
+      "keccak256": "0xbf477b11a42d7611696956546bcfaa29317d1166bf65e402344599c05943fc77",
+      "urls": [
+        "bzz-raw://bc2e117d1135e030862b96a6526a43feb38d396cc79857f1fb696d4eff0e5fd6",
+        "dweb:/ipfs/QmdSuQ5RrQudTLsNmWXGEeVJX8gR5U9XPm6m4dwwuQnJrj"
+      ],
+      "license": "MIT"
+    }
+  },
+  "version": 1
+}

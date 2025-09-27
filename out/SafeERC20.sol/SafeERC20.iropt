@@ -1,0 +1,25 @@
+/// @use-src 123:"dependencies/solidity-utils-1/contracts/libraries/SafeERC20.sol"
+object "SafeERC20_97246" {
+    code {
+        {
+            /// @src 123:767:26976  "library SafeERC20 {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("SafeERC20_97246_deployed")
+            codecopy(_1, dataoffset("SafeERC20_97246_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 123:"dependencies/solidity-utils-1/contracts/libraries/SafeERC20.sol"
+    object "SafeERC20_97246_deployed" {
+        code {
+            {
+                /// @src 123:767:26976  "library SafeERC20 {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220cc006981429585576e84d3170126045ab29a3dce6603851e736b1e3481930e2864736f6c63430008170033"
+    }
+}

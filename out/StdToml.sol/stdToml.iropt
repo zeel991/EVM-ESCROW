@@ -1,0 +1,25 @@
+/// @use-src 55:"dependencies/forge-std-1.9.6/src/StdToml.sol"
+object "stdToml_56668" {
+    code {
+        {
+            /// @src 55:610:9702  "library stdToml {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("stdToml_56668_deployed")
+            codecopy(_1, dataoffset("stdToml_56668_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 55:"dependencies/forge-std-1.9.6/src/StdToml.sol"
+    object "stdToml_56668_deployed" {
+        code {
+            {
+                /// @src 55:610:9702  "library stdToml {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220ee4c49b8d4bdc95f966fb0cbf277d2c9d779019f3f40cd1c9ce9a4e6eeee13a064736f6c63430008170033"
+    }
+}

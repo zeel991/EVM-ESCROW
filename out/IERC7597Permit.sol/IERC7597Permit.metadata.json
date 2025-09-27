@@ -1,0 +1,118 @@
+{
+  "compiler": {
+    "version": "0.8.23+commit.f704f362"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "deadline",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "signature",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "permit"
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {
+        "permit(address,address,uint256,uint256,bytes)": {
+          "details": "Signature bytes can be used for both EOA wallets and contract wallets.",
+          "params": {
+            "deadline": "The time at which the signature expires (unixtime).",
+            "owner": "Token owner's address (Authorizer).",
+            "signature": "Unstructured bytes signature signed by an EOA wallet or a contract wallet.",
+            "spender": "Spender's address.",
+            "value": "Amount of allowance."
+          }
+        }
+      },
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "permit(address,address,uint256,uint256,bytes)": {
+          "notice": "Update allowance with a signed permit."
+        }
+      },
+      "version": 1
+    }
+  },
+  "settings": {
+    "remappings": [
+      "@1inch/limit-order-protocol-contract/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "@1inch/limit-order-settlement/=dependencies/cross-chain-swap-1/lib/limit-order-settlement/",
+      "@1inch/solidity-utils/=dependencies/solidity-utils-1/",
+      "@openzeppelin/=dependencies/openzepplin-contracts-1/",
+      "cross-chain-swap-1/=dependencies/cross-chain-swap-1/",
+      "cross-chain-swap@1/=dependencies/cross-chain-swap-1/contracts/",
+      "ds-test/=dependencies/cross-chain-swap-1/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=dependencies/cross-chain-swap-1/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std-1.9.6/=dependencies/forge-std-1.9.6/src/",
+      "forge-std/=dependencies/cross-chain-swap-1/lib/forge-std/src/",
+      "forge-std@v1/=dependencies/forge-std-1.9.6/",
+      "limit-order-protocol-4.3.2/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-protocol/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "limit-order-protocol@4/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-settlement-1/=dependencies/limit-order-settlement-1/contracts/",
+      "limit-order-settlement/=dependencies/limit-order-settlement-1/",
+      "murky-1/=dependencies/murky-1/",
+      "murky/=dependencies/murky-1/",
+      "openzeppelin-contracts/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts-1/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts/=dependencies/openzepplin-contracts-1/",
+      "solidity-utils-1/=dependencies/solidity-utils-1/contracts/",
+      "solidity-utils/=dependencies/solidity-utils-1/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "dependencies/solidity-utils-1/contracts/interfaces/IERC7597Permit.sol": "IERC7597Permit"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": {
+    "dependencies/solidity-utils-1/contracts/interfaces/IERC7597Permit.sol": {
+      "keccak256": "0xaf148ecd4db0f44989a7417f6945bcfd18273c5096bc2b364e314e42c85c78cd",
+      "urls": [
+        "bzz-raw://174772debe2ffb231d722cf59de7107e7248dad0cdeda88b8108a19df2494cdb",
+        "dweb:/ipfs/QmY3usmJswW97qPMfYfbghsDBAKQ7H6rUxJjSS3KmvaXDL"
+      ],
+      "license": "MIT"
+    }
+  },
+  "version": 1
+}

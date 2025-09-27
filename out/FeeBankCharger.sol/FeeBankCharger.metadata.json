@@ -1,0 +1,326 @@
+{
+  "compiler": {
+    "version": "0.8.23+commit.f704f362"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [
+          {
+            "internalType": "contract IERC20",
+            "name": "feeToken",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "NotEnoughCredit"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "OnlyFeeBankAccess"
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "FEE_BANK",
+        "outputs": [
+          {
+            "internalType": "contract IFeeBank",
+            "name": "",
+            "type": "address"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "availableCredit",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "decreaseAvailableCredit",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "allowance",
+            "type": "uint256"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "increaseAvailableCredit",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "allowance",
+            "type": "uint256"
+          }
+        ]
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {},
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "FEE_BANK()": {
+          "notice": "See {IFeeBankCharger-feeBank}."
+        },
+        "availableCredit(address)": {
+          "notice": "See {IFeeBankCharger-availableCredit}."
+        },
+        "decreaseAvailableCredit(address,uint256)": {
+          "notice": "See {IFeeBankCharger-decreaseAvailableCredit}."
+        },
+        "increaseAvailableCredit(address,uint256)": {
+          "notice": "See {IFeeBankCharger-increaseAvailableCredit}."
+        }
+      },
+      "version": 1
+    }
+  },
+  "settings": {
+    "remappings": [
+      "@1inch/limit-order-protocol-contract/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "@1inch/limit-order-settlement/=dependencies/cross-chain-swap-1/lib/limit-order-settlement/",
+      "@1inch/solidity-utils/=dependencies/solidity-utils-1/",
+      "@openzeppelin/=dependencies/openzepplin-contracts-1/",
+      "cross-chain-swap-1/=dependencies/cross-chain-swap-1/",
+      "cross-chain-swap@1/=dependencies/cross-chain-swap-1/contracts/",
+      "ds-test/=dependencies/cross-chain-swap-1/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=dependencies/cross-chain-swap-1/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std-1.9.6/=dependencies/forge-std-1.9.6/src/",
+      "forge-std/=dependencies/cross-chain-swap-1/lib/forge-std/src/",
+      "forge-std@v1/=dependencies/forge-std-1.9.6/",
+      "limit-order-protocol-4.3.2/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-protocol/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "limit-order-protocol@4/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-settlement-1/=dependencies/limit-order-settlement-1/contracts/",
+      "limit-order-settlement/=dependencies/limit-order-settlement-1/",
+      "murky-1/=dependencies/murky-1/",
+      "murky/=dependencies/murky-1/",
+      "openzeppelin-contracts/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts-1/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts/=dependencies/openzepplin-contracts-1/",
+      "solidity-utils-1/=dependencies/solidity-utils-1/contracts/",
+      "solidity-utils/=dependencies/solidity-utils-1/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "dependencies/limit-order-settlement-1/contracts/FeeBankCharger.sol": "FeeBankCharger"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": {
+    "dependencies/limit-order-settlement-1/contracts/FeeBank.sol": {
+      "keccak256": "0x8df8b7a7fd2d7dc5443c2cc9bf8b3bf776c13ccbbce1a9d77eef9d4e65dd2412",
+      "urls": [
+        "bzz-raw://de83540e547cc9ec339c2b3becb38dc21873632b5a52ef461ba72d272ca13f5a",
+        "dweb:/ipfs/QmUAwBXixYj8V3LCfzyaGdiVonZVsbcPC2SWzj2ZMjmi3X"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/limit-order-settlement-1/contracts/FeeBankCharger.sol": {
+      "keccak256": "0x4dbd81e84035dfee1f54106ddd7dbd5126cb746532e510427a76dd2709ede370",
+      "urls": [
+        "bzz-raw://51eaf9f80d4f7e4e6237276955047bf2c3159e50f5c9861ad7ed8832f6b8eb0f",
+        "dweb:/ipfs/QmPuLPgrVAFH1hp6HuVvEzvgA5Mc651bqKTHHRDsnGJeAy"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/limit-order-settlement-1/contracts/interfaces/IFeeBank.sol": {
+      "keccak256": "0x2d03d415bbaac2c6b26bd33899adc942a3d59ef50e46f035b89eab2bddb98d58",
+      "urls": [
+        "bzz-raw://5c7b806a040a59a41cdd50f60a0d74325a4610da64444ae0e51a7481649016f0",
+        "dweb:/ipfs/QmQ3aWgMc74QGPT8aYMtTaMM32qcRwVcwTU5M2kcpaCQYK"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/limit-order-settlement-1/contracts/interfaces/IFeeBankCharger.sol": {
+      "keccak256": "0xef4750e40bf2488873716b2e2f9315e69ac9e9c65bb5de2a16e39be6f3b483ea",
+      "urls": [
+        "bzz-raw://640bcc74edee9d439ef412e782cd0ea889efd024486879cf5bad0242d831afda",
+        "dweb:/ipfs/QmRQg6dCgA7z4vQgn3sGZhNtJ4pLTDbvBbkTfw77sr11GE"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/openzepplin-contracts-1/contracts/access/Ownable.sol": {
+      "keccak256": "0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb",
+      "urls": [
+        "bzz-raw://8ed324d3920bb545059d66ab97d43e43ee85fd3bd52e03e401f020afb0b120f6",
+        "dweb:/ipfs/QmfEckWLmZkDDcoWrkEvMWhms66xwTLff9DDhegYpvHo1a"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/openzepplin-contracts-1/contracts/token/ERC20/IERC20.sol": {
+      "keccak256": "0xee2337af2dc162a973b4be6d3f7c16f06298259e0af48c5470d2839bfa8a22f4",
+      "urls": [
+        "bzz-raw://30c476b4b2f405c1bb3f0bae15b006d129c80f1bfd9d0f2038160a3bb9745009",
+        "dweb:/ipfs/Qmb3VcuDufv6xbHeVgksC4tHpc5gKYVqBEwjEXW72XzSvN"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/openzepplin-contracts-1/contracts/token/ERC20/extensions/IERC20Metadata.sol": {
+      "keccak256": "0x88f7b6f070ad1de2bf899da6978ed74b5038eac78c01b7359b92b60c3d965c28",
+      "urls": [
+        "bzz-raw://c436edb6733a036607c6f17cc590e8ee351363a8cb4c564a98d9a66392c89323",
+        "dweb:/ipfs/QmcJvJR2K3EtYcKEXVpQ1WqT6TvAbVem5HR1FirAsqEXFR"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/openzepplin-contracts-1/contracts/token/ERC20/extensions/IERC20Permit.sol": {
+      "keccak256": "0xe9d36d0c892aea68546d53f21e02223f7f542295c10110a0764336f9ffeab6d1",
+      "urls": [
+        "bzz-raw://34d4d72a89193f4d5223763e6d871443fb32a22d6024566843f4ee42eed68bdd",
+        "dweb:/ipfs/Qmbsc6kJJNhrkNXP7g7KeqzRETQEvzSXg3ZmJmVLhaEahB"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/openzepplin-contracts-1/contracts/utils/Context.sol": {
+      "keccak256": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+      "urls": [
+        "bzz-raw://6a708e8a5bdb1011c2c381c9a5cfd8a9a956d7d0a9dc1bd8bcdaf52f76ef2f12",
+        "dweb:/ipfs/Qmax9WHBnVsZP46ZxEMNRQpLQnrdE4dK8LehML1Py8FowF"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/interfaces/IDaiLikePermit.sol": {
+      "keccak256": "0xf8636c1c4631641c7b40ac65cd69e6ae04a99cf3358426c642dec02c6c774c82",
+      "urls": [
+        "bzz-raw://ac24b4e38c3eba11303a78e1d9558a348b045593653bbe71cd569dfe9ab7c343",
+        "dweb:/ipfs/QmdZQ3Eznk1ccEPpxhb68tVJLVYoxnJaj18L9ngvck4a2t"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/interfaces/IERC20MetadataUppercase.sol": {
+      "keccak256": "0x7d97ae2903bd1ee8f24ab7bbf099d075f2bbd451b0f755366479d249780d0c68",
+      "urls": [
+        "bzz-raw://dc9fa6bc781aa748e35b1c45d3072e6c49eb6d61b954327ef135f67093d75339",
+        "dweb:/ipfs/Qmc8e1g1c18b7J4m1DqFYvgpeuA7Pabk2Sz59mJgCBwSRB"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/interfaces/IERC7597Permit.sol": {
+      "keccak256": "0xaf148ecd4db0f44989a7417f6945bcfd18273c5096bc2b364e314e42c85c78cd",
+      "urls": [
+        "bzz-raw://174772debe2ffb231d722cf59de7107e7248dad0cdeda88b8108a19df2494cdb",
+        "dweb:/ipfs/QmY3usmJswW97qPMfYfbghsDBAKQ7H6rUxJjSS3KmvaXDL"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/interfaces/IPermit2.sol": {
+      "keccak256": "0x2ac37c62bb4a4941c1d353df6ac08750542c540234aa24409ac67373651a478a",
+      "urls": [
+        "bzz-raw://9389ffd404b3b7d9ce89d021943771521e379611d94c8c7c121991eede96d57d",
+        "dweb:/ipfs/QmYWqcxoGJX9EMj7kdfk3igDctR1z3gWPHuf1kbE6U8tbm"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/interfaces/IWETH.sol": {
+      "keccak256": "0x32989b79850e8a1ac6aab74878de2883f9537656ca06910dc0ae76833cc446e2",
+      "urls": [
+        "bzz-raw://c0dc26b14df9a1fd2ce184299a37c8c3bbaad534c04818c946142d4f4fc4e8d7",
+        "dweb:/ipfs/QmaQ4rcitKKqvZ9cUF8ZwWt4dni4faSyAjBnqQMoL9sB5K"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/libraries/RevertReasonForwarder.sol": {
+      "keccak256": "0x97d8c950981f4da44ae1b01d9e597c4f99377797ec7ff7b1ef9648e4ecc1baa4",
+      "urls": [
+        "bzz-raw://6609e53701ca057e7996902f876d061d815402e235cdeac5e490c11e1925f5db",
+        "dweb:/ipfs/QmZhBhxUvBhb3Tph194yEYyXLeSticArTVra6ryaPPJH5B"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/libraries/SafeERC20.sol": {
+      "keccak256": "0xc756a120ac3a0271cdfd89db133335deaf31523a06a91ff00eb2be8656e9f85a",
+      "urls": [
+        "bzz-raw://eb2bf2824633770792b6c977ba707a7e6dda2a63deb2878aff814d56ccfc002a",
+        "dweb:/ipfs/QmX7JhxY7sU4Eexvt1aFPG7W7aszLKFdX7KB7f1JNR7ayp"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/libraries/StringUtil.sol": {
+      "keccak256": "0xb05bff1a3a5461b1f16248220067a2bd52e5c7e41c14be0aebb6520985b67ccb",
+      "urls": [
+        "bzz-raw://03495f22f0128969aef7dd46f65e215851cbd52cfa4d87eac0c930c5cd84826d",
+        "dweb:/ipfs/QmekA9rM82XXPKdHpCwAYhirtSCB5AJo16TUvyBYVWhKhZ"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/libraries/UniERC20.sol": {
+      "keccak256": "0xd00f16976ce388b6c8c5e0d98445c4d9808f5d828e2a32aecb07d909c6bedb12",
+      "urls": [
+        "bzz-raw://c17a5ae607e6bf43dcdb06bddd86d3bfc0605c5912eb4a1bf00f5d4a08417c7d",
+        "dweb:/ipfs/QmRi5vdMKjaFPQdsfJb2wSUUBTdqyDa7cz2S62PE33zAXw"
+      ],
+      "license": "MIT"
+    }
+  },
+  "version": 1
+}

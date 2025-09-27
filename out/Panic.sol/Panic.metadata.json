@@ -1,0 +1,70 @@
+{
+  "compiler": {
+    "version": "0.8.23+commit.f704f362"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {},
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {},
+      "version": 1
+    }
+  },
+  "settings": {
+    "remappings": [
+      "@1inch/limit-order-protocol-contract/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "@1inch/limit-order-settlement/=dependencies/cross-chain-swap-1/lib/limit-order-settlement/",
+      "@1inch/solidity-utils/=dependencies/solidity-utils-1/",
+      "@openzeppelin/=dependencies/openzepplin-contracts-1/",
+      "cross-chain-swap-1/=dependencies/cross-chain-swap-1/",
+      "cross-chain-swap@1/=dependencies/cross-chain-swap-1/contracts/",
+      "ds-test/=dependencies/cross-chain-swap-1/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=dependencies/cross-chain-swap-1/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std-1.9.6/=dependencies/forge-std-1.9.6/src/",
+      "forge-std/=dependencies/cross-chain-swap-1/lib/forge-std/src/",
+      "forge-std@v1/=dependencies/forge-std-1.9.6/",
+      "limit-order-protocol-4.3.2/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-protocol/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "limit-order-protocol@4/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-settlement-1/=dependencies/limit-order-settlement-1/contracts/",
+      "limit-order-settlement/=dependencies/limit-order-settlement-1/",
+      "murky-1/=dependencies/murky-1/",
+      "murky/=dependencies/murky-1/",
+      "openzeppelin-contracts/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts-1/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts/=dependencies/openzepplin-contracts-1/",
+      "solidity-utils-1/=dependencies/solidity-utils-1/contracts/",
+      "solidity-utils/=dependencies/solidity-utils-1/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "dependencies/openzepplin-contracts-1/contracts/utils/Panic.sol": "Panic"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": {
+    "dependencies/openzepplin-contracts-1/contracts/utils/Panic.sol": {
+      "keccak256": "0x29074fe5a74bb024c57b3570abf6c74d8bceed3438694d470fd0166a3ecd196a",
+      "urls": [
+        "bzz-raw://f4f8435ccbc56e384f4cc9ac9ff491cf30a82f2beac00e33ccc2cf8af3f77cc3",
+        "dweb:/ipfs/QmUKJXxTe6nn1qfgnX8xbnboNNAPUuEmJyGqMZCKNiFBgn"
+      ],
+      "license": "MIT"
+    }
+  },
+  "version": 1
+}

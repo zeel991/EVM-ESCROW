@@ -1,0 +1,25 @@
+/// @use-src 27:"dependencies/cross-chain-swap-1/lib/forge-std/src/console.sol"
+object "console_20488" {
+    code {
+        {
+            /// @src 27:66:66688  "library console {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("console_20488_deployed")
+            codecopy(_1, dataoffset("console_20488_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 27:"dependencies/cross-chain-swap-1/lib/forge-std/src/console.sol"
+    object "console_20488_deployed" {
+        code {
+            {
+                /// @src 27:66:66688  "library console {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220b28482cb388ae497882f6b300095e076bc60ff7ca20880680f6d8f601760c0ad64736f6c63430008170033"
+    }
+}

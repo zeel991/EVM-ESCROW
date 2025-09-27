@@ -1,0 +1,25 @@
+/// @use-src 73:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/AmountCalculatorLib.sol"
+object "AmountCalculatorLib_86516" {
+    code {
+        {
+            /// @src 73:157:1218  "library AmountCalculatorLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("AmountCalculatorLib_86516_deployed")
+            codecopy(_1, dataoffset("AmountCalculatorLib_86516_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 73:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/AmountCalculatorLib.sol"
+    object "AmountCalculatorLib_86516_deployed" {
+        code {
+            {
+                /// @src 73:157:1218  "library AmountCalculatorLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220740ee6d75bac9395dadaf029c8ef4b875243649791531de332c322318f41b43b64736f6c63430008170033"
+    }
+}

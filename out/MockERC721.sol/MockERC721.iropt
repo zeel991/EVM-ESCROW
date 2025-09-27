@@ -1,0 +1,745 @@
+/// @use-src 29:"dependencies/cross-chain-swap-1/lib/forge-std/src/interfaces/IERC165.sol", 31:"dependencies/cross-chain-swap-1/lib/forge-std/src/interfaces/IERC721.sol", 34:"dependencies/cross-chain-swap-1/lib/forge-std/src/mocks/MockERC721.sol"
+object "MockERC721_30249" {
+    code {
+        {
+            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("MockERC721_30249_deployed")
+            codecopy(_1, dataoffset("MockERC721_30249_deployed"), _2)
+            return(_1, _2)
+        }
+    }
+    /// @use-src 34:"dependencies/cross-chain-swap-1/lib/forge-std/src/mocks/MockERC721.sol"
+    object "MockERC721_30249_deployed" {
+        code {
+            {
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                let _1 := memoryguard(0x80)
+                let _2 := 64
+                mstore(_2, _1)
+                let _3 := 4
+                if iszero(lt(calldatasize(), _3))
+                {
+                    switch shr(224, calldataload(0))
+                    case 0x01ffc9a7 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        let value := calldataload(_3)
+                        let _4 := and(value, 0xffffffff00000000000000000000000000000000000000000000000000000000)
+                        if iszero(eq(value, _4)) { revert(0, 0) }
+                        /// @src 34:5462:5562  "interfaceId == 0x01ffc9a7 // ERC165 Interface ID for ERC165..."
+                        let expr := /** @src 34:5462:5487  "interfaceId == 0x01ffc9a7" */ eq(_4, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0x01ffc9a700000000000000000000000000000000000000000000000000000000)
+                        /// @src 34:5462:5562  "interfaceId == 0x01ffc9a7 // ERC165 Interface ID for ERC165..."
+                        if iszero(expr)
+                        {
+                            expr := /** @src 34:5537:5562  "interfaceId == 0x80ac58cd" */ eq(_4, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0x80ac58cd00000000000000000000000000000000000000000000000000000000)
+                        }
+                        /// @src 34:5462:5637  "interfaceId == 0x01ffc9a7 // ERC165 Interface ID for ERC165..."
+                        let expr_1 := expr
+                        if iszero(expr)
+                        {
+                            expr_1 := /** @src 34:5612:5637  "interfaceId == 0x5b5e139f" */ eq(_4, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0x5b5e139f00000000000000000000000000000000000000000000000000000000)
+                        }
+                        mstore(_1, iszero(iszero(expr_1)))
+                        return(_1, 32)
+                    }
+                    case 0x06fdde03 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let memPtr := mload(_2)
+                        let ret := 0
+                        let slotValue := sload(0)
+                        let length := extract_byte_array_length(slotValue)
+                        mstore(memPtr, length)
+                        let _5 := 0x20
+                        let _6 := 1
+                        switch and(slotValue, 1)
+                        case 0 {
+                            mstore(add(memPtr, _5), and(slotValue, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00))
+                            ret := add(add(memPtr, shl(5, iszero(iszero(length)))), _5)
+                        }
+                        case 1 {
+                            mstore(0, 0)
+                            let dataPos := 18569430475105882587588266137607568536673111973893317399460219858819262702947
+                            let i := 0
+                            for { } lt(i, length) { i := add(i, _5) }
+                            {
+                                mstore(add(add(memPtr, i), _5), sload(dataPos))
+                                dataPos := add(dataPos, _6)
+                            }
+                            ret := add(add(memPtr, i), _5)
+                        }
+                        finalize_allocation(memPtr, sub(ret, memPtr))
+                        let memPos := mload(_2)
+                        mstore(memPos, _5)
+                        return(memPos, sub(abi_encode_string(memPtr, add(memPos, _5)), memPos))
+                    }
+                    case 0x081812fc {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        mstore(0, calldataload(_3))
+                        mstore(32, _3)
+                        let cleaned := and(sload(keccak256(0, _2)), 0xffffffffffffffffffffffffffffffffffffffff)
+                        let memPos_1 := mload(_2)
+                        mstore(memPos_1, cleaned)
+                        return(memPos_1, 32)
+                    }
+                    case 0x095ea7b3 {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0 := abi_decode_address()
+                        let value_1 := calldataload(36)
+                        mstore(0, value_1)
+                        mstore(32, /** @src 34:3210:3218  "_ownerOf" */ 0x02)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        let _7 := 0xffffffffffffffffffffffffffffffffffffffff
+                        let cleaned_1 := and(sload(keccak256(0, _2)), _7)
+                        /// @src 34:3241:3300  "msg.sender == owner || _isApprovedForAll[owner][msg.sender]"
+                        let expr_2 := /** @src 34:3241:3260  "msg.sender == owner" */ eq(/** @src 34:3241:3251  "msg.sender" */ caller(), /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ cleaned_1)
+                        /// @src 34:3241:3300  "msg.sender == owner || _isApprovedForAll[owner][msg.sender]"
+                        if iszero(expr_2)
+                        {
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            mstore(0, cleaned_1)
+                            mstore(32, /** @src 34:3264:3281  "_isApprovedForAll" */ 0x05)
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            let _8 := keccak256(0, _2)
+                            mstore(0, /** @src 34:3241:3251  "msg.sender" */ caller())
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            mstore(32, _8)
+                            /// @src 34:3241:3300  "msg.sender == owner || _isApprovedForAll[owner][msg.sender]"
+                            expr_2 := /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ and(sload(keccak256(0, _2)), 0xff)
+                        }
+                        /// @src 34:3233:3319  "require(msg.sender == owner || _isApprovedForAll[owner][msg.sender], \"NOT_AUTHORIZED\")"
+                        require_helper_stringliteral_e7e2(expr_2)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        mstore(0, value_1)
+                        mstore(32, _3)
+                        let _9 := keccak256(0, _2)
+                        let _10 := and(value0, _7)
+                        sstore(_9, or(and(sload(_9), 0xffffffffffffffffffffffff0000000000000000000000000000000000000000), _10))
+                        /// @src 34:3372:3400  "Approval(owner, spender, id)"
+                        log4(/** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0, 0, /** @src 34:3372:3400  "Approval(owner, spender, id)" */ 0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925, cleaned_1, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _10, /** @src 34:3372:3400  "Approval(owner, spender, id)" */ value_1)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        return(0, 0)
+                    }
+                    case 0x23b872dd {
+                        let param, param_1, param_2 := abi_decode_addresst_addresst_uint256(calldatasize())
+                        fun_transferFrom(param, param_1, param_2)
+                        return(0, 0)
+                    }
+                    case 0x42842e0e {
+                        let param_3, param_4, param_5 := abi_decode_addresst_addresst_uint256(calldatasize())
+                        /// @src 34:4460:4462  "id"
+                        fun_transferFrom(param_3, param_4, param_5)
+                        /// @src 34:4495:4668  "!_isContract(to)..."
+                        let expr_3 := /** @src 34:7856:7870  "codeLength > 0" */ iszero(/** @src 34:7774:7839  "assembly {..." */ extcodesize(param_4))
+                        /// @src 34:4495:4668  "!_isContract(to)..."
+                        if /** @src 34:7856:7870  "codeLength > 0" */ iszero(expr_3)
+                        /// @src 34:4495:4668  "!_isContract(to)..."
+                        {
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            let _11 := 0xffffffffffffffffffffffffffffffffffffffff
+                            /// @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")"
+                            let _12 := /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ mload(_2)
+                            let _13 := 0x150b7a0200000000000000000000000000000000000000000000000000000000
+                            /// @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")"
+                            mstore(_12, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _13)
+                            mstore(/** @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")" */ add(_12, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3), /** @src 34:4573:4583  "msg.sender" */ caller())
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            mstore(add(/** @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")" */ _12, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 36), and(param_3, _11))
+                            mstore(add(/** @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")" */ _12, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 68), param_5)
+                            mstore(add(/** @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")" */ _12, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 100), 128)
+                            mstore(add(/** @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")" */ _12, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 132), 0)
+                            /// @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")"
+                            let _14 := call(gas(), /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ and(/** @src 34:4531:4555  "IERC721TokenReceiver(to)" */ param_4, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _11), 0, /** @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")" */ _12, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 164, /** @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")" */ _12, 32)
+                            if iszero(_14)
+                            {
+                                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                                let pos := mload(_2)
+                                returndatacopy(pos, 0, returndatasize())
+                                revert(pos, returndatasize())
+                            }
+                            /// @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")"
+                            let expr_4 := /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0
+                            /// @src 34:4531:4598  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")"
+                            if _14
+                            {
+                                let _15 := 32
+                                if gt(32, returndatasize()) { _15 := returndatasize() }
+                                finalize_allocation(_12, _15)
+                                expr_4 := abi_decode_bytes4_fromMemory(_12, add(_12, _15))
+                            }
+                            /// @src 34:4495:4668  "!_isContract(to)..."
+                            expr_3 := /** @src 34:4531:4668  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")..." */ eq(/** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ and(/** @src 34:4531:4668  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, \"\")..." */ expr_4, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0xffffffff00000000000000000000000000000000000000000000000000000000), _13)
+                        }
+                        /// @src 34:4474:4710  "require(..."
+                        require_helper_stringliteral_91ac(expr_3)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        return(0, 0)
+                    }
+                    case 0x4cd88b76 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let offset := calldataload(_3)
+                        let _16 := 0xffffffffffffffff
+                        if gt(offset, _16) { revert(0, 0) }
+                        let value0_1 := abi_decode_string(add(_3, offset), calldatasize())
+                        let offset_1 := calldataload(36)
+                        if gt(offset_1, _16) { revert(0, 0) }
+                        let value1 := abi_decode_string(add(_3, offset_1), calldatasize())
+                        if iszero(/** @src 34:2795:2807  "!initialized" */ iszero(/** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ and(sload(/** @src 34:2796:2807  "initialized" */ 0x06), /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0xff)))
+                        {
+                            let memPtr_1 := mload(_2)
+                            mstore(memPtr_1, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                            mstore(add(memPtr_1, _3), 32)
+                            mstore(add(memPtr_1, 36), 19)
+                            mstore(add(memPtr_1, 68), "ALREADY_INITIALIZED")
+                            revert(memPtr_1, 100)
+                        }
+                        let newLen := mload(value0_1)
+                        if gt(newLen, _16)
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x41)
+                            revert(0, 36)
+                        }
+                        let _17 := extract_byte_array_length(sload(0))
+                        let _18 := 31
+                        if gt(_17, _18)
+                        {
+                            mstore(0, 0)
+                            let _19 := 18569430475105882587588266137607568536673111973893317399460219858819262702947
+                            let deleteStart := add(_19, shr(5, add(newLen, _18)))
+                            if lt(newLen, 32) { deleteStart := _19 }
+                            let _20 := add(_19, shr(5, add(_17, _18)))
+                            let start := deleteStart
+                            for { } lt(start, _20) { start := add(start, 1) }
+                            { sstore(start, 0) }
+                        }
+                        let srcOffset := 0
+                        srcOffset := 32
+                        switch gt(newLen, _18)
+                        case 1 {
+                            let loopEnd := and(newLen, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)
+                            mstore(0, 0)
+                            let dstPtr := 18569430475105882587588266137607568536673111973893317399460219858819262702947
+                            let i_1 := 0
+                            for { } lt(i_1, loopEnd) { i_1 := add(i_1, 32) }
+                            {
+                                sstore(dstPtr, mload(add(value0_1, srcOffset)))
+                                dstPtr := add(dstPtr, 1)
+                                srcOffset := add(srcOffset, 32)
+                            }
+                            if lt(loopEnd, newLen)
+                            {
+                                let lastValue := mload(add(value0_1, srcOffset))
+                                sstore(dstPtr, and(lastValue, not(shr(and(shl(3, newLen), 248), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))))
+                            }
+                            sstore(0, add(shl(1, newLen), 1))
+                        }
+                        default {
+                            let value_2 := 0
+                            if newLen
+                            {
+                                value_2 := mload(add(value0_1, srcOffset))
+                            }
+                            sstore(0, or(and(value_2, not(shr(shl(3, newLen), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))), shl(1, newLen)))
+                        }
+                        let newLen_1 := mload(value1)
+                        if gt(newLen_1, _16)
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x41)
+                            revert(0, 36)
+                        }
+                        /// @src 34:2865:2882  "_symbol = symbol_"
+                        let _21 := 0x01
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        let _22 := extract_byte_array_length(sload(/** @src 34:2865:2882  "_symbol = symbol_" */ _21))
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        if gt(_22, _18)
+                        {
+                            mstore(0, /** @src 34:2865:2882  "_symbol = symbol_" */ _21)
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            let _23 := 80084422859880547211683076133703299733277748156566366325829078699459944778998
+                            let deleteStart_1 := add(_23, shr(5, add(newLen_1, _18)))
+                            if lt(newLen_1, 32) { deleteStart_1 := _23 }
+                            let _24 := add(_23, shr(5, add(_22, _18)))
+                            let start_1 := deleteStart_1
+                            for { }
+                            lt(start_1, _24)
+                            {
+                                start_1 := add(start_1, /** @src 34:2865:2882  "_symbol = symbol_" */ _21)
+                            }
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            { sstore(start_1, 0) }
+                        }
+                        let srcOffset_1 := 0
+                        srcOffset_1 := 32
+                        switch gt(newLen_1, _18)
+                        case 1 {
+                            let loopEnd_1 := and(newLen_1, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)
+                            mstore(0, /** @src 34:2865:2882  "_symbol = symbol_" */ _21)
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            let dstPtr_1 := 80084422859880547211683076133703299733277748156566366325829078699459944778998
+                            let i_2 := 0
+                            for { } lt(i_2, loopEnd_1) { i_2 := add(i_2, 32) }
+                            {
+                                sstore(dstPtr_1, mload(add(value1, srcOffset_1)))
+                                dstPtr_1 := add(dstPtr_1, /** @src 34:2865:2882  "_symbol = symbol_" */ _21)
+                                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                                srcOffset_1 := add(srcOffset_1, 32)
+                            }
+                            if lt(loopEnd_1, newLen_1)
+                            {
+                                let lastValue_1 := mload(add(value1, srcOffset_1))
+                                sstore(dstPtr_1, and(lastValue_1, not(shr(and(shl(3, newLen_1), 248), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))))
+                            }
+                            sstore(/** @src 34:2865:2882  "_symbol = symbol_" */ _21, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ add(shl(/** @src 34:2865:2882  "_symbol = symbol_" */ _21, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ newLen_1), /** @src 34:2865:2882  "_symbol = symbol_" */ _21))
+                        }
+                        default /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        {
+                            let value_3 := 0
+                            if newLen_1
+                            {
+                                value_3 := mload(add(value1, srcOffset_1))
+                            }
+                            sstore(/** @src 34:2865:2882  "_symbol = symbol_" */ _21, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ or(and(value_3, not(shr(shl(3, newLen_1), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))), shl(/** @src 34:2865:2882  "_symbol = symbol_" */ _21, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ newLen_1)))
+                        }
+                        sstore(/** @src 34:2796:2807  "initialized" */ 0x06, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ or(and(sload(/** @src 34:2796:2807  "initialized" */ 0x06), /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00), /** @src 34:2865:2882  "_symbol = symbol_" */ _21))
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        return(0, 0)
+                    }
+                    case 0x6352211e {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        mstore(0, calldataload(_3))
+                        mstore(32, /** @src 34:1367:1375  "_ownerOf" */ 0x02)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        let cleaned_2 := and(sload(keccak256(0, _2)), 0xffffffffffffffffffffffffffffffffffffffff)
+                        if /** @src 34:1358:1394  "(owner = _ownerOf[id]) != address(0)" */ iszero(/** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ cleaned_2)
+                        {
+                            let memPtr_2 := mload(_2)
+                            mstore(memPtr_2, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                            mstore(add(memPtr_2, _3), 32)
+                            mstore(add(memPtr_2, 36), 10)
+                            mstore(add(memPtr_2, 68), "NOT_MINTED")
+                            revert(memPtr_2, 100)
+                        }
+                        let memPos_2 := mload(_2)
+                        mstore(memPos_2, cleaned_2)
+                        return(memPos_2, 32)
+                    }
+                    case 0x70a08231 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        let _25 := and(abi_decode_address(), 0xffffffffffffffffffffffffffffffffffffffff)
+                        if /** @src 34:1521:1540  "owner != address(0)" */ iszero(/** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _25)
+                        {
+                            let memPtr_3 := mload(_2)
+                            mstore(memPtr_3, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                            mstore(add(memPtr_3, _3), 32)
+                            mstore(add(memPtr_3, 36), 12)
+                            mstore(add(memPtr_3, 68), "ZERO_ADDRESS")
+                            revert(memPtr_3, 100)
+                        }
+                        mstore(0, _25)
+                        mstore(32, /** @src 34:1575:1585  "_balanceOf" */ 0x03)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        let _26 := sload(keccak256(0, _2))
+                        let memPos_3 := mload(_2)
+                        mstore(memPos_3, _26)
+                        return(memPos_3, 32)
+                    }
+                    case 0x95d89b41 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let memPtr_4 := mload(_2)
+                        let ret_1 := 0
+                        /// @src 34:851:858  "_symbol"
+                        let _27 := 0x01
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        let slotValue_1 := sload(/** @src 34:851:858  "_symbol" */ 0x01)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        let length_1 := extract_byte_array_length(slotValue_1)
+                        mstore(memPtr_4, length_1)
+                        let _28 := 0x20
+                        switch and(slotValue_1, /** @src 34:851:858  "_symbol" */ 0x01)
+                        case /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0 {
+                            mstore(add(memPtr_4, _28), and(slotValue_1, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00))
+                            ret_1 := add(add(memPtr_4, shl(5, iszero(iszero(length_1)))), _28)
+                        }
+                        case 1 {
+                            mstore(0, /** @src 34:851:858  "_symbol" */ 0x01)
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            let dataPos_1 := 80084422859880547211683076133703299733277748156566366325829078699459944778998
+                            let i_3 := 0
+                            for { } lt(i_3, length_1) { i_3 := add(i_3, _28) }
+                            {
+                                mstore(add(add(memPtr_4, i_3), _28), sload(dataPos_1))
+                                dataPos_1 := add(dataPos_1, /** @src 34:851:858  "_symbol" */ _27)
+                            }
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            ret_1 := add(add(memPtr_4, i_3), _28)
+                        }
+                        finalize_allocation(memPtr_4, sub(ret_1, memPtr_4))
+                        let memPos_4 := mload(_2)
+                        mstore(memPos_4, _28)
+                        return(memPos_4, sub(abi_encode_string(memPtr_4, add(memPos_4, _28)), memPos_4))
+                    }
+                    case 0xa22cb465 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0_2 := abi_decode_address()
+                        let value_4 := calldataload(36)
+                        let _29 := iszero(iszero(value_4))
+                        if iszero(eq(value_4, _29)) { revert(0, 0) }
+                        mstore(0, /** @src 34:3525:3535  "msg.sender" */ caller())
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        mstore(32, /** @src 34:3507:3524  "_isApprovedForAll" */ 0x05)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        let _30 := keccak256(0, _2)
+                        let _31 := and(value0_2, 0xffffffffffffffffffffffffffffffffffffffff)
+                        mstore(0, _31)
+                        mstore(32, _30)
+                        let dataSlot := keccak256(0, _2)
+                        let value_5 := and(sload(dataSlot), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00)
+                        sstore(dataSlot, or(value_5, and(_29, 255)))
+                        /// @src 34:3573:3619  "ApprovalForAll(msg.sender, operator, approved)"
+                        let _32 := /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ mload(_2)
+                        mstore(_32, _29)
+                        /// @src 34:3573:3619  "ApprovalForAll(msg.sender, operator, approved)"
+                        log3(_32, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 32, /** @src 34:3573:3619  "ApprovalForAll(msg.sender, operator, approved)" */ 0x17307eab39ab6107e8899845ad3d59bd9653f200f220920489ca2b5937696c31, /** @src 34:3525:3535  "msg.sender" */ caller(), /** @src 34:3573:3619  "ApprovalForAll(msg.sender, operator, approved)" */ _31)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        return(0, 0)
+                    }
+                    case 0xb88d4fde {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 128) { revert(0, 0) }
+                        let value0_3 := abi_decode_address()
+                        let value1_1 := abi_decode_address_8431()
+                        let value_6 := calldataload(68)
+                        let offset_2 := calldataload(100)
+                        if gt(offset_2, 0xffffffffffffffff) { revert(0, 0) }
+                        if iszero(slt(add(offset_2, 35), calldatasize())) { revert(0, 0) }
+                        let array := abi_decode_available_length_string(add(offset_2, 36), calldataload(add(_3, offset_2)), calldatasize())
+                        /// @src 34:4907:4909  "id"
+                        fun_transferFrom(value0_3, value1_1, value_6)
+                        /// @src 34:4942:5117  "!_isContract(to)..."
+                        let expr_5 := /** @src 34:7856:7870  "codeLength > 0" */ iszero(/** @src 34:7774:7839  "assembly {..." */ extcodesize(value1_1))
+                        /// @src 34:4942:5117  "!_isContract(to)..."
+                        if /** @src 34:7856:7870  "codeLength > 0" */ iszero(expr_5)
+                        /// @src 34:4942:5117  "!_isContract(to)..."
+                        {
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            let _33 := 0xffffffffffffffffffffffffffffffffffffffff
+                            /// @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)"
+                            let _34 := /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ mload(_2)
+                            let _35 := 0x150b7a0200000000000000000000000000000000000000000000000000000000
+                            /// @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)"
+                            mstore(_34, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _35)
+                            mstore(/** @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)" */ add(_34, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3), /** @src 34:5020:5030  "msg.sender" */ caller())
+                            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                            mstore(add(/** @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)" */ _34, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 36), and(value0_3, _33))
+                            mstore(add(/** @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)" */ _34, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 68), value_6)
+                            mstore(add(/** @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)" */ _34, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 100), 128)
+                            /// @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)"
+                            let _36 := call(gas(), /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ and(/** @src 34:4978:5002  "IERC721TokenReceiver(to)" */ value1_1, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _33), 0, /** @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)" */ _34, sub(/** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ abi_encode_string(array, add(/** @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)" */ _34, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 132)), /** @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)" */ _34), _34, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 32)
+                            /// @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)"
+                            if iszero(_36)
+                            {
+                                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                                let pos_1 := mload(_2)
+                                returndatacopy(pos_1, 0, returndatasize())
+                                revert(pos_1, returndatasize())
+                            }
+                            /// @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)"
+                            let expr_6 := /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0
+                            /// @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)"
+                            if _36
+                            {
+                                let _37 := /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 32
+                                /// @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)"
+                                if gt(/** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 32, /** @src 34:4978:5047  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)" */ returndatasize()) { _37 := returndatasize() }
+                                finalize_allocation(_34, _37)
+                                expr_6 := abi_decode_bytes4_fromMemory(_34, add(_34, _37))
+                            }
+                            /// @src 34:4942:5117  "!_isContract(to)..."
+                            expr_5 := /** @src 34:4978:5117  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)..." */ eq(/** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ and(/** @src 34:4978:5117  "IERC721TokenReceiver(to).onERC721Received(msg.sender, from, id, data)..." */ expr_6, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0xffffffff00000000000000000000000000000000000000000000000000000000), _35)
+                        }
+                        /// @src 34:4921:5159  "require(..."
+                        require_helper_stringliteral_91ac(expr_5)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        return(0, 0)
+                    }
+                    case 0xc87b56dd {
+                        if callvalue() { revert(0, 0) }
+                        let _38 := 32
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        let memPos_5 := mload(_2)
+                        mstore(memPos_5, 32)
+                        let length_2 := mload(96)
+                        mstore(add(memPos_5, 32), length_2)
+                        let i_4 := 0
+                        for { } lt(i_4, length_2) { i_4 := add(i_4, _38) }
+                        {
+                            mstore(add(add(memPos_5, i_4), _2), mload(add(128, i_4)))
+                        }
+                        mstore(add(add(memPos_5, length_2), _2), 0)
+                        return(memPos_5, add(sub(add(memPos_5, and(add(length_2, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)), memPos_5), _2))
+                    }
+                    case 0xe985e9c5 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0_4 := abi_decode_address()
+                        let value1_2 := abi_decode_address_8431()
+                        let _39 := 0xffffffffffffffffffffffffffffffffffffffff
+                        mstore(0, and(value0_4, _39))
+                        mstore(32, /** @src 34:2173:2190  "_isApprovedForAll" */ 0x05)
+                        /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                        let _40 := keccak256(0, _2)
+                        mstore(0, and(value1_2, _39))
+                        mstore(32, _40)
+                        let value_7 := and(sload(keccak256(0, _2)), 0xff)
+                        let memPos_6 := mload(_2)
+                        mstore(memPos_6, iszero(iszero(value_7)))
+                        return(memPos_6, 32)
+                    }
+                }
+                revert(0, 0)
+            }
+            function abi_encode_string(value, pos) -> end
+            {
+                let length := mload(value)
+                mstore(pos, length)
+                let i := 0
+                for { } lt(i, length) { i := add(i, 0x20) }
+                {
+                    let _1 := 0x20
+                    mstore(add(add(pos, i), _1), mload(add(add(value, i), _1)))
+                }
+                mstore(add(add(pos, length), 0x20), 0)
+                end := add(add(pos, and(add(length, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)), 0x20)
+            }
+            function abi_decode_address() -> value
+            {
+                value := calldataload(4)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+            }
+            function abi_decode_address_8431() -> value
+            {
+                value := calldataload(36)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+            }
+            function abi_decode_addresst_addresst_uint256(dataEnd) -> value0, value1, value2
+            {
+                if slt(add(dataEnd, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 96) { revert(0, 0) }
+                let value := calldataload(4)
+                let _1 := 0xffffffffffffffffffffffffffffffffffffffff
+                if iszero(eq(value, and(value, _1)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                value0 := value
+                let value_1 := calldataload(36)
+                if iszero(eq(value_1, and(value_1, _1)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                value1 := value_1
+                value2 := calldataload(68)
+            }
+            function finalize_allocation(memPtr, size)
+            {
+                let newFreePtr := add(memPtr, and(add(size, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0))
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function abi_decode_available_length_string(src, length, end) -> array
+            {
+                if gt(length, 0xffffffffffffffff)
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0x24)
+                }
+                let memPtr := mload(64)
+                finalize_allocation(memPtr, add(and(add(length, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0), 0x20))
+                array := memPtr
+                mstore(memPtr, length)
+                if gt(add(src, length), end)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                calldatacopy(add(memPtr, 0x20), src, length)
+                mstore(add(add(memPtr, length), 0x20), /** @src -1:-1:-1 */ 0)
+            }
+            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+            function abi_decode_string(offset, end) -> array
+            {
+                if iszero(slt(add(offset, 0x1f), end)) { revert(0, 0) }
+                array := abi_decode_available_length_string(add(offset, 0x20), calldataload(offset), end)
+            }
+            function extract_byte_array_length(data) -> length
+            {
+                length := shr(1, data)
+                let outOfPlaceEncoding := and(data, 1)
+                if iszero(outOfPlaceEncoding) { length := and(length, 0x7f) }
+                if eq(outOfPlaceEncoding, lt(length, 32))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x22)
+                    revert(0, 0x24)
+                }
+            }
+            function require_helper_stringliteral_e7e2(condition)
+            {
+                if iszero(condition)
+                {
+                    let memPtr := mload(64)
+                    mstore(memPtr, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                    mstore(add(memPtr, 4), 32)
+                    mstore(add(memPtr, 36), 14)
+                    mstore(add(memPtr, 68), "NOT_AUTHORIZED")
+                    revert(memPtr, 100)
+                }
+            }
+            /// @ast-id 29953 @src 34:3632:4325  "function transferFrom(address from, address to, uint256 id) public payable virtual override {..."
+            function fun_transferFrom(var_from, var_to, var_id)
+            {
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ var_id)
+                let _1 := 0x20
+                mstore(_1, /** @src 34:3750:3758  "_ownerOf" */ 0x02)
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                let _2 := 0xffffffffffffffffffffffffffffffffffffffff
+                let _3 := 0x40
+                let cleaned := and(sload(keccak256(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3)), _2)
+                /// @src 34:3742:3762  "from == _ownerOf[id]"
+                let _4 := /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ and(/** @src 34:3742:3762  "from == _ownerOf[id]" */ var_from, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _2)
+                if iszero(/** @src 34:3742:3762  "from == _ownerOf[id]" */ eq(_4, cleaned))
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                {
+                    let memPtr := mload(_3)
+                    mstore(memPtr, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                    mstore(add(memPtr, 4), _1)
+                    mstore(add(memPtr, 36), 10)
+                    mstore(add(memPtr, 68), "WRONG_FROM")
+                    revert(memPtr, 100)
+                }
+                let _5 := and(/** @src 34:3796:3812  "to != address(0)" */ var_to, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _2)
+                if /** @src 34:3796:3812  "to != address(0)" */ iszero(/** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _5)
+                {
+                    let memPtr_1 := mload(_3)
+                    mstore(memPtr_1, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                    mstore(add(memPtr_1, 4), _1)
+                    mstore(add(memPtr_1, 36), 17)
+                    mstore(add(memPtr_1, 68), "INVALID_RECIPIENT")
+                    revert(memPtr_1, 100)
+                }
+                /// @src 34:3866:3923  "msg.sender == from || _isApprovedForAll[from][msg.sender]"
+                let expr := /** @src 34:3866:3884  "msg.sender == from" */ eq(/** @src 34:3866:3876  "msg.sender" */ caller(), /** @src 34:3866:3884  "msg.sender == from" */ _4)
+                /// @src 34:3866:3923  "msg.sender == from || _isApprovedForAll[from][msg.sender]"
+                if iszero(expr)
+                {
+                    /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _4)
+                    mstore(_1, /** @src 34:3888:3905  "_isApprovedForAll" */ 0x05)
+                    /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                    let _6 := keccak256(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3)
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 34:3866:3876  "msg.sender" */ caller())
+                    /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                    mstore(_1, _6)
+                    /// @src 34:3866:3923  "msg.sender == from || _isApprovedForAll[from][msg.sender]"
+                    expr := /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ and(sload(keccak256(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3)), 0xff)
+                }
+                /// @src 34:3866:3957  "msg.sender == from || _isApprovedForAll[from][msg.sender] || msg.sender == _getApproved[id]"
+                let expr_1 := expr
+                if iszero(expr)
+                {
+                    /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ var_id)
+                    mstore(_1, /** @src 34:3941:3953  "_getApproved" */ 0x04)
+                    /// @src 34:3866:3957  "msg.sender == from || _isApprovedForAll[from][msg.sender] || msg.sender == _getApproved[id]"
+                    expr_1 := /** @src 34:3927:3957  "msg.sender == _getApproved[id]" */ eq(/** @src 34:3866:3876  "msg.sender" */ caller(), /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ and(sload(keccak256(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3)), _2))
+                }
+                /// @src 34:3845:3997  "require(..."
+                require_helper_stringliteral_e7e2(expr_1)
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _4)
+                mstore(_1, /** @src 34:4173:4183  "_balanceOf" */ 0x03)
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                let dataSlot := keccak256(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3)
+                let _7 := sload(/** @src 34:4173:4191  "_balanceOf[from]--" */ dataSlot)
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                if iszero(_7)
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x11)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0x24)
+                }
+                let _8 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+                sstore(dataSlot, add(_7, _8))
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _5)
+                mstore(_1, /** @src 34:4173:4183  "_balanceOf" */ 0x03)
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                let dataSlot_1 := keccak256(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3)
+                let _9 := sload(/** @src 34:4202:4218  "_balanceOf[to]++" */ dataSlot_1)
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                if eq(_9, _8)
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x11)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ 0x24)
+                }
+                sstore(dataSlot_1, add(_9, 1))
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ var_id)
+                mstore(_1, /** @src 34:3750:3758  "_ownerOf" */ 0x02)
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                let _10 := keccak256(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3)
+                let _11 := 0xffffffffffffffffffffffff0000000000000000000000000000000000000000
+                sstore(_10, or(and(sload(_10), _11), _5))
+                mstore(_1, /** @src 34:4264:4276  "_getApproved" */ 0x04)
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                let dataSlot_2 := keccak256(/** @src -1:-1:-1 */ 0, /** @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..." */ _3)
+                sstore(dataSlot_2, and(sload(dataSlot_2), _11))
+                /// @src 34:4296:4318  "Transfer(from, to, id)"
+                log4(/** @src -1:-1:-1 */ 0, 0, /** @src 34:4296:4318  "Transfer(from, to, id)" */ 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef, _4, _5, var_id)
+            }
+            /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+            function abi_decode_bytes4_fromMemory(headStart, dataEnd) -> value0
+            {
+                if slt(sub(dataEnd, headStart), 32) { revert(0, 0) }
+                let value := mload(headStart)
+                if iszero(eq(value, and(value, 0xffffffff00000000000000000000000000000000000000000000000000000000)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 34:381:7879  "contract MockERC721 is IERC721Metadata {..."
+                value0 := value
+            }
+            function require_helper_stringliteral_91ac(condition)
+            {
+                if iszero(condition)
+                {
+                    let memPtr := mload(64)
+                    mstore(memPtr, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                    mstore(add(memPtr, 4), 32)
+                    mstore(add(memPtr, 36), 16)
+                    mstore(add(memPtr, 68), "UNSAFE_RECIPIENT")
+                    revert(memPtr, 100)
+                }
+            }
+        }
+        data ".metadata" hex"a26469706673582212206f0ed18ff5579d86b1afc80f4b9a921b71aa62cb4f00510637d5dbcf089f38d664736f6c63430008170033"
+    }
+}

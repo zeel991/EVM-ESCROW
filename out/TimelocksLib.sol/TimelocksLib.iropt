@@ -1,0 +1,25 @@
+/// @use-src 16:"dependencies/cross-chain-swap-1/contracts/libraries/TimelocksLib.sol"
+object "TimelocksLib_2096" {
+    code {
+        {
+            /// @src 16:1200:3082  "library TimelocksLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("TimelocksLib_2096_deployed")
+            codecopy(_1, dataoffset("TimelocksLib_2096_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 16:"dependencies/cross-chain-swap-1/contracts/libraries/TimelocksLib.sol"
+    object "TimelocksLib_2096_deployed" {
+        code {
+            {
+                /// @src 16:1200:3082  "library TimelocksLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220fd6b6f59f4da7490bf63358056de59a3c1d0bd571eb5660124181250d695a3a764736f6c63430008170033"
+    }
+}

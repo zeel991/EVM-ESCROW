@@ -1,0 +1,521 @@
+/// @use-src 0:"dependencies/cross-chain-swap-1/contracts/BaseEscrow.sol", 2:"dependencies/cross-chain-swap-1/contracts/Escrow.sol", 3:"dependencies/cross-chain-swap-1/contracts/EscrowDst.sol", 8:"dependencies/cross-chain-swap-1/contracts/interfaces/IBaseEscrow.sol", 9:"dependencies/cross-chain-swap-1/contracts/interfaces/IEscrow.sol", 10:"dependencies/cross-chain-swap-1/contracts/interfaces/IEscrowDst.sol", 15:"dependencies/cross-chain-swap-1/contracts/libraries/ProxyHashLib.sol"
+object "EscrowDst_1085" {
+    code {
+        {
+            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+            let _1 := memoryguard(0x0100)
+            if callvalue() { revert(0, 0) }
+            let programSize := datasize("EscrowDst_1085")
+            let argSize := sub(codesize(), programSize)
+            let newFreePtr := add(_1, and(add(argSize, 31), not(31)))
+            if or(gt(newFreePtr, sub(shl(64, 1), 1)), lt(newFreePtr, _1))
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ shl(224, 0x4e487b71))
+                mstore(4, 0x41)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0x24)
+            }
+            mstore(64, newFreePtr)
+            codecopy(_1, programSize, argSize)
+            if slt(sub(add(_1, argSize), _1), 64)
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+            let value := mload(_1)
+            let _2 := and(value, 0xffffffff)
+            if iszero(eq(value, _2))
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+            let value_1 := mload(add(_1, 32))
+            if iszero(eq(value_1, and(value_1, sub(shl(160, 1), 1))))
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 0:1243:1253  "msg.sender"
+            mstore(192, caller())
+            /// @src 0:1322:1348  "RESCUE_DELAY = rescueDelay"
+            mstore(160, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _2)
+            /// @src 0:1358:1385  "_ACCESS_TOKEN = accessToken"
+            mstore(128, value_1)
+            /// @src 15:561:1049  "assembly (\"memory-safe\") {..."
+            mstore(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 32, /** @src 15:561:1049  "assembly (\"memory-safe\") {..." */ 0x5af43d82803e903d91602b57fd5bf3)
+            mstore(0x11, /** @src 2:831:835  "this" */ address())
+            /// @src 15:561:1049  "assembly (\"memory-safe\") {..."
+            mstore(/** @src -1:-1:-1 */ 0, /** @src 15:561:1049  "assembly (\"memory-safe\") {..." */ or(shr(0x88, /** @src 2:831:835  "this" */ address()), /** @src 15:561:1049  "assembly (\"memory-safe\") {..." */ 0x3d602d80600a3d3981f3363d3d373d3d3d363d73000000))
+            /// @src 2:785:837  "ProxyHashLib.computeProxyBytecodeHash(address(this))"
+            mstore(224, /** @src 15:561:1049  "assembly (\"memory-safe\") {..." */ keccak256(0x09, 0x37))
+            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+            let _3 := mload(64)
+            let _4 := datasize("EscrowDst_1085_deployed")
+            codecopy(_3, dataoffset("EscrowDst_1085_deployed"), _4)
+            setimmutable(_3, "37", mload(/** @src 0:1358:1385  "_ACCESS_TOKEN = accessToken" */ 128))
+            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+            setimmutable(_3, "40", mload(/** @src 0:1322:1348  "RESCUE_DELAY = rescueDelay" */ 160))
+            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+            setimmutable(_3, "45", mload(/** @src 0:1243:1253  "msg.sender" */ 192))
+            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+            setimmutable(_3, "846", mload(/** @src 2:785:837  "ProxyHashLib.computeProxyBytecodeHash(address(this))" */ 224))
+            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+            return(_3, _4)
+        }
+    }
+    /// @use-src 0:"dependencies/cross-chain-swap-1/contracts/BaseEscrow.sol", 2:"dependencies/cross-chain-swap-1/contracts/Escrow.sol", 3:"dependencies/cross-chain-swap-1/contracts/EscrowDst.sol", 14:"dependencies/cross-chain-swap-1/contracts/libraries/ImmutablesLib.sol", 16:"dependencies/cross-chain-swap-1/contracts/libraries/TimelocksLib.sol", 99:"dependencies/openzepplin-contracts-1/contracts/utils/Create2.sol", 120:"dependencies/solidity-utils-1/contracts/libraries/AddressLib.sol", 123:"dependencies/solidity-utils-1/contracts/libraries/SafeERC20.sol"
+    object "EscrowDst_1085_deployed" {
+        code {
+            {
+                /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                let _1 := memoryguard(0x80)
+                let _2 := 64
+                mstore(_2, _1)
+                let _3 := 4
+                if iszero(lt(calldatasize(), _3))
+                {
+                    let _4 := 224
+                    switch shr(_4, calldataload(0))
+                    case 0x0af97558 {
+                        if callvalue() { revert(0, 0) }
+                        let param, param_1 := abi_decode_bytes32t_struct_Immutables_calldata(calldatasize())
+                        /// @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)"
+                        mstore(_1, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0x70a0823100000000000000000000000000000000000000000000000000000000)
+                        mstore(/** @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)" */ add(_1, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3), /** @src 0:2166:2176  "msg.sender" */ caller())
+                        /// @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)"
+                        let _5 := staticcall(gas(), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ and(/** @src 0:2142:2155  "_ACCESS_TOKEN" */ loadimmutable("37"), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0xffffffffffffffffffffffffffffffffffffffff), /** @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)" */ _1, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 36, /** @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)" */ _1, 32)
+                        if iszero(_5)
+                        {
+                            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                            let pos := mload(_2)
+                            returndatacopy(pos, 0, returndatasize())
+                            revert(pos, returndatasize())
+                        }
+                        /// @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)"
+                        let expr := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0
+                        /// @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)"
+                        if _5
+                        {
+                            let _6 := 32
+                            if gt(32, returndatasize()) { _6 := returndatasize() }
+                            finalize_allocation(_1, _6)
+                            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                            if slt(sub(/** @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)" */ add(_1, _6), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _1), /** @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)" */ 32)
+                            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                            { revert(0, 0) }
+                            /// @src 0:2142:2177  "_ACCESS_TOKEN.balanceOf(msg.sender)"
+                            expr := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_1)
+                        }
+                        /// @src 0:2138:2206  "if (_ACCESS_TOKEN.balanceOf(msg.sender) == 0) revert InvalidCaller()"
+                        if /** @src 0:2142:2182  "_ACCESS_TOKEN.balanceOf(msg.sender) == 0" */ iszero(expr)
+                        /// @src 0:2138:2206  "if (_ACCESS_TOKEN.balanceOf(msg.sender) == 0) revert InvalidCaller()"
+                        {
+                            /// @src 0:2191:2206  "InvalidCaller()"
+                            let _7 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 0:2191:2206  "InvalidCaller()"
+                            mstore(_7, 33000754858910868398267428534851208763725614360198736648331173735321529483264)
+                            revert(_7, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        let _8 := calldataload(/** @src 3:2264:2284  "immutables.timelocks" */ add(param_1, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _4))
+                        /// @src 16:1599:1602  "224"
+                        let result := shr(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _4, /** @src 16:1599:1602  "224" */ _8)
+                        let sum := add(result, and(shr(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 160, /** @src 16:1599:1602  "224" */ _8), 0xffffffff))
+                        if gt(result, sum)
+                        {
+                            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x11)
+                            revert(0, 36)
+                        }
+                        /// @src 0:1905:1954  "if (block.timestamp < start) revert InvalidTime()"
+                        if /** @src 0:1909:1932  "block.timestamp < start" */ lt(/** @src 0:1909:1924  "block.timestamp" */ timestamp(), /** @src 3:2264:2328  "immutables.timelocks.get(TimelocksLib.Stage.DstPublicWithdrawal)" */ sum)
+                        /// @src 0:1905:1954  "if (block.timestamp < start) revert InvalidTime()"
+                        {
+                            /// @src 0:1941:1954  "InvalidTime()"
+                            let _9 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 0:1941:1954  "InvalidTime()"
+                            mstore(_9, 50430537047754266863662228241559265233871832573578617665736126433397636595712)
+                            revert(_9, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        /// @src 0:1964:1965  "_"
+                        modifier_onlyBefore(param, param_1)
+                        /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                        return(0, 0)
+                    }
+                    case 0x23305703 {
+                        if callvalue() { revert(0, 0) }
+                        let param_2, param_3 := abi_decode_bytes32t_struct_Immutables_calldata(calldatasize())
+                        /// @src 0:1459:1523  "if (msg.sender != immutables.taker.get()) revert InvalidCaller()"
+                        if /** @src 0:1463:1499  "msg.sender != immutables.taker.get()" */ iszero(eq(/** @src 0:1463:1473  "msg.sender" */ caller(), /** @src 120:618:655  "Address.unwrap(a) & _LOW_160_BIT_MASK" */ and(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 0:1477:1493  "immutables.taker" */ add(param_3, 96)), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0xffffffffffffffffffffffffffffffffffffffff)))
+                        /// @src 0:1459:1523  "if (msg.sender != immutables.taker.get()) revert InvalidCaller()"
+                        {
+                            /// @src 0:1508:1523  "InvalidCaller()"
+                            let _10 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 0:1508:1523  "InvalidCaller()"
+                            mstore(_10, 33000754858910868398267428534851208763725614360198736648331173735321529483264)
+                            revert(_10, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        let _11 := calldataload(/** @src 3:1650:1670  "immutables.timelocks" */ add(param_3, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _4))
+                        /// @src 16:1599:1602  "224"
+                        let result_1 := shr(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _4, /** @src 16:1599:1602  "224" */ _11)
+                        let sum_1 := add(result_1, and(shr(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 128, /** @src 16:1599:1602  "224" */ _11), 0xffffffff))
+                        if gt(result_1, sum_1)
+                        {
+                            /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x11)
+                            revert(0, 0x24)
+                        }
+                        /// @src 0:1905:1954  "if (block.timestamp < start) revert InvalidTime()"
+                        if /** @src 0:1909:1932  "block.timestamp < start" */ lt(/** @src 0:1909:1924  "block.timestamp" */ timestamp(), /** @src 3:1650:1708  "immutables.timelocks.get(TimelocksLib.Stage.DstWithdrawal)" */ sum_1)
+                        /// @src 0:1905:1954  "if (block.timestamp < start) revert InvalidTime()"
+                        {
+                            /// @src 0:1941:1954  "InvalidTime()"
+                            let _12 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 0:1941:1954  "InvalidTime()"
+                            mstore(_12, 50430537047754266863662228241559265233871832573578617665736126433397636595712)
+                            revert(_12, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        /// @src 0:1964:1965  "_"
+                        modifier_onlyBefore(param_2, param_3)
+                        /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                        return(0, 0)
+                    }
+                    case 0x2dd31000 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let memPos := mload(_2)
+                        mstore(memPos, and(/** @src 0:1208:1253  "address public immutable FACTORY = msg.sender" */ loadimmutable("45"), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0xffffffffffffffffffffffffffffffffffffffff))
+                        return(memPos, 32)
+                    }
+                    case 0x34862b6a {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let memPos_1 := mload(_2)
+                        mstore(memPos_1, /** @src 2:738:837  "bytes32 public immutable PROXY_BYTECODE_HASH = ProxyHashLib.computeProxyBytecodeHash(address(this))" */ loadimmutable("846"))
+                        /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                        return(memPos_1, 32)
+                    }
+                    case 0x4649088b {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 320) { revert(0, 0) }
+                        let value := calldataload(_3)
+                        let _13 := 0xffffffffffffffffffffffffffffffffffffffff
+                        let _14 := and(value, _13)
+                        if iszero(eq(value, _14)) { revert(0, 0) }
+                        let value_1 := calldataload(36)
+                        let _15 := 256
+                        if slt(add(calldatasize(), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbc), _15) { revert(0, 0) }
+                        /// @src 0:1459:1523  "if (msg.sender != immutables.taker.get()) revert InvalidCaller()"
+                        if /** @src 0:1463:1499  "msg.sender != immutables.taker.get()" */ iszero(eq(/** @src 0:1463:1473  "msg.sender" */ caller(), /** @src 120:618:655  "Address.unwrap(a) & _LOW_160_BIT_MASK" */ and(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 0:1477:1493  "immutables.taker" */ 164), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _13)))
+                        /// @src 0:1459:1523  "if (msg.sender != immutables.taker.get()) revert InvalidCaller()"
+                        {
+                            /// @src 0:1508:1523  "InvalidCaller()"
+                            let _16 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 0:1508:1523  "InvalidCaller()"
+                            mstore(_16, 33000754858910868398267428534851208763725614360198736648331173735321529483264)
+                            revert(_16, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        /// @src 14:564:759  "assembly (\"memory-safe\") {..."
+                        let usr$ptr := mload(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _2)
+                        /// @src 14:564:759  "assembly (\"memory-safe\") {..."
+                        calldatacopy(usr$ptr, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 68, _15)
+                        /// @src 14:564:759  "assembly (\"memory-safe\") {..."
+                        let var_ret := keccak256(usr$ptr, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _15)
+                        /// @src 99:2563:4210  "assembly {..."
+                        let usr$ptr_1 := mload(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _2)
+                        /// @src 99:2563:4210  "assembly {..."
+                        mstore(add(usr$ptr_1, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _2), /** @src 2:1130:1149  "PROXY_BYTECODE_HASH" */ loadimmutable("846"))
+                        /// @src 99:2563:4210  "assembly {..."
+                        mstore(add(usr$ptr_1, 0x20), var_ret)
+                        mstore(usr$ptr_1, /** @src 2:1151:1158  "FACTORY" */ loadimmutable("45"))
+                        /// @src 99:2563:4210  "assembly {..."
+                        let usr$start := add(usr$ptr_1, 0x0b)
+                        mstore8(usr$start, 0xff)
+                        let var_addr := and(keccak256(usr$start, 85), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _13)
+                        /// @src 2:1097:1229  "if (Create2.computeAddress(salt, PROXY_BYTECODE_HASH, FACTORY) != address(this)) {..."
+                        if /** @src 2:1101:1176  "Create2.computeAddress(salt, PROXY_BYTECODE_HASH, FACTORY) != address(this)" */ iszero(eq(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ var_addr, /** @src 2:1171:1175  "this" */ address()))
+                        /// @src 2:1097:1229  "if (Create2.computeAddress(salt, PROXY_BYTECODE_HASH, FACTORY) != address(this)) {..."
+                        {
+                            /// @src 2:1199:1218  "InvalidImmutables()"
+                            let _17 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 2:1199:1218  "InvalidImmutables()"
+                            mstore(_17, 73460699333063907560824800296169523517844544309392292957656356334554524418048)
+                            revert(_17, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        /// @src 0:1905:1954  "if (block.timestamp < start) revert InvalidTime()"
+                        if /** @src 0:1909:1932  "block.timestamp < start" */ lt(/** @src 0:1909:1924  "block.timestamp" */ timestamp(), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ add(/** @src 0:2514:2526  "RESCUE_DELAY" */ loadimmutable("40"), /** @src 16:1599:1602  "224" */ shr(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _4, calldataload(/** @src 0:2481:2501  "immutables.timelocks" */ 292))))
+                        /// @src 0:1905:1954  "if (block.timestamp < start) revert InvalidTime()"
+                        {
+                            /// @src 0:1941:1954  "InvalidTime()"
+                            let _18 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 0:1941:1954  "InvalidTime()"
+                            mstore(_18, 50430537047754266863662228241559265233871832573578617665736126433397636595712)
+                            revert(_18, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        /// @src 0:2575:2581  "amount"
+                        fun_uniTransfer(value, /** @src 0:1463:1473  "msg.sender" */ caller(), /** @src 0:2575:2581  "amount" */ value_1)
+                        /// @src 0:2597:2624  "FundsRescued(token, amount)"
+                        let _19 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                        mstore(_19, _14)
+                        mstore(add(_19, /** @src 99:2563:4210  "assembly {..." */ 0x20), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ value_1)
+                        /// @src 0:2597:2624  "FundsRescued(token, amount)"
+                        log1(_19, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _2, /** @src 0:2597:2624  "FundsRescued(token, amount)" */ 0xc4474c2790e13695f6d2b6f1d8e164290b55370f87a542fd7711abe0a1bf40ac)
+                        /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                        return(0, 0)
+                    }
+                    case 0x90d3252f {
+                        if callvalue() { revert(0, 0) }
+                        let _20 := 256
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _20) { revert(0, 0) }
+                        let _21 := 0xffffffffffffffffffffffffffffffffffffffff
+                        /// @src 120:618:655  "Address.unwrap(a) & _LOW_160_BIT_MASK"
+                        let _22 := and(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 0:1477:1493  "immutables.taker" */ 100), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _21)
+                        /// @src 0:1459:1523  "if (msg.sender != immutables.taker.get()) revert InvalidCaller()"
+                        if /** @src 0:1463:1499  "msg.sender != immutables.taker.get()" */ iszero(eq(/** @src 0:1463:1473  "msg.sender" */ caller(), /** @src 0:1463:1499  "msg.sender != immutables.taker.get()" */ _22))
+                        /// @src 0:1459:1523  "if (msg.sender != immutables.taker.get()) revert InvalidCaller()"
+                        {
+                            /// @src 0:1508:1523  "InvalidCaller()"
+                            let _23 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 0:1508:1523  "InvalidCaller()"
+                            mstore(_23, 33000754858910868398267428534851208763725614360198736648331173735321529483264)
+                            revert(_23, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        /// @src 14:564:759  "assembly (\"memory-safe\") {..."
+                        let usr$ptr_2 := mload(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _2)
+                        /// @src 14:564:759  "assembly (\"memory-safe\") {..."
+                        calldatacopy(usr$ptr_2, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3, _20)
+                        /// @src 14:564:759  "assembly (\"memory-safe\") {..."
+                        let var_ret_1 := keccak256(usr$ptr_2, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _20)
+                        /// @src 99:2563:4210  "assembly {..."
+                        let usr$ptr_3 := mload(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _2)
+                        /// @src 99:2563:4210  "assembly {..."
+                        mstore(add(usr$ptr_3, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _2), /** @src 2:1130:1149  "PROXY_BYTECODE_HASH" */ loadimmutable("846"))
+                        /// @src 99:2563:4210  "assembly {..."
+                        mstore(add(usr$ptr_3, 0x20), var_ret_1)
+                        mstore(usr$ptr_3, /** @src 2:1151:1158  "FACTORY" */ loadimmutable("45"))
+                        /// @src 99:2563:4210  "assembly {..."
+                        let usr$start_1 := add(usr$ptr_3, 0x0b)
+                        mstore8(usr$start_1, 0xff)
+                        let var_addr_1 := and(keccak256(usr$start_1, 85), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _21)
+                        /// @src 2:1097:1229  "if (Create2.computeAddress(salt, PROXY_BYTECODE_HASH, FACTORY) != address(this)) {..."
+                        if /** @src 2:1101:1176  "Create2.computeAddress(salt, PROXY_BYTECODE_HASH, FACTORY) != address(this)" */ iszero(eq(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ var_addr_1, /** @src 2:1171:1175  "this" */ address()))
+                        /// @src 2:1097:1229  "if (Create2.computeAddress(salt, PROXY_BYTECODE_HASH, FACTORY) != address(this)) {..."
+                        {
+                            /// @src 2:1199:1218  "InvalidImmutables()"
+                            let _24 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 2:1199:1218  "InvalidImmutables()"
+                            mstore(_24, 73460699333063907560824800296169523517844544309392292957656356334554524418048)
+                            revert(_24, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        /// @src 0:1905:1954  "if (block.timestamp < start) revert InvalidTime()"
+                        if /** @src 0:1909:1932  "block.timestamp < start" */ lt(/** @src 0:1909:1924  "block.timestamp" */ timestamp(), /** @src 3:2889:2949  "immutables.timelocks.get(TimelocksLib.Stage.DstCancellation)" */ fun_get(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 3:2889:2909  "immutables.timelocks" */ 228)))
+                        /// @src 0:1905:1954  "if (block.timestamp < start) revert InvalidTime()"
+                        {
+                            /// @src 0:1941:1954  "InvalidTime()"
+                            let _25 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(_2)
+                            /// @src 0:1941:1954  "InvalidTime()"
+                            mstore(_25, 50430537047754266863662228241559265233871832573578617665736126433397636595712)
+                            revert(_25, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _3)
+                        }
+                        /// @src 3:3026:3043  "immutables.amount"
+                        fun_uniTransfer(/** @src 120:618:655  "Address.unwrap(a) & _LOW_160_BIT_MASK" */ and(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 3:2978:2994  "immutables.token" */ 132), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _21), /** @src 3:3026:3043  "immutables.amount" */ _22, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 3:3026:3043  "immutables.amount" */ 164))
+                        /// @src 3:3079:3103  "immutables.safetyDeposit"
+                        fun_ethTransfer(/** @src 0:1463:1473  "msg.sender" */ caller(), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 3:3079:3103  "immutables.safetyDeposit" */ 196))
+                        /// @src 3:3119:3136  "EscrowCancelled()"
+                        log1(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0, 0, /** @src 3:3119:3136  "EscrowCancelled()" */ 0x6e3be9294e58d10b9c8053cfd5e09871b67e442fe394d6b0870d336b9df984a9)
+                        /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                        return(0, 0)
+                    }
+                    case 0xf56cd69c {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let memPos_2 := mload(_2)
+                        mstore(memPos_2, /** @src 0:1122:1159  "uint256 public immutable RESCUE_DELAY" */ loadimmutable("40"))
+                        /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                        return(memPos_2, 32)
+                    }
+                }
+                revert(0, 0)
+            }
+            function abi_decode_bytes32t_struct_Immutables_calldata(dataEnd) -> value0, value1
+            {
+                if slt(add(dataEnd, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 288) { revert(0, 0) }
+                value0 := calldataload(4)
+                if slt(add(dataEnd, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdc), 256)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                value1 := 36
+            }
+            function finalize_allocation(memPtr, size)
+            {
+                let newFreePtr := add(memPtr, and(add(size, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0))
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            /// @ast-id 138 @src 0:1978:2089  "modifier onlyBefore(uint256 stop) {..."
+            function modifier_onlyBefore(var_secret, var_immutables_offset)
+            {
+                /// @src 0:2022:2071  "if (block.timestamp >= stop) revert InvalidTime()"
+                if /** @src 0:2026:2049  "block.timestamp >= stop" */ iszero(lt(/** @src 0:2026:2041  "block.timestamp" */ timestamp(), /** @src 3:2349:2409  "immutables.timelocks.get(TimelocksLib.Stage.DstCancellation)" */ fun_get(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 3:2349:2369  "immutables.timelocks" */ add(var_immutables_offset, 224)))))
+                /// @src 0:2022:2071  "if (block.timestamp >= stop) revert InvalidTime()"
+                {
+                    /// @src 0:2058:2071  "InvalidTime()"
+                    let _1 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(64)
+                    /// @src 0:2058:2071  "InvalidTime()"
+                    mstore(_1, 50430537047754266863662228241559265233871832573578617665736126433397636595712)
+                    revert(_1, 4)
+                }
+                /// @src 14:564:759  "assembly (\"memory-safe\") {..."
+                let _2 := 0x40
+                let usr$ptr := mload(_2)
+                let _3 := 256
+                calldatacopy(usr$ptr, var_immutables_offset, _3)
+                let var_ret := keccak256(usr$ptr, _3)
+                /// @src 99:2563:4210  "assembly {..."
+                let usr$ptr_1 := mload(/** @src 14:564:759  "assembly (\"memory-safe\") {..." */ _2)
+                /// @src 99:2563:4210  "assembly {..."
+                mstore(add(usr$ptr_1, /** @src 14:564:759  "assembly (\"memory-safe\") {..." */ _2), /** @src 2:1130:1149  "PROXY_BYTECODE_HASH" */ loadimmutable("846"))
+                /// @src 99:2563:4210  "assembly {..."
+                mstore(add(usr$ptr_1, 0x20), var_ret)
+                mstore(usr$ptr_1, /** @src 2:1151:1158  "FACTORY" */ loadimmutable("45"))
+                /// @src 99:2563:4210  "assembly {..."
+                let usr$start := add(usr$ptr_1, 0x0b)
+                mstore8(usr$start, 0xff)
+                let _4 := 0xffffffffffffffffffffffffffffffffffffffff
+                let var_addr := and(keccak256(usr$start, 85), _4)
+                /// @src 2:1097:1229  "if (Create2.computeAddress(salt, PROXY_BYTECODE_HASH, FACTORY) != address(this)) {..."
+                if /** @src 2:1101:1176  "Create2.computeAddress(salt, PROXY_BYTECODE_HASH, FACTORY) != address(this)" */ iszero(eq(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ var_addr, /** @src 2:1171:1175  "this" */ address()))
+                /// @src 2:1097:1229  "if (Create2.computeAddress(salt, PROXY_BYTECODE_HASH, FACTORY) != address(this)) {..."
+                {
+                    /// @src 2:1199:1218  "InvalidImmutables()"
+                    let _5 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(/** @src 14:564:759  "assembly (\"memory-safe\") {..." */ _2)
+                    /// @src 2:1199:1218  "InvalidImmutables()"
+                    mstore(_5, 73460699333063907560824800296169523517844544309392292957656356334554524418048)
+                    revert(_5, 4)
+                }
+                /// @src 0:3665:3769  "assembly (\"memory-safe\") {..."
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 0:3665:3769  "assembly (\"memory-safe\") {..." */ var_secret)
+                let var_ret_1 := keccak256(/** @src -1:-1:-1 */ 0, /** @src 99:2563:4210  "assembly {..." */ 0x20)
+                /// @src 0:1764:1837  "if (_keccakBytes32(secret) != immutables.hashlock) revert InvalidSecret()"
+                if /** @src 0:1768:1813  "_keccakBytes32(secret) != immutables.hashlock" */ iszero(eq(var_ret_1, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 0:1794:1813  "immutables.hashlock" */ add(var_immutables_offset, /** @src 99:2563:4210  "assembly {..." */ 0x20))))
+                /// @src 0:1764:1837  "if (_keccakBytes32(secret) != immutables.hashlock) revert InvalidSecret()"
+                {
+                    /// @src 0:1822:1837  "InvalidSecret()"
+                    let _6 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(/** @src 14:564:759  "assembly (\"memory-safe\") {..." */ _2)
+                    /// @src 0:1822:1837  "InvalidSecret()"
+                    mstore(_6, 77648372239063296159909986637434547366014441916638899430154713555574911401984)
+                    revert(_6, 4)
+                }
+                /// @src 3:3582:3599  "immutables.amount"
+                fun_uniTransfer(/** @src 120:618:655  "Address.unwrap(a) & _LOW_160_BIT_MASK" */ and(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 3:3534:3550  "immutables.token" */ add(var_immutables_offset, 128)), /** @src 99:2563:4210  "assembly {..." */ _4), /** @src 120:618:655  "Address.unwrap(a) & _LOW_160_BIT_MASK" */ and(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 3:3558:3574  "immutables.maker" */ add(var_immutables_offset, /** @src 14:564:759  "assembly (\"memory-safe\") {..." */ _2)), /** @src 99:2563:4210  "assembly {..." */ _4), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 3:3582:3599  "immutables.amount" */ add(var_immutables_offset, 160)))
+                /// @src 3:3635:3659  "immutables.safetyDeposit"
+                fun_ethTransfer(/** @src 3:3623:3633  "msg.sender" */ caller(), /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ calldataload(/** @src 3:3635:3659  "immutables.safetyDeposit" */ add(var_immutables_offset, 192)))
+                /// @src 3:3675:3699  "EscrowWithdrawal(secret)"
+                let _7 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(/** @src 14:564:759  "assembly (\"memory-safe\") {..." */ _2)
+                /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                mstore(_7, var_secret)
+                /// @src 3:3675:3699  "EscrowWithdrawal(secret)"
+                log1(_7, /** @src 99:2563:4210  "assembly {..." */ 0x20, /** @src 3:3675:3699  "EscrowWithdrawal(secret)" */ 0xe346f5c97a360db5188bfa5d3ec5f0583abde420c6ba4d08b6cfe61addc17105)
+            }
+            /// @ast-id 2095 @src 16:2760:3080  "function get(Timelocks timelocks, Stage stage) internal pure returns (uint256) {..."
+            function fun_get(var_timelocks) -> var
+            {
+                /// @src 16:1599:1602  "224"
+                let result := shr(0xe0, var_timelocks)
+                let sum := add(result, and(shr(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 192, /** @src 16:1599:1602  "224" */ var_timelocks), 0xffffffff))
+                if gt(result, sum)
+                {
+                    /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x11)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0x24)
+                }
+                /// @src 16:3010:3073  "return (data >> _DEPLOYED_AT_OFFSET) + uint32(data >> bitShift)"
+                var := sum
+            }
+            /// @ast-id 223 @src 0:2716:2949  "function _uniTransfer(address token, address to, uint256 amount) internal {..."
+            function fun_uniTransfer(var_token, var_to, var_amount)
+            {
+                /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                let _1 := and(/** @src 0:2804:2823  "token == address(0)" */ var_token, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0xffffffffffffffffffffffffffffffffffffffff)
+                /// @src 0:2800:2943  "if (token == address(0)) {..."
+                switch /** @src 0:2804:2823  "token == address(0)" */ iszero(/** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ _1)
+                case /** @src 0:2800:2943  "if (token == address(0)) {..." */ 0 {
+                    /// @src 123:7928:7981  "_makeCall(token, token.transfer.selector, to, amount)"
+                    let var_success := /** @src 0:2821:2822  "0" */ 0x00
+                    /// @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    let usr$data := mload(0x40)
+                    mstore(usr$data, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0xa9059cbb00000000000000000000000000000000000000000000000000000000)
+                    /// @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    mstore(add(usr$data, 0x04), var_to)
+                    mstore(add(usr$data, 0x24), var_amount)
+                    var_success := call(gas(), _1, /** @src 0:2821:2822  "0" */ 0x00, /** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$data, 0x44, /** @src 0:2821:2822  "0" */ 0x00, /** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x20)
+                    if var_success
+                    {
+                        switch returndatasize()
+                        case 0 {
+                            var_success := iszero(iszero(extcodesize(_1)))
+                        }
+                        default {
+                            var_success := and(gt(returndatasize(), 31), eq(mload(/** @src 0:2821:2822  "0" */ 0x00), /** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 1))
+                        }
+                    }
+                    /// @src 123:7923:8035  "if (!_makeCall(token, token.transfer.selector, to, amount)) {..."
+                    if /** @src 123:7927:7981  "!_makeCall(token, token.transfer.selector, to, amount)" */ iszero(/** @src 123:7928:7981  "_makeCall(token, token.transfer.selector, to, amount)" */ var_success)
+                    /// @src 123:7923:8035  "if (!_makeCall(token, token.transfer.selector, to, amount)) {..."
+                    {
+                        /// @src 123:8004:8024  "SafeTransferFailed()"
+                        let _2 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(/** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x40)
+                        /// @src 123:8004:8024  "SafeTransferFailed()"
+                        mstore(_2, 113755469973488008261891852925509130495932403331355224139077055273297483137024)
+                        revert(_2, /** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x04)
+                    }
+                }
+                default /// @src 0:2800:2943  "if (token == address(0)) {..."
+                {
+                    /// @src 0:2856:2862  "amount"
+                    fun_ethTransfer(var_to, var_amount)
+                }
+            }
+            /// @ast-id 247 @src 0:3025:3205  "function _ethTransfer(address to, uint256 amount) internal {..."
+            function fun_ethTransfer(var_to, var_amount)
+            {
+                /// @src 0:3112:3140  "to.call{ value: amount }(\"\")"
+                let expr_component := call(gas(), var_to, var_amount, 0, 0, 0, 0)
+                /// @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..."
+                switch returndatasize()
+                case 0 { }
+                default {
+                    let _1 := returndatasize()
+                    if gt(_1, 0xffffffffffffffff)
+                    {
+                        mstore(/** @src 0:3112:3140  "to.call{ value: amount }(\"\")" */ 0, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                        mstore(4, 0x41)
+                        revert(/** @src 0:3112:3140  "to.call{ value: amount }(\"\")" */ 0, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ 0x24)
+                    }
+                    let memPtr := mload(64)
+                    finalize_allocation(memPtr, add(and(add(_1, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0), 0x20))
+                    mstore(memPtr, _1)
+                    returndatacopy(add(memPtr, 0x20), /** @src 0:3112:3140  "to.call{ value: amount }(\"\")" */ 0, /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ returndatasize())
+                }
+                /// @src 0:3150:3198  "if (!success) revert NativeTokenSendingFailure()"
+                if /** @src 0:3154:3162  "!success" */ iszero(expr_component)
+                /// @src 0:3150:3198  "if (!success) revert NativeTokenSendingFailure()"
+                {
+                    /// @src 0:3171:3198  "NativeTokenSendingFailure()"
+                    let _2 := /** @src 3:998:3708  "contract EscrowDst is Escrow, IEscrowDst {..." */ mload(64)
+                    /// @src 0:3171:3198  "NativeTokenSendingFailure()"
+                    mstore(_2, 62424824475471076379783132000615381469154789600672863929864165299149722353664)
+                    revert(_2, 4)
+                }
+            }
+        }
+        data ".metadata" hex"a2646970667358221220c58a2e34fd173414865eb5bf0b0d4093cc512198e59c730a14dec3a32c25848364736f6c63430008170033"
+    }
+}

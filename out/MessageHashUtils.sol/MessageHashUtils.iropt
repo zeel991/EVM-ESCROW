@@ -1,0 +1,25 @@
+/// @use-src 111:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/MessageHashUtils.sol"
+object "MessageHashUtils_92658" {
+    code {
+        {
+            /// @src 111:521:3756  "library MessageHashUtils {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("MessageHashUtils_92658_deployed")
+            codecopy(_1, dataoffset("MessageHashUtils_92658_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 111:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/MessageHashUtils.sol"
+    object "MessageHashUtils_92658_deployed" {
+        code {
+            {
+                /// @src 111:521:3756  "library MessageHashUtils {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220377328ecb823031aa34792f128ca9ef3f7b05997004605f346a5254bb33f0c0064736f6c63430008170033"
+    }
+}

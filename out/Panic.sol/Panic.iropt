@@ -1,0 +1,25 @@
+/// @use-src 102:"dependencies/openzepplin-contracts-1/contracts/utils/Panic.sol"
+object "Panic_90749" {
+    code {
+        {
+            /// @src 102:561:1903  "library Panic {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("Panic_90749_deployed")
+            codecopy(_1, dataoffset("Panic_90749_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 102:"dependencies/openzepplin-contracts-1/contracts/utils/Panic.sol"
+    object "Panic_90749_deployed" {
+        code {
+            {
+                /// @src 102:561:1903  "library Panic {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220ede6aafe1c22e51a8cd44cf1c9776850324cf40cf83a715a470047b8c46ed5ae64736f6c63430008170033"
+    }
+}

@@ -1,0 +1,25 @@
+/// @use-src 74:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/BitInvalidatorLib.sol"
+object "BitInvalidatorLib_86651" {
+    code {
+        {
+            /// @src 74:653:2933  "library BitInvalidatorLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("BitInvalidatorLib_86651_deployed")
+            codecopy(_1, dataoffset("BitInvalidatorLib_86651_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 74:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/BitInvalidatorLib.sol"
+    object "BitInvalidatorLib_86651_deployed" {
+        code {
+            {
+                /// @src 74:653:2933  "library BitInvalidatorLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220a06759e7ac3c5649172d60e8acff6770f0964b6dfedebdff7741104df1d8211364736f6c63430008170033"
+    }
+}

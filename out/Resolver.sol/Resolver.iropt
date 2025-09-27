@@ -1,0 +1,1458 @@
+/// @use-src 88:"dependencies/openzepplin-contracts-1/contracts/access/Ownable.sol", 98:"dependencies/openzepplin-contracts-1/contracts/utils/Context.sol", 131:"src/Resolver.sol"
+object "Resolver_99551" {
+    code {
+        {
+            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+            let _1 := memoryguard(0xc0)
+            if callvalue() { revert(0, 0) }
+            let programSize := datasize("Resolver_99551")
+            let argSize := sub(codesize(), programSize)
+            let newFreePtr := add(_1, and(add(argSize, 31), not(31)))
+            if or(gt(newFreePtr, sub(shl(64, 1), 1)), lt(newFreePtr, _1))
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ shl(224, 0x4e487b71))
+                mstore(4, 0x41)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x24)
+            }
+            mstore(64, newFreePtr)
+            codecopy(_1, programSize, argSize)
+            if slt(sub(add(_1, argSize), _1), 96)
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+            let value0 := abi_decode_address_fromMemory(_1)
+            let value1 := abi_decode_address_fromMemory(add(_1, 32))
+            let _2 := sub(shl(160, 1), 1)
+            let _3 := and(abi_decode_address_fromMemory(add(_1, 64)), _2)
+            /// @src 88:1269:1364  "if (initialOwner == address(0)) {..."
+            if /** @src 88:1273:1299  "initialOwner == address(0)" */ iszero(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _3)
+            /// @src 88:1269:1364  "if (initialOwner == address(0)) {..."
+            {
+                /// @src 88:1322:1353  "OwnableInvalidOwner(address(0))"
+                let _4 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                /// @src 88:1322:1353  "OwnableInvalidOwner(address(0))"
+                mstore(_4, shl(224, 0x1e4fbdf7))
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(/** @src 88:1322:1353  "OwnableInvalidOwner(address(0))" */ add(_4, 4), /** @src -1:-1:-1 */ 0)
+                /// @src 88:1322:1353  "OwnableInvalidOwner(address(0))"
+                revert(_4, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 36)
+            }
+            let _5 := sload(/** @src -1:-1:-1 */ 0)
+            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+            sstore(/** @src -1:-1:-1 */ 0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ or(and(_5, not(sub(shl(160, 1), 1))), _3))
+            /// @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)"
+            let _6 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+            /// @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)"
+            log3(/** @src -1:-1:-1 */ 0, 0, /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(_5, _2), /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ _3)
+            /// @src 131:1755:1765  "_LOP = lop"
+            mstore(128, value0)
+            /// @src 131:1775:1793  "_Factory = factory"
+            mstore(160, value1)
+            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+            let _7 := datasize("Resolver_99551_deployed")
+            codecopy(_6, dataoffset("Resolver_99551_deployed"), _7)
+            setimmutable(_6, "98407", mload(/** @src 131:1755:1765  "_LOP = lop" */ 128))
+            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+            setimmutable(_6, "98409", mload(/** @src 131:1775:1793  "_Factory = factory" */ 160))
+            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+            return(_6, _7)
+        }
+        function abi_decode_address_fromMemory(offset) -> value
+        {
+            value := mload(offset)
+            if iszero(eq(value, and(value, sub(shl(160, 1), 1)))) { revert(0, 0) }
+        }
+    }
+    /// @use-src 88:"dependencies/openzepplin-contracts-1/contracts/access/Ownable.sol", 98:"dependencies/openzepplin-contracts-1/contracts/utils/Context.sol", 131:"src/Resolver.sol", 134:"src/libs/TakerTraitsLib.sol"
+    object "Resolver_99551_deployed" {
+        code {
+            {
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let _1 := memoryguard(0x80)
+                mstore(64, _1)
+                if iszero(lt(calldatasize(), 4))
+                {
+                    let _2 := 0
+                    switch shr(224, calldataload(0))
+                    case 0x0a1c73a1 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        mstore(0, calldataload(4))
+                        mstore(32, 4)
+                        mstore(_1, and(sload(keccak256(0, 64)), 0xffffffffffffffffffffffffffffffffffffffff))
+                        return(_1, 32)
+                    }
+                    case 0x0ad8353a {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 64) { revert(0, 0) }
+                        let memPtr := mload(64)
+                        finalize_allocation_18666(memPtr)
+                        mstore(memPtr, 0)
+                        mstore(add(memPtr, 32), 0)
+                        mstore(add(memPtr, 64), 0)
+                        mstore(add(memPtr, 96), 0)
+                        mstore(add(memPtr, 128), 0)
+                        let memPtr_1 := mload(64)
+                        finalize_allocation_18666(memPtr_1)
+                        mstore(memPtr_1, calldataload(4))
+                        mstore(/** @src 131:4275:4558  "IEscrowFactory.ExtraDataArgs({..." */ add(memPtr_1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32), 0)
+                        mstore(/** @src 131:4275:4558  "IEscrowFactory.ExtraDataArgs({..." */ add(memPtr_1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 64), 0)
+                        mstore(/** @src 131:4275:4558  "IEscrowFactory.ExtraDataArgs({..." */ add(memPtr_1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 96), 0)
+                        mstore(/** @src 131:4275:4558  "IEscrowFactory.ExtraDataArgs({..." */ add(memPtr_1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 128), calldataload(36))
+                        let memPos := mload(64)
+                        return(memPos, sub(abi_encode_struct_ExtraDataArgs(memPos, memPtr_1), memPos))
+                    }
+                    case 0x125f82cd {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 832) { revert(0, 0) }
+                        let value0 := abi_decode_struct_Order(calldatasize())
+                        let value1 := abi_decode_uint8()
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe9c), 256) { revert(0, 0) }
+                        let memPtr_2 := mload(64)
+                        finalize_allocation_18670(memPtr_2)
+                        mstore(memPtr_2, calldataload(356))
+                        mstore(add(memPtr_2, 32), calldataload(388))
+                        mstore(add(memPtr_2, 64), calldataload(420))
+                        mstore(add(memPtr_2, 96), calldataload(452))
+                        mstore(add(memPtr_2, 128), calldataload(484))
+                        mstore(add(memPtr_2, 160), calldataload(516))
+                        mstore(add(memPtr_2, 192), calldataload(548))
+                        mstore(add(memPtr_2, 224), calldataload(580))
+                        let offset := calldataload(644)
+                        if gt(offset, 0xffffffffffffffff) { revert(0, 0) }
+                        let value6 := abi_decode_bytes(add(4, offset), calldatasize())
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd5c), 160) { revert(0, 0) }
+                        let memPtr_3 := mload(64)
+                        finalize_allocation_18666(memPtr_3)
+                        mstore(memPtr_3, calldataload(676))
+                        mstore(add(memPtr_3, 32), calldataload(708))
+                        mstore(add(memPtr_3, 64), calldataload(740))
+                        mstore(add(memPtr_3, 96), calldataload(772))
+                        mstore(add(memPtr_3, 128), calldataload(804))
+                        /// @src 88:1500:1562  "modifier onlyOwner() {..."
+                        fun_checkOwner()
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let _3 := mload(add(memPtr_2, 224))
+                        mstore(add(memPtr_2, 224), /** @src 131:10130:10170  "timelock_uint | (block.timestamp << 224)" */ or(_3, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ shl(224, /** @src 131:10147:10162  "block.timestamp" */ timestamp())))
+                        /// @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        let _4 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        mstore(_4, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xfb6bd47e00000000000000000000000000000000000000000000000000000000)
+                        abi_encode_struct_Order(memPtr_2, /** @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..." */ add(_4, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4))
+                        /// @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        let _5 := staticcall(gas(), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:10316:10324  "_Factory" */ loadimmutable("98409"), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff), /** @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..." */ _4, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 260, /** @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..." */ _4, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32)
+                        /// @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        if iszero(_5)
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            let pos := mload(64)
+                            returndatacopy(pos, 0, returndatasize())
+                            revert(pos, returndatasize())
+                        }
+                        /// @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        let expr := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0
+                        /// @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        if _5
+                        {
+                            let _6 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32
+                            /// @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                            if gt(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32, /** @src 131:10301:10381  "IEscrowFactory(_Factory).addressOfEscrowSrc(..." */ returndatasize()) { _6 := returndatasize() }
+                            finalize_allocation(_4, _6)
+                            expr := abi_decode_address_fromMemory(_4, add(_4, _6))
+                        }
+                        /// @src 131:10464:10546  "address(escrow).call{..."
+                        let expr_component := call(gas(), expr, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(add(memPtr_2, 192)), 0, 0, 0, 0)
+                        switch returndatasize()
+                        case 0 { }
+                        default {
+                            let _7 := returndatasize()
+                            let _8 := array_allocation_size_bytes(_7)
+                            let memPtr_4 := mload(64)
+                            finalize_allocation(memPtr_4, _8)
+                            mstore(memPtr_4, _7)
+                            returndatacopy(add(memPtr_4, 32), 0, returndatasize())
+                        }
+                        if iszero(expr_component)
+                        {
+                            let memPtr_5 := mload(64)
+                            mstore(memPtr_5, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                            mstore(add(memPtr_5, 4), 32)
+                            mstore(add(memPtr_5, 36), 15)
+                            mstore(add(memPtr_5, 68), "Transfer failed")
+                            revert(memPtr_5, 100)
+                        }
+                        /// @src 131:10662:10698  "getExtensions(extraDataArgs, permit)"
+                        let expr_mpos := fun_getExtensions(memPtr_3, value6)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let _9 := mload(/** @src 131:10770:10780  "order.salt" */ value0)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        if iszero(/** @src 131:10770:10826  "order.salt == uint(uint160(uint(keccak256(extensions))))" */ eq(_9, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:10802:10823  "keccak256(extensions)" */ keccak256(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ add(/** @src 131:10802:10823  "keccak256(extensions)" */ expr_mpos, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32), mload(/** @src 131:10802:10823  "keccak256(extensions)" */ expr_mpos)), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff)))
+                        {
+                            let memPtr_6 := mload(64)
+                            mstore(memPtr_6, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                            mstore(add(memPtr_6, 4), 32)
+                            mstore(add(memPtr_6, 36), 18)
+                            mstore(add(memPtr_6, 68), "Invalid order salt")
+                            revert(memPtr_6, 100)
+                        }
+                        /// @src 131:10947:11049  "abi.encodePacked(..."
+                        let expr_mpos_1 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:10947:11049  "abi.encodePacked(..."
+                        let _10 := sub(abi_encode_packed_address_bytes(add(expr_mpos_1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32), /** @src 131:10947:11049  "abi.encodePacked(..." */ expr, expr_mpos), expr_mpos_1)
+                        mstore(expr_mpos_1, add(_10, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0))
+                        finalize_allocation(expr_mpos_1, _10)
+                        /// @src 134:2591:2627  "return TakerTraits.wrap(takerTraits)"
+                        let var := /** @src 134:2548:2581  "takerTraits |= _MAKER_AMOUNT_FLAG" */ or(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(shl(224, mload(/** @src 131:11163:11180  "extensions.length" */ expr_mpos)), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffff00000000000000000000000000000000000000000000000000000000), /** @src 134:2548:2581  "takerTraits |= _MAKER_AMOUNT_FLAG" */ 0x8800000000000000000000000000000000000000000000000000000000000000)
+                        /// @src 131:11271:11308  "bytes32((uint256(v - 27) << 255)) | s"
+                        let expr_1 := or(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(shl(0xff, /** @src 131:11288:11294  "v - 27" */ checked_sub_uint8(value1)), /** @src 134:1374:1382  "1 << 255" */ 0x8000000000000000000000000000000000000000000000000000000000000000), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ calldataload(324))
+                        /// @src 131:11339:11358  "getOrderHash(order)"
+                        let expr_2 := fun_getOrderHash(value0)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let cleaned := and(mload(/** @src 131:11456:11467  "order.maker" */ add(value0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32)), 0xffffffffffffffffffffffffffffffffffffffff)
+                        /// @src 131:11480:11583  "if (!isValidOrderSig(order, v, r, s, maker)) {..."
+                        if /** @src 131:11484:11523  "!isValidOrderSig(order, v, r, s, maker)" */ iszero(/** @ast-id 98967 @src 131:7419:7928  "function isValidOrderSig(..." */ /** @ast-id 98967 */ fun_isValidOrderSig(/** @src 131:11485:11523  "isValidOrderSig(order, v, r, s, maker)" */ value0, value1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ calldataload(292), calldataload(324)))
+                        /// @src 131:11480:11583  "if (!isValidOrderSig(order, v, r, s, maker)) {..."
+                        {
+                            /// @src 131:11539:11572  "revert(\"Invalid order signature\")"
+                            let _11 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                            /// @src 131:11539:11572  "revert(\"Invalid order signature\")"
+                            mstore(_11, 3963877391197344453575983046348115674221700746820753546331534351508065746944)
+                            revert(_11, sub(abi_encode_stringliteral_acb1(add(_11, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4)), /** @src 131:11539:11572  "revert(\"Invalid order signature\")" */ _11))
+                        }
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        if iszero(/** @ast-id 98967 @src 131:7419:7928  "function isValidOrderSig(..." */ /** @ast-id 98967 */ fun_isValidOrderSig(/** @src 131:11613:11651  "isValidOrderSig(order, v, r, s, maker)" */ value0, value1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ calldataload(292), calldataload(324)))
+                        {
+                            let memPtr_7 := mload(64)
+                            mstore(memPtr_7, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                            revert(memPtr_7, sub(abi_encode_stringliteral_acb1(add(memPtr_7, 4)), memPtr_7))
+                        }
+                        /// @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..."
+                        let _12 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..."
+                        mstore(_12, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xf497df7500000000000000000000000000000000000000000000000000000000)
+                        abi_encode_struct_Order(value0, /** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ add(_12, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4))
+                        mstore(add(/** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ _12, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 260), calldataload(292))
+                        mstore(add(/** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ _12, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 292), expr_1)
+                        mstore(add(/** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ _12, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 324), calldataload(612))
+                        mstore(add(/** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ _12, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 356), var)
+                        mstore(add(/** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ _12, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 388), 416)
+                        /// @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..."
+                        let _13 := call(gas(), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:11834:11838  "_LOP" */ loadimmutable("98407"), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff), 0, /** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ _12, sub(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ abi_encode_bytes(expr_mpos_1, add(/** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ _12, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 420)), /** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ _12), _12, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 96)
+                        /// @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..."
+                        if iszero(_13)
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            let pos_1 := mload(64)
+                            returndatacopy(pos_1, 0, returndatasize())
+                            revert(pos_1, returndatasize())
+                        }
+                        /// @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..."
+                        if _13
+                        {
+                            let _14 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 96
+                            /// @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..."
+                            if gt(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 96, /** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ returndatasize()) { _14 := returndatasize() }
+                            finalize_allocation(_12, _14)
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            if slt(sub(/** @src 131:11822:12004  "IOrderMixin(_LOP).fillOrderArgs(..." */ add(_12, _14), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _12), 96) { revert(0, 0) }
+                        }
+                        mstore(add(memPtr_2, 224), /** @src 131:12219:12259  "timelock_uint | (block.timestamp << 224)" */ or(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(add(memPtr_2, 224)), shl(224, /** @src 131:10147:10162  "block.timestamp" */ timestamp())))
+                        /// @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        let _15 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        mstore(_15, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xfb6bd47e00000000000000000000000000000000000000000000000000000000)
+                        abi_encode_struct_Order(memPtr_2, /** @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..." */ add(_15, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4))
+                        /// @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        let _16 := staticcall(gas(), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:10316:10324  "_Factory" */ loadimmutable("98409"), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff), /** @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..." */ _15, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 260, /** @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..." */ _15, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32)
+                        /// @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        if iszero(_16)
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            let pos_2 := mload(64)
+                            returndatacopy(pos_2, 0, returndatasize())
+                            revert(pos_2, returndatasize())
+                        }
+                        /// @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        let expr_3 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0
+                        /// @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                        if _16
+                        {
+                            let _17 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32
+                            /// @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..."
+                            if gt(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32, /** @src 131:12359:12439  "IEscrowFactory(_Factory).addressOfEscrowSrc(..." */ returndatasize()) { _17 := returndatasize() }
+                            finalize_allocation(_15, _17)
+                            expr_3 := abi_decode_address_fromMemory(_15, add(_15, _17))
+                        }
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let _18 := and(expr_3, 0xffffffffffffffffffffffffffffffffffffffff)
+                        mstore(0, _18)
+                        mstore(32, /** @src 131:12485:12496  "_immutables" */ 0x02)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let dataSlot := keccak256(0, 64)
+                        sstore(dataSlot, mload(memPtr_2))
+                        sstore(add(dataSlot, 1), mload(add(memPtr_2, 32)))
+                        sstore(add(dataSlot, /** @src 131:12485:12496  "_immutables" */ 0x02), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(add(memPtr_2, 64)))
+                        sstore(add(dataSlot, 3), mload(add(memPtr_2, 96)))
+                        sstore(add(dataSlot, 4), mload(add(memPtr_2, 128)))
+                        sstore(add(dataSlot, 5), mload(add(memPtr_2, 160)))
+                        sstore(add(dataSlot, 6), mload(add(memPtr_2, 192)))
+                        sstore(add(dataSlot, 7), mload(add(memPtr_2, 224)))
+                        mstore(0, cleaned)
+                        mstore(32, 1)
+                        let dataSlot_1 := keccak256(0, 64)
+                        let _19 := sload(/** @src 131:12538:12557  "_nonces[maker] += 1" */ dataSlot_1)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let sum := add(_19, 1)
+                        if gt(_19, sum)
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(4, 0x11)
+                            revert(0, 0x24)
+                        }
+                        sstore(dataSlot_1, sum)
+                        mstore(0, expr_2)
+                        mstore(32, 3)
+                        let _20 := keccak256(0, 64)
+                        sstore(_20, or(and(sload(_20), 0xffffffffffffffffffffffff0000000000000000000000000000000000000000), _18))
+                        /// @src 131:12698:12723  "EscrowCreated(escrowStor)"
+                        let _21 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        mstore(_21, _18)
+                        /// @src 131:12698:12723  "EscrowCreated(escrowStor)"
+                        log1(_21, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32, /** @src 131:12698:12723  "EscrowCreated(escrowStor)" */ 0xdc172423e65e4eb718110c42ad3b66ac4b0a613e4d07bfb55f2477f2d1bf34eb)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let memPos_1 := mload(64)
+                        mstore(memPos_1, and(expr, 0xffffffffffffffffffffffffffffffffffffffff))
+                        return(memPos_1, 32)
+                    }
+                    case 0x1b258d50 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 64) { revert(0, 0) }
+                        let _22 := and(abi_decode_address(), 0xffffffffffffffffffffffffffffffffffffffff)
+                        mstore(0, _22)
+                        mstore(32, /** @src 131:9073:9084  "_immutables" */ 0x02)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let dataSlot_2 := keccak256(0, 64)
+                        let memPtr_8 := mload(64)
+                        finalize_allocation_18670(memPtr_8)
+                        mstore(memPtr_8, sload(dataSlot_2))
+                        mstore(add(memPtr_8, 32), sload(add(dataSlot_2, 1)))
+                        mstore(add(memPtr_8, 64), sload(add(dataSlot_2, /** @src 131:9073:9084  "_immutables" */ 0x02)))
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        mstore(add(memPtr_8, 96), sload(add(dataSlot_2, 3)))
+                        mstore(add(memPtr_8, 128), sload(add(dataSlot_2, 4)))
+                        mstore(add(memPtr_8, 160), sload(add(dataSlot_2, 5)))
+                        mstore(add(memPtr_8, 192), sload(add(dataSlot_2, 6)))
+                        mstore(add(memPtr_8, 224), sload(add(dataSlot_2, 7)))
+                        /// @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)"
+                        if iszero(extcodesize(_22))
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            revert(0, 0)
+                        }
+                        /// @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)"
+                        let _23 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)"
+                        mstore(_23, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x2330570300000000000000000000000000000000000000000000000000000000)
+                        mstore(/** @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)" */ add(_23, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4), calldataload(4))
+                        abi_encode_struct_Order(memPtr_8, add(/** @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)" */ _23, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 36))
+                        /// @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)"
+                        let _24 := call(gas(), _22, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0, /** @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)" */ _23, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 292, /** @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)" */ _23, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0)
+                        /// @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)"
+                        if iszero(_24)
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            let pos_3 := mload(64)
+                            returndatacopy(pos_3, 0, returndatasize())
+                            revert(pos_3, returndatasize())
+                        }
+                        /// @src 131:9156:9204  "IBaseEscrow(escrow).withdraw(secret, immutables)"
+                        if _24
+                        {
+                            finalize_allocation_18675(_23)
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            _2 := 0
+                        }
+                        return(_2, _2)
+                    }
+                    case 0x3072ef25 {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 192) { revert(_2, _2) }
+                        let value := calldataload(4)
+                        if iszero(eq(value, and(value, 0xff))) { revert(0, 0) }
+                        let value_1 := calldataload(100)
+                        if iszero(eq(value_1, and(value_1, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+                        /// @src 131:8791:8828  "(uint256(v - 27) << 255) | uint256(s)"
+                        let expr_4 := or(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(shl(0xff, /** @src 131:8800:8806  "v - 27" */ checked_sub_uint8(value)), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x8000000000000000000000000000000000000000000000000000000000000000), calldataload(68))
+                        /// @src 131:8845:8900  "abi.encodePacked(token, value, uint32(deadline), r, vs)"
+                        let expr_mpos_2 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        mstore(/** @src 131:8845:8900  "abi.encodePacked(token, value, uint32(deadline), r, vs)" */ add(expr_mpos_2, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32), and(shl(96, value_1), 0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000))
+                        mstore(add(/** @src 131:8845:8900  "abi.encodePacked(token, value, uint32(deadline), r, vs)" */ expr_mpos_2, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 52), /** @src 131:8722:8739  "type(uint256).max" */ 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        mstore(add(/** @src 131:8845:8900  "abi.encodePacked(token, value, uint32(deadline), r, vs)" */ expr_mpos_2, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 84), and(shl(224, calldataload(164)), 0xffffffff00000000000000000000000000000000000000000000000000000000))
+                        mstore(add(/** @src 131:8845:8900  "abi.encodePacked(token, value, uint32(deadline), r, vs)" */ expr_mpos_2, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 88), calldataload(36))
+                        mstore(add(/** @src 131:8845:8900  "abi.encodePacked(token, value, uint32(deadline), r, vs)" */ expr_mpos_2, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 120), expr_4)
+                        /// @src 131:8845:8900  "abi.encodePacked(token, value, uint32(deadline), r, vs)"
+                        mstore(expr_mpos_2, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 120)
+                        /// @src 131:8845:8900  "abi.encodePacked(token, value, uint32(deadline), r, vs)"
+                        finalize_allocation_18666(expr_mpos_2)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let memPos_2 := mload(64)
+                        mstore(memPos_2, 32)
+                        return(memPos_2, sub(abi_encode_bytes(expr_mpos_2, add(memPos_2, 32)), memPos_2))
+                    }
+                    case 0x31cd44b2 {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 160) { revert(_2, _2) }
+                        let value0_1 := abi_decode_address_18679()
+                        let value1_1 := abi_decode_address()
+                        let value_2 := calldataload(68)
+                        let _25 := 0xffffffffffffffffffffffffffffffffffffffff
+                        let _26 := and(value_2, _25)
+                        if iszero(eq(value_2, _26)) { revert(0, 0) }
+                        let value_3 := calldataload(132)
+                        let _27 := and(/** @src 131:4852:4870  "ERC20Permit(token)" */ value0_1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _25)
+                        /// @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()"
+                        let _28 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()"
+                        mstore(_28, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x3644e51500000000000000000000000000000000000000000000000000000000)
+                        let _29 := 32
+                        /// @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()"
+                        let _30 := staticcall(gas(), _27, _28, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4, /** @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()" */ _28, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _29)
+                        /// @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()"
+                        if iszero(_30)
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            let pos_4 := mload(64)
+                            returndatacopy(pos_4, _2, returndatasize())
+                            revert(pos_4, returndatasize())
+                        }
+                        /// @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()"
+                        let expr_5 := _2
+                        if _30
+                        {
+                            let _31 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _29
+                            /// @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()"
+                            if gt(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _29, /** @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()" */ returndatasize()) { _31 := returndatasize() }
+                            finalize_allocation(_28, _31)
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            if slt(sub(/** @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()" */ add(_28, _31), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _28), _29) { revert(0, 0) }
+                            /// @src 131:4852:4889  "ERC20Permit(token).DOMAIN_SEPARATOR()"
+                            expr_5 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_28)
+                        }
+                        /// @src 131:4912:4944  "ERC20Permit(token).nonces(owner)"
+                        let _32 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:4912:4944  "ERC20Permit(token).nonces(owner)"
+                        mstore(_32, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x7ecebe0000000000000000000000000000000000000000000000000000000000)
+                        let _33 := and(value1_1, _25)
+                        mstore(/** @src 131:4912:4944  "ERC20Permit(token).nonces(owner)" */ add(_32, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4), _33)
+                        /// @src 131:4912:4944  "ERC20Permit(token).nonces(owner)"
+                        let _34 := staticcall(gas(), _27, _32, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 36, /** @src 131:4912:4944  "ERC20Permit(token).nonces(owner)" */ _32, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _29)
+                        /// @src 131:4912:4944  "ERC20Permit(token).nonces(owner)"
+                        if iszero(_34)
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            let pos_5 := mload(64)
+                            returndatacopy(pos_5, _2, returndatasize())
+                            revert(pos_5, returndatasize())
+                        }
+                        /// @src 131:4912:4944  "ERC20Permit(token).nonces(owner)"
+                        let expr_6 := _2
+                        if _34
+                        {
+                            let _35 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _29
+                            /// @src 131:4912:4944  "ERC20Permit(token).nonces(owner)"
+                            if gt(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _29, /** @src 131:4912:4944  "ERC20Permit(token).nonces(owner)" */ returndatasize()) { _35 := returndatasize() }
+                            finalize_allocation(_32, _35)
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            if slt(sub(/** @src 131:4912:4944  "ERC20Permit(token).nonces(owner)" */ add(_32, _35), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _32), _29) { revert(_2, _2) }
+                            /// @src 131:4912:4944  "ERC20Permit(token).nonces(owner)"
+                            expr_6 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_32)
+                        }
+                        let _36 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+                        let diff := add(value_3, _36)
+                        if gt(diff, value_3)
+                        {
+                            mstore(_2, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(4, 0x11)
+                            revert(_2, 36)
+                        }
+                        /// @src 131:4998:5297  "abi.encode(..."
+                        let expr_mpos_3 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:4998:5297  "abi.encode(..."
+                        let _37 := add(expr_mpos_3, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _29)
+                        mstore(_37, /** @src 131:5026:5159  "keccak256(..." */ 0x6e71edae12b1b97f4d1f60370fef10105fa2faae0126114a169c64845d6126c9)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        mstore(add(/** @src 131:4998:5297  "abi.encode(..." */ expr_mpos_3, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 64), _33)
+                        mstore(add(/** @src 131:4998:5297  "abi.encode(..." */ expr_mpos_3, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 96), _26)
+                        mstore(add(/** @src 131:4998:5297  "abi.encode(..." */ expr_mpos_3, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 128), _36)
+                        mstore(add(/** @src 131:4998:5297  "abi.encode(..." */ expr_mpos_3, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 160), expr_6)
+                        mstore(add(/** @src 131:4998:5297  "abi.encode(..." */ expr_mpos_3, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 192), diff)
+                        /// @src 131:4998:5297  "abi.encode(..."
+                        mstore(expr_mpos_3, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 192)
+                        let newFreePtr := add(expr_mpos_3, 224)
+                        let _38 := 0xffffffffffffffff
+                        if or(gt(newFreePtr, _38), lt(newFreePtr, expr_mpos_3))
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(4, 0x41)
+                            revert(0, 36)
+                        }
+                        mstore(64, newFreePtr)
+                        /// @src 131:4975:5307  "keccak256(..."
+                        let expr_7 := keccak256(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _37, mload(/** @src 131:4975:5307  "keccak256(..." */ expr_mpos_3))
+                        /// @src 131:5384:5441  "abi.encodePacked(\"\\x19\\x01\", domainSeparator, structHash)"
+                        let _39 := add(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ expr_mpos_3, /** @src 131:5384:5441  "abi.encodePacked(\"\\x19\\x01\", domainSeparator, structHash)" */ 256)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        mstore(_39, 0x1901000000000000000000000000000000000000000000000000000000000000)
+                        mstore(add(expr_mpos_3, 258), expr_5)
+                        mstore(add(expr_mpos_3, 290), expr_7)
+                        /// @src 131:5384:5441  "abi.encodePacked(\"\\x19\\x01\", domainSeparator, structHash)"
+                        mstore(newFreePtr, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 66)
+                        let newFreePtr_1 := add(expr_mpos_3, 352)
+                        if or(gt(newFreePtr_1, _38), lt(newFreePtr_1, newFreePtr))
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(4, 0x41)
+                            revert(0, 36)
+                        }
+                        mstore(64, newFreePtr_1)
+                        mstore(newFreePtr_1, /** @src 131:5361:5451  "keccak256(..." */ keccak256(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _39, mload(/** @src 131:5361:5451  "keccak256(..." */ newFreePtr)))
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        return(newFreePtr_1, _29)
+                    }
+                    case 0x3766a1fc {
+                        if callvalue() { revert(_2, _2) }
+                        let param, param_1, param_2, param_3, param_4 := abi_decode_bytes32t_addresst_addresst_addresst_uint256(calldatasize())
+                        let ret := fun_getOrder(param, param_1, param_2, param_3, param_4)
+                        let memPos_3 := mload(64)
+                        abi_encode_struct_Order(ret, memPos_3)
+                        return(memPos_3, 256)
+                    }
+                    case 0x37b30942 {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 256) { revert(_2, _2) }
+                        let ret_1 := fun_getOrderHash(abi_decode_struct_Order(calldatasize()))
+                        let memPos_4 := mload(64)
+                        mstore(memPos_4, ret_1)
+                        return(memPos_4, 32)
+                    }
+                    case 0x3e4da1c1 {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 256) { revert(_2, _2) }
+                        /// @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)"
+                        let _40 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)"
+                        mstore(_40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x802b2ef100000000000000000000000000000000000000000000000000000000)
+                        mstore(/** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ add(_40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4), calldataload(4))
+                        mstore(add(/** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ _40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 36), calldataload(36))
+                        mstore(add(/** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ _40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 68), calldataload(68))
+                        mstore(add(/** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ _40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 100), calldataload(100))
+                        mstore(add(/** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ _40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 132), calldataload(132))
+                        mstore(add(/** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ _40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 164), calldataload(164))
+                        mstore(add(/** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ _40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 196), calldataload(196))
+                        mstore(add(/** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ _40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 228), calldataload(228))
+                        /// @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)"
+                        let _41 := staticcall(gas(), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:6719:6723  "_LOP" */ loadimmutable("98407"), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff), /** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ _40, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 260, /** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ _40, 32)
+                        if iszero(_41)
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            let pos_6 := mload(64)
+                            returndatacopy(pos_6, _2, returndatasize())
+                            revert(pos_6, returndatasize())
+                        }
+                        /// @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)"
+                        let expr_8 := _2
+                        if _41
+                        {
+                            let _42 := 32
+                            if gt(32, returndatasize()) { _42 := returndatasize() }
+                            finalize_allocation(_40, _42)
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            if slt(sub(/** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ add(_40, _42), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _40), /** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ 32)
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            { revert(0, 0) }
+                            /// @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)"
+                            expr_8 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_40)
+                        }
+                        let memPos_5 := mload(64)
+                        mstore(memPos_5, expr_8)
+                        return(memPos_5, /** @src 131:6707:6741  "IOrderMixin(_LOP).hashOrder(order)" */ 32)
+                    }
+                    case /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x58d316cd {
+                        let param_5, param_6, param_7, param_8, param_9, param_10 := abi_decode_bytes32t_bytes32t_addresst_addresst_uint256t_userDefinedValueType_Timelocks(calldatasize())
+                        /// @src 88:1500:1562  "modifier onlyOwner() {..."
+                        fun_checkOwner()
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let memPtr_9 := mload(64)
+                        finalize_allocation_18670(memPtr_9)
+                        mstore(memPtr_9, param_5)
+                        mstore(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 32), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ param_6)
+                        mstore(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 64), and(/** @src 131:13402:13425  "uint160(address(maker))" */ param_8, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff))
+                        mstore(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 96), /** @src 131:13498:13502  "this" */ address())
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        mstore(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 128), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:13561:13575  "uint160(token)" */ param_7, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff))
+                        mstore(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 160), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ param_9)
+                        mstore(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 192), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _2)
+                        mstore(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 224), /** @src 131:13149:13189  "timelock_uint | (block.timestamp << 224)" */ or(param_10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ shl(224, /** @src 131:13166:13181  "block.timestamp" */ timestamp())))
+                        /// @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..."
+                        let _43 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..."
+                        mstore(_43, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xbe58e91c00000000000000000000000000000000000000000000000000000000)
+                        abi_encode_struct_Order(memPtr_9, /** @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..." */ add(_43, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4))
+                        /// @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..."
+                        let _44 := staticcall(gas(), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:13842:13850  "_Factory" */ loadimmutable("98409"), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff), /** @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..." */ _43, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 260, /** @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..." */ _43, /** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ 32)
+                        /// @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..."
+                        if iszero(_44)
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            let pos_7 := mload(64)
+                            returndatacopy(pos_7, _2, returndatasize())
+                            revert(pos_7, returndatasize())
+                        }
+                        /// @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..."
+                        let expr_9 := _2
+                        if _44
+                        {
+                            let _45 := /** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ 32
+                            /// @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..."
+                            if gt(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ 32, /** @src 131:13827:13904  "IEscrowFactory(_Factory).addressOfEscrowDst(..." */ returndatasize()) { _45 := returndatasize() }
+                            finalize_allocation(_43, _45)
+                            expr_9 := abi_decode_address_fromMemory(_43, add(_43, _45))
+                        }
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        if gt(/** @src 131:13166:13181  "block.timestamp" */ timestamp(), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ add(/** @src 131:13166:13181  "block.timestamp" */ timestamp(), /** @src 131:14062:14068  "100000" */ 0x0186a0))
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        {
+                            mstore(_2, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(4, 0x11)
+                            revert(_2, 0x24)
+                        }
+                        /// @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)"
+                        if iszero(extcodesize(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:13842:13850  "_Factory" */ loadimmutable("98409"), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff)))
+                        /// @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)"
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            revert(_2, _2)
+                        }
+                        /// @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)"
+                        let _46 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                        /// @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)"
+                        mstore(_46, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xdea024e400000000000000000000000000000000000000000000000000000000)
+                        abi_encode_struct_Order(memPtr_9, /** @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)" */ add(_46, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4))
+                        mstore(add(/** @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)" */ _46, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 260), add(/** @src 131:13166:13181  "block.timestamp" */ timestamp(), /** @src 131:14062:14068  "100000" */ 0x0186a0))
+                        /// @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)"
+                        let _47 := call(gas(), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:13842:13850  "_Factory" */ loadimmutable("98409"), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff), _2, /** @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)" */ _46, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 292, /** @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)" */ _46, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _2)
+                        /// @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)"
+                        if iszero(_47)
+                        {
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            let pos_8 := mload(64)
+                            returndatacopy(pos_8, _2, returndatasize())
+                            revert(pos_8, returndatasize())
+                        }
+                        /// @src 131:14109:14187  "IEscrowFactory(_Factory).createDstEscrow(immutables, srcCancellationTimestamp)"
+                        if _47
+                        {
+                            finalize_allocation_18675(_46)
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            if _2 { revert(_2, _2) }
+                        }
+                        mstore(_2, param_5)
+                        mstore(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ 32, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4)
+                        let _48 := keccak256(_2, 64)
+                        let _49 := and(expr_9, 0xffffffffffffffffffffffffffffffffffffffff)
+                        sstore(_48, or(and(sload(_48), 0xffffffffffffffffffffffff0000000000000000000000000000000000000000), _49))
+                        mstore(_2, _49)
+                        mstore(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ 32, /** @src 131:14246:14257  "_immutables" */ 0x02)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let dataSlot_3 := keccak256(_2, 64)
+                        sstore(dataSlot_3, mload(memPtr_9))
+                        sstore(add(dataSlot_3, 1), mload(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 32)))
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        sstore(add(dataSlot_3, /** @src 131:14246:14257  "_immutables" */ 0x02), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 64)))
+                        sstore(add(dataSlot_3, 3), mload(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 96)))
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        sstore(add(dataSlot_3, 4), mload(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 128)))
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        sstore(add(dataSlot_3, 5), mload(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 160)))
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        sstore(add(dataSlot_3, 6), mload(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, 192)))
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        sstore(add(dataSlot_3, 7), mload(/** @src 131:13243:13800  "IBaseEscrow.Immutables({..." */ add(memPtr_9, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 224)))
+                        return(_2, _2)
+                    }
+                    case 0x715018a6 {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(_2, _2) }
+                        /// @src 88:1500:1562  "modifier onlyOwner() {..."
+                        fun_checkOwner()
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let _50 := sload(0)
+                        sstore(0, and(_50, 0xffffffffffffffffffffffff0000000000000000000000000000000000000000))
+                        /// @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)"
+                        log3(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0, 0, /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(_50, 0xffffffffffffffffffffffffffffffffffffffff), 0)
+                        return(_2, _2)
+                    }
+                    case 0x8da5cb5b {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(_2, _2) }
+                        let cleaned_1 := and(sload(_2), 0xffffffffffffffffffffffffffffffffffffffff)
+                        let memPos_6 := mload(64)
+                        mstore(memPos_6, cleaned_1)
+                        return(memPos_6, 32)
+                    }
+                    case 0xa6782c6d {
+                        if callvalue() { revert(_2, _2) }
+                        let _51 := add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc)
+                        if slt(_51, 192) { revert(_2, _2) }
+                        if slt(_51, 0xa0) { revert(0, 0) }
+                        let memPtr_10 := mload(64)
+                        finalize_allocation_18666(memPtr_10)
+                        mstore(memPtr_10, calldataload(4))
+                        mstore(add(memPtr_10, 32), calldataload(36))
+                        mstore(add(memPtr_10, 64), calldataload(68))
+                        mstore(add(memPtr_10, 96), calldataload(100))
+                        mstore(add(memPtr_10, 128), calldataload(132))
+                        let offset_1 := calldataload(164)
+                        if gt(offset_1, 0xffffffffffffffff) { revert(_2, _2) }
+                        let ret_2 := fun_getExtensions(memPtr_10, abi_decode_bytes(add(4, offset_1), calldatasize()))
+                        let memPos_7 := mload(64)
+                        mstore(memPos_7, 32)
+                        return(memPos_7, sub(abi_encode_bytes(ret_2, add(memPos_7, 32)), memPos_7))
+                    }
+                    case 0xb5238cab {
+                        if callvalue() { revert(_2, _2) }
+                        let param_11, param_12, param_13, param_14, param_15, param_16 := abi_decode_bytes32t_bytes32t_addresst_addresst_uint256t_userDefinedValueType_Timelocks(calldatasize())
+                        pop(allocate_and_zero_memory_struct_struct_Order())
+                        let _52 := 0xffffffffffffffffffffffffffffffffffffffff
+                        let memPtr_11 := mload(64)
+                        finalize_allocation_18670(memPtr_11)
+                        mstore(memPtr_11, param_11)
+                        mstore(/** @src 131:8220:8567  "IBaseEscrow.Immutables({..." */ add(memPtr_11, 32), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ param_12)
+                        mstore(/** @src 131:8220:8567  "IBaseEscrow.Immutables({..." */ add(memPtr_11, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 64), and(/** @src 131:8343:8357  "uint160(maker)" */ param_13, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _52))
+                        mstore(/** @src 131:8220:8567  "IBaseEscrow.Immutables({..." */ add(memPtr_11, 96), /** @src 131:8408:8412  "this" */ address())
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        mstore(/** @src 131:8220:8567  "IBaseEscrow.Immutables({..." */ add(memPtr_11, 128), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(/** @src 131:8449:8463  "uint160(token)" */ param_14, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _52))
+                        mstore(/** @src 131:8220:8567  "IBaseEscrow.Immutables({..." */ add(memPtr_11, 160), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ param_15)
+                        mstore(/** @src 131:8220:8567  "IBaseEscrow.Immutables({..." */ add(memPtr_11, 192), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _2)
+                        mstore(/** @src 131:8220:8567  "IBaseEscrow.Immutables({..." */ add(memPtr_11, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 224), param_16)
+                        let memPos_8 := mload(64)
+                        abi_encode_struct_Order(memPtr_11, memPos_8)
+                        return(memPos_8, 256)
+                    }
+                    case 0xcfb9b8bf {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(_2, _2) }
+                        mstore(_2, calldataload(4))
+                        mstore(32, /** @src 131:9363:9381  "_orderHashToEscrow" */ 0x03)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let cleaned_2 := and(sload(keccak256(_2, 64)), 0xffffffffffffffffffffffffffffffffffffffff)
+                        let memPos_9 := mload(64)
+                        mstore(memPos_9, cleaned_2)
+                        return(memPos_9, 32)
+                    }
+                    case 0xd396c2e2 {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 224) { revert(_2, _2) }
+                        let value_4 := calldataload(4)
+                        let _53 := 0xffffffff
+                        let _54 := and(value_4, _53)
+                        if iszero(eq(value_4, _54)) { revert(0, 0) }
+                        let value_5 := calldataload(36)
+                        if iszero(eq(value_5, and(value_5, _53))) { revert(0, 0) }
+                        let value_6 := calldataload(68)
+                        if iszero(eq(value_6, and(value_6, _53))) { revert(0, 0) }
+                        let value_7 := calldataload(100)
+                        if iszero(eq(value_7, and(value_7, _53))) { revert(0, 0) }
+                        let value_8 := calldataload(132)
+                        if iszero(eq(value_8, and(value_8, _53))) { revert(0, 0) }
+                        let value_9 := calldataload(164)
+                        if iszero(eq(value_9, and(value_9, _53))) { revert(0, 0) }
+                        let value_10 := calldataload(196)
+                        if iszero(eq(value_10, and(value_10, _53))) { revert(0, 0) }
+                        let memPos_10 := mload(64)
+                        mstore(memPos_10, /** @src 131:3728:4085  "uint(srcWithdrawalDelay) |..." */ or(/** @src 131:3728:4031  "uint(srcWithdrawalDelay) |..." */ or(/** @src 131:3728:3973  "uint(srcWithdrawalDelay) |..." */ or(/** @src 131:3728:3921  "uint(srcWithdrawalDelay) |..." */ or(/** @src 131:3728:3862  "uint(srcWithdrawalDelay) |..." */ or(/** @src 131:3728:3809  "uint(srcWithdrawalDelay) |..." */ or(_54, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(shl(32, /** @src 131:3772:3802  "uint(srcPublicWithdrawalDelay)" */ value_5), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffff00000000)), and(shl(64, /** @src 131:3829:3855  "uint(srcCancellationDelay)" */ value_6), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffff0000000000000000)), and(shl(96, /** @src 131:3882:3914  "uint(srcPublicCancellationDelay)" */ value_7), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffff000000000000000000000000)), and(shl(128, /** @src 131:3941:3965  "uint(dstWithdrawalDelay)" */ value_8), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffff00000000000000000000000000000000)), and(shl(160, /** @src 131:3993:4023  "uint(dstPublicWithdrawalDelay)" */ value_9), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffff0000000000000000000000000000000000000000)), and(shl(192, /** @src 131:4051:4077  "uint(dstCancellationDelay)" */ value_10), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffff000000000000000000000000000000000000000000000000)))
+                        return(memPos_10, 32)
+                    }
+                    case 0xd7ff8a80 {
+                        if callvalue() { revert(_2, _2) }
+                        let _55 := add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc)
+                        if slt(_55, 448) { revert(_2, _2) }
+                        if slt(_55, 256) { revert(_2, _2) }
+                        let offset_2 := calldataload(260)
+                        let _56 := 0xffffffffffffffff
+                        if gt(offset_2, _56) { revert(_2, _2) }
+                        let value1_2, value2 := abi_decode_bytes_calldata(add(4, offset_2), calldatasize())
+                        let value_11 := calldataload(324)
+                        if iszero(eq(value_11, and(value_11, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+                        let offset_3 := calldataload(420)
+                        if gt(offset_3, _56) { revert(_2, _2) }
+                        let value7, value8 := abi_decode_bytes_calldata(add(4, offset_3), calldatasize())
+                        let memPos_11 := mload(64)
+                        mstore(memPos_11, 1)
+                        return(memPos_11, 32)
+                    }
+                    case 0xdc5efa2c {
+                        if callvalue() { revert(_2, _2) }
+                        let param_17, param_18, param_19, param_20, param_21 := abi_decode_bytes32t_addresst_addresst_addresst_uint256(calldatasize())
+                        pop(allocate_and_zero_memory_struct_struct_Order())
+                        /// @src 131:7196:7332  "getOrder(..."
+                        let expr_mpos_4 := fun_getOrder(param_17, param_18, param_19, param_20, param_21)
+                        /// @src 131:7357:7376  "getOrderHash(order)"
+                        let expr_10 := fun_getOrderHash(expr_mpos_4)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let memPos_12 := mload(64)
+                        abi_encode_struct_Order(expr_mpos_4, memPos_12)
+                        mstore(add(memPos_12, 256), expr_10)
+                        return(memPos_12, 288)
+                    }
+                    case 0xe8465f77 {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(_2, _2) }
+                        let offset_4 := calldataload(4)
+                        if gt(offset_4, 0xffffffffffffffff) { revert(_2, _2) }
+                        let value0_2 := abi_decode_bytes(add(4, offset_4), calldatasize())
+                        /// @src 131:5643:5671  "return keccak256(extensions)"
+                        let var_1 := /** @src 131:5650:5671  "keccak256(extensions)" */ keccak256(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ add(/** @src 131:5650:5671  "keccak256(extensions)" */ value0_2, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 32), mload(/** @src 131:5650:5671  "keccak256(extensions)" */ value0_2))
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let memPos_13 := mload(64)
+                        mstore(memPos_13, var_1)
+                        return(memPos_13, 32)
+                    }
+                    case 0xf2fde38b {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(_2, _2) }
+                        let value0_3 := abi_decode_address_18679()
+                        /// @src 88:1500:1562  "modifier onlyOwner() {..."
+                        fun_checkOwner()
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        let _57 := 0xffffffffffffffffffffffffffffffffffffffff
+                        let _58 := and(/** @src 88:2627:2649  "newOwner == address(0)" */ value0_3, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _57)
+                        /// @src 88:2623:2714  "if (newOwner == address(0)) {..."
+                        if /** @src 88:2627:2649  "newOwner == address(0)" */ iszero(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _58)
+                        /// @src 88:2623:2714  "if (newOwner == address(0)) {..."
+                        {
+                            /// @src 88:2672:2703  "OwnableInvalidOwner(address(0))"
+                            let _59 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                            /// @src 88:2672:2703  "OwnableInvalidOwner(address(0))"
+                            mstore(_59, 13710277464781854216000659759875001615964737203828340066645871065499466465280)
+                            /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                            mstore(/** @src 88:2672:2703  "OwnableInvalidOwner(address(0))" */ add(_59, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4), _2)
+                            /// @src 88:2672:2703  "OwnableInvalidOwner(address(0))"
+                            revert(_59, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 36)
+                        }
+                        let _60 := sload(0)
+                        sstore(0, or(and(_60, 0xffffffffffffffffffffffff0000000000000000000000000000000000000000), _58))
+                        /// @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)"
+                        log3(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0, 0, /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(_60, _57), /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ _58)
+                        /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                        return(_2, _2)
+                    }
+                    case 0xf3eb7d3a {
+                        if callvalue() { revert(_2, _2) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 384) { revert(_2, _2) }
+                        let value0_4 := abi_decode_struct_Order(calldatasize())
+                        let value1_3 := abi_decode_uint8()
+                        let value_12 := calldataload(356)
+                        if iszero(eq(value_12, and(value_12, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+                        let ret_3 := /** @ast-id 98967 @src 131:7419:7928  "function isValidOrderSig(..." */ /** @ast-id 98967 */ fun_isValidOrderSig(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ value0_4, value1_3, calldataload(292), calldataload(324))
+                        let memPos_14 := mload(64)
+                        mstore(memPos_14, iszero(iszero(ret_3)))
+                        return(memPos_14, 32)
+                    }
+                }
+                if iszero(calldatasize()) { stop() }
+                revert(0, 0)
+            }
+            function abi_encode_struct_ExtraDataArgs(headStart, value0) -> tail
+            {
+                tail := add(headStart, 160)
+                mstore(headStart, mload(value0))
+                mstore(add(headStart, 0x20), mload(add(value0, 0x20)))
+                mstore(add(headStart, 0x40), mload(add(value0, 0x40)))
+                mstore(add(headStart, 0x60), mload(add(value0, 0x60)))
+                mstore(add(headStart, 0x80), mload(add(value0, 0x80)))
+            }
+            function finalize_allocation_18666(memPtr)
+            {
+                let newFreePtr := add(memPtr, 160)
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function finalize_allocation_18670(memPtr)
+            {
+                let newFreePtr := add(memPtr, 256)
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function finalize_allocation_18675(memPtr)
+            {
+                if gt(memPtr, 0xffffffffffffffff)
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, memPtr)
+            }
+            function finalize_allocation_25695(memPtr)
+            {
+                let newFreePtr := add(memPtr, 64)
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function finalize_allocation_25696(memPtr)
+            {
+                let newFreePtr := add(memPtr, /** @src 131:2252:2473  "abi.encodePacked(..." */ 0x20)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function finalize_allocation(memPtr, size)
+            {
+                let newFreePtr := add(memPtr, and(add(size, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0))
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function abi_decode_struct_Order(end) -> value
+            {
+                if slt(add(end, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0x0100) { revert(0, 0) }
+                let memPtr := mload(64)
+                finalize_allocation_18670(memPtr)
+                value := memPtr
+                mstore(memPtr, calldataload(4))
+                mstore(add(memPtr, 32), calldataload(36))
+                mstore(add(memPtr, 64), calldataload(68))
+                mstore(add(memPtr, 96), calldataload(100))
+                mstore(add(memPtr, 128), calldataload(132))
+                mstore(add(memPtr, 160), calldataload(164))
+                mstore(add(memPtr, 192), calldataload(196))
+                mstore(add(memPtr, 224), calldataload(228))
+            }
+            function abi_decode_uint8() -> value
+            {
+                value := calldataload(260)
+                if iszero(eq(value, and(value, 0xff))) { revert(0, 0) }
+            }
+            function array_allocation_size_bytes(length) -> size
+            {
+                if gt(length, 0xffffffffffffffff)
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                size := add(and(add(length, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0), 0x20)
+            }
+            function abi_decode_bytes(offset, end) -> array
+            {
+                if iszero(slt(add(offset, 0x1f), end)) { revert(0, 0) }
+                let _1 := calldataload(offset)
+                let _2 := array_allocation_size_bytes(_1)
+                let memPtr := mload(64)
+                finalize_allocation(memPtr, _2)
+                mstore(memPtr, _1)
+                if gt(add(add(offset, _1), 0x20), end)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                calldatacopy(add(memPtr, 0x20), add(offset, 0x20), _1)
+                mstore(add(add(memPtr, _1), 0x20), /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                array := memPtr
+            }
+            function abi_decode_address() -> value
+            {
+                value := calldataload(36)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+            }
+            function abi_decode_address_18679() -> value
+            {
+                value := calldataload(4)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+            }
+            function copy_memory_to_memory_with_cleanup(src, dst, length)
+            {
+                let i := 0
+                for { } lt(i, length) { i := add(i, 32) }
+                {
+                    mstore(add(dst, i), mload(add(src, i)))
+                }
+                mstore(add(dst, length), 0)
+            }
+            function abi_encode_bytes(value, pos) -> end
+            {
+                let length := mload(value)
+                mstore(pos, length)
+                copy_memory_to_memory_with_cleanup(add(value, 0x20), add(pos, 0x20), length)
+                end := add(add(pos, and(add(length, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)), 0x20)
+            }
+            function abi_decode_bytes32t_addresst_addresst_addresst_uint256(dataEnd) -> value0, value1, value2, value3, value4
+            {
+                if slt(add(dataEnd, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 160) { revert(0, 0) }
+                value0 := calldataload(4)
+                let value := calldataload(36)
+                let _1 := 0xffffffffffffffffffffffffffffffffffffffff
+                if iszero(eq(value, and(value, _1)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                value1 := value
+                let value_1 := calldataload(68)
+                if iszero(eq(value_1, and(value_1, _1)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                value2 := value_1
+                let value_2 := calldataload(100)
+                if iszero(eq(value_2, and(value_2, _1)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                value3 := value_2
+                value4 := calldataload(132)
+            }
+            function abi_encode_struct_Order(value, pos)
+            {
+                mstore(pos, mload(value))
+                mstore(add(pos, 0x20), mload(add(value, 0x20)))
+                mstore(add(pos, 0x40), mload(add(value, 0x40)))
+                mstore(add(pos, 0x60), mload(add(value, 0x60)))
+                mstore(add(pos, 0x80), mload(add(value, 0x80)))
+                mstore(add(pos, 0xa0), mload(add(value, 0xa0)))
+                mstore(add(pos, 0xc0), mload(add(value, 0xc0)))
+                mstore(add(pos, 0xe0), mload(add(value, 0xe0)))
+            }
+            function abi_decode_bytes32t_bytes32t_addresst_addresst_uint256t_userDefinedValueType_Timelocks(dataEnd) -> value0, value1, value2, value3, value4, value5
+            {
+                if slt(add(dataEnd, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 192) { revert(0, 0) }
+                value0 := calldataload(4)
+                value1 := calldataload(36)
+                let value := calldataload(68)
+                let _1 := 0xffffffffffffffffffffffffffffffffffffffff
+                if iszero(eq(value, and(value, _1)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                value2 := value
+                let value_1 := calldataload(100)
+                if iszero(eq(value_1, and(value_1, _1)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                value3 := value_1
+                value4 := calldataload(132)
+                value5 := calldataload(164)
+            }
+            function abi_decode_bytes_calldata(offset, end) -> arrayPos, length
+            {
+                if iszero(slt(add(offset, 0x1f), end)) { revert(0, 0) }
+                length := calldataload(offset)
+                if gt(length, 0xffffffffffffffff) { revert(0, 0) }
+                arrayPos := add(offset, 0x20)
+                if gt(add(add(offset, length), 0x20), end) { revert(0, 0) }
+            }
+            function abi_decode_address_fromMemory(headStart, dataEnd) -> value0
+            {
+                if slt(sub(dataEnd, headStart), 32) { revert(0, 0) }
+                let value := mload(headStart)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                value0 := value
+            }
+            function abi_encode_packed_address_bytes(pos, value0, value1) -> end
+            {
+                mstore(pos, and(shl(96, value0), 0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000))
+                let length := mload(value1)
+                copy_memory_to_memory_with_cleanup(add(value1, 0x20), add(pos, 20), length)
+                end := add(add(pos, length), 20)
+            }
+            function checked_sub_uint8(x) -> diff
+            {
+                diff := add(and(x, 0xff), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe5)
+                if gt(diff, 0xff)
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x11)
+                    revert(0, 0x24)
+                }
+            }
+            function abi_encode_stringliteral_acb1(headStart) -> tail
+            {
+                mstore(headStart, 32)
+                mstore(add(headStart, 32), 23)
+                mstore(add(headStart, 64), "Invalid order signature")
+                tail := add(headStart, 96)
+            }
+            function allocate_and_zero_memory_struct_struct_Order() -> memPtr
+            {
+                let memPtr_1 := mload(64)
+                finalize_allocation_18670(memPtr_1)
+                memPtr := memPtr_1
+                mstore(memPtr_1, /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(memPtr_1, 32), /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(memPtr_1, 64), /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(memPtr_1, 96), /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(memPtr_1, 128), /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(memPtr_1, 160), /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(memPtr_1, 192), /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(memPtr_1, 224), /** @src -1:-1:-1 */ 0)
+            }
+            /// @ast-id 98844 @src 131:5684:6579  "function getOrder(..."
+            function fun_getOrder(var_extensionsHash, var_maker, var_token, var_mockTakerToken, var_makeAmount) -> var_98750_mpos
+            {
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                pop(allocate_and_zero_memory_struct_struct_Order())
+                let _1 := 0xffffffffffffffffffffffffffffffffffffffff
+                let _2 := and(/** @src 131:6076:6090  "uint160(maker)" */ var_maker, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _1)
+                let sum := add(/** @src 131:6450:6465  "block.timestamp" */ timestamp(), /** @src 131:6468:6473  "10000" */ 0x2710)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                if gt(/** @src 131:6450:6465  "block.timestamp" */ timestamp(), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ sum)
+                {
+                    mstore(/** @src 131:6380:6381  "0" */ 0x00, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x11)
+                    revert(/** @src 131:6380:6381  "0" */ 0x00, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x24)
+                }
+                mstore(/** @src 131:6380:6381  "0" */ 0x00, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _2)
+                let _3 := 0x20
+                mstore(_3, /** @src 131:6482:6486  "true" */ 0x01)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let _4 := sload(keccak256(/** @src 131:6380:6381  "0" */ 0x00, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x40))
+                /// @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])"
+                let _5 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(0x40)
+                /// @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])"
+                mstore(_5, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x481b0ea800000000000000000000000000000000000000000000000000000000)
+                mstore(/** @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])" */ add(_5, 4), /** @src 131:6380:6381  "0" */ 0x00)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(/** @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])" */ _5, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 36), sum)
+                mstore(add(/** @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])" */ _5, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 68), /** @src 131:6380:6381  "0" */ 0x00)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(/** @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])" */ _5, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 100), /** @src 131:6482:6486  "true" */ 0x01)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(/** @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])" */ _5, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 132), _4)
+                /// @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])"
+                let _6 := delegatecall(gas(), /** @src 131:6408:6422  "MakerTraitsLib" */ linkersymbol("src/libs/MakerTraitsLib.sol:MakerTraitsLib"), /** @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])" */ _5, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 164, /** @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])" */ _5, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _3)
+                /// @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])"
+                if iszero(_6)
+                {
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    let pos := mload(0x40)
+                    returndatacopy(pos, /** @src 131:6380:6381  "0" */ 0x00, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ returndatasize())
+                    revert(pos, returndatasize())
+                }
+                /// @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])"
+                let expr := /** @src 131:6380:6381  "0" */ 0x00
+                /// @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])"
+                if _6
+                {
+                    let _7 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _3
+                    /// @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])"
+                    if gt(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _3, /** @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])" */ returndatasize()) { _7 := returndatasize() }
+                    finalize_allocation(_5, _7)
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    if slt(sub(/** @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])" */ add(_5, _7), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _5), _3)
+                    {
+                        revert(/** @src 131:6380:6381  "0" */ 0x00, 0x00)
+                    }
+                    /// @src 131:6408:6503  "MakerTraitsLib.newMakerTraits(address(0), block.timestamp + 10000, false, true, _nonces[maker])"
+                    expr := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_5)
+                }
+                let memPtr := mload(0x40)
+                finalize_allocation_18670(memPtr)
+                mstore(memPtr, and(/** @src 131:6015:6035  "uint(extensionsHash)" */ var_extensionsHash, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _1))
+                mstore(/** @src 131:5964:6550  "IOrderMixin.Order({..." */ add(memPtr, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _3), _2)
+                mstore(/** @src 131:5964:6550  "IOrderMixin.Order({..." */ add(memPtr, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x40), /** @src 131:6158:6162  "this" */ address())
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(/** @src 131:5964:6550  "IOrderMixin.Order({..." */ add(memPtr, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 96), and(/** @src 131:6211:6234  "uint160(address(token))" */ var_token, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _1))
+                mstore(/** @src 131:5964:6550  "IOrderMixin.Order({..." */ add(memPtr, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 128), and(/** @src 131:6280:6312  "uint160(address(mockTakerToken))" */ var_mockTakerToken, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _1))
+                mstore(/** @src 131:5964:6550  "IOrderMixin.Order({..." */ add(memPtr, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 160), var_makeAmount)
+                mstore(/** @src 131:5964:6550  "IOrderMixin.Order({..." */ add(memPtr, 192), /** @src 131:6380:6381  "0" */ 0x00)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(/** @src 131:5964:6550  "IOrderMixin.Order({..." */ add(memPtr, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 224), expr)
+                /// @src 131:6560:6572  "return order"
+                var_98750_mpos := memPtr
+            }
+            /// @ast-id 98879 @src 131:6754:6925  "function getOrderHash(..."
+            function fun_getOrderHash(var_order_mpos) -> var
+            {
+                /// @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)"
+                let _1 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                /// @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)"
+                mstore(_1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x3e4da1c100000000000000000000000000000000000000000000000000000000)
+                abi_encode_struct_Order(var_order_mpos, /** @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)" */ add(_1, 4))
+                let _2 := staticcall(gas(), /** @src 131:6887:6891  "this" */ address(), /** @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)" */ _1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 260, /** @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)" */ _1, 32)
+                if iszero(_2)
+                {
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    let pos := mload(64)
+                    returndatacopy(pos, /** @src -1:-1:-1 */ 0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ returndatasize())
+                    revert(pos, returndatasize())
+                }
+                /// @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)"
+                let expr := /** @src -1:-1:-1 */ 0
+                /// @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)"
+                if _2
+                {
+                    let _3 := 32
+                    if gt(32, returndatasize()) { _3 := returndatasize() }
+                    finalize_allocation(_1, _3)
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    if slt(sub(/** @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)" */ add(_1, _3), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _1), /** @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)" */ 32)
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    {
+                        revert(/** @src -1:-1:-1 */ 0, 0)
+                    }
+                    /// @src 131:6869:6918  "IResolver(address(this)).getOrderHashLocal(order)"
+                    expr := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_1)
+                }
+                /// @src 131:6862:6918  "return IResolver(address(this)).getOrderHashLocal(order)"
+                var := expr
+            }
+            /// @ast-id 98547 @src 131:1881:3214  "function getExtensions(..."
+            function fun_getExtensions(var_extraDataArgs_mpos, var_permit_mpos) -> var_mpos
+            {
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let _1 := 64
+                /// @src 131:2252:2473  "abi.encodePacked(..."
+                let expr_98496_mpos := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_1)
+                /// @src 131:2252:2473  "abi.encodePacked(..."
+                let _2 := 0x20
+                let _3 := add(expr_98496_mpos, _2)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(_3, 0x688dd48f00000000000000000000000000000000000000000000000000000000)
+                mstore(add(/** @src 131:2252:2473  "abi.encodePacked(..." */ expr_98496_mpos, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 36), and(shl(176, /** @src 131:2202:2206  "this" */ address()), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffff00000000000000000000000000000000000000000000))
+                mstore(add(/** @src 131:2252:2473  "abi.encodePacked(..." */ expr_98496_mpos, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 46), /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                mstore(add(/** @src 131:2252:2473  "abi.encodePacked(..." */ expr_98496_mpos, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 48), 0x0800000000000000000000000000000000000000000000000000000000000000)
+                /// @src 131:2252:2473  "abi.encodePacked(..."
+                mstore(expr_98496_mpos, 17)
+                finalize_allocation_25695(expr_98496_mpos)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let memPtr := mload(_1)
+                finalize_allocation_25696(memPtr)
+                mstore(memPtr, /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let memPtr_1 := mload(_1)
+                finalize_allocation_25696(memPtr_1)
+                mstore(memPtr_1, /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let memPtr_2 := mload(_1)
+                finalize_allocation_25696(memPtr_2)
+                mstore(memPtr_2, /** @src -1:-1:-1 */ 0)
+                /// @src 131:2712:2743  "abi.encodePacked(address(this))"
+                let expr_98518_mpos := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_1)
+                mstore(/** @src 131:2712:2743  "abi.encodePacked(address(this))" */ add(expr_98518_mpos, /** @src 131:2252:2473  "abi.encodePacked(..." */ _2), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ shl(96, /** @src 131:2202:2206  "this" */ address()))
+                /// @src 131:2712:2743  "abi.encodePacked(address(this))"
+                mstore(expr_98518_mpos, 20)
+                finalize_allocation_25695(expr_98518_mpos)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let memPtr_3 := mload(_1)
+                finalize_allocation_25696(memPtr_3)
+                mstore(memPtr_3, /** @src -1:-1:-1 */ 0)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let memPtr_4 := mload(_1)
+                finalize_allocation_25696(memPtr_4)
+                mstore(memPtr_4, /** @src -1:-1:-1 */ 0)
+                /// @src 131:3080:3105  "abi.encode(extraDataArgs)"
+                let expr_98537_mpos := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_1)
+                /// @src 131:3080:3105  "abi.encode(extraDataArgs)"
+                let _4 := add(expr_98537_mpos, /** @src 131:2252:2473  "abi.encodePacked(..." */ _2)
+                /// @src 131:3080:3105  "abi.encode(extraDataArgs)"
+                let _5 := sub(abi_encode_struct_ExtraDataArgs(_4, var_extraDataArgs_mpos), expr_98537_mpos)
+                /// @src 131:2252:2473  "abi.encodePacked(..."
+                let _6 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0
+                /// @src 131:3080:3105  "abi.encode(extraDataArgs)"
+                mstore(expr_98537_mpos, add(_5, /** @src 131:2252:2473  "abi.encodePacked(..." */ _6))
+                /// @src 131:3080:3105  "abi.encode(extraDataArgs)"
+                finalize_allocation(expr_98537_mpos, _5)
+                /// @src 131:2995:3127  "abi.encodePacked(..."
+                let expr_98538_mpos := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_1)
+                let length := mload(expr_98496_mpos)
+                copy_memory_to_memory_with_cleanup(_3, /** @src 131:2995:3127  "abi.encodePacked(..." */ add(expr_98538_mpos, /** @src 131:2252:2473  "abi.encodePacked(..." */ _2), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ length)
+                let _7 := add(/** @src 131:2995:3127  "abi.encodePacked(..." */ expr_98538_mpos, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ length)
+                let length_1 := mload(expr_98537_mpos)
+                copy_memory_to_memory_with_cleanup(_4, add(_7, /** @src 131:2252:2473  "abi.encodePacked(..." */ _2), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ length_1)
+                /// @src 131:2995:3127  "abi.encodePacked(..."
+                let _8 := sub(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ add(_7, length_1), /** @src 131:2995:3127  "abi.encodePacked(..." */ expr_98538_mpos)
+                mstore(expr_98538_mpos, _8)
+                finalize_allocation(expr_98538_mpos, add(_8, /** @src 131:2252:2473  "abi.encodePacked(..." */ _2))
+                /// @src 131:2927:3145  "abi.encodePacked(..."
+                let expr_98539_mpos := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_1)
+                /// @src 131:2927:3145  "abi.encodePacked(..."
+                let _9 := sub(abi_encode_packed_address_bytes(add(expr_98539_mpos, /** @src 131:2252:2473  "abi.encodePacked(..." */ _2), /** @src 131:2965:2973  "_Factory" */ loadimmutable("98409"), /** @src 131:2927:3145  "abi.encodePacked(..." */ expr_98538_mpos), expr_98539_mpos)
+                mstore(expr_98539_mpos, add(_9, /** @src 131:2252:2473  "abi.encodePacked(..." */ _6))
+                /// @src 131:2927:3145  "abi.encodePacked(..."
+                finalize_allocation(expr_98539_mpos, _9)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let memPtr_5 := mload(_1)
+                finalize_allocation_25696(memPtr_5)
+                mstore(memPtr_5, /** @src -1:-1:-1 */ 0)
+                /// @src 131:2502:3207  "ExtensionsLib.newExtensions(..."
+                let _10 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(_1)
+                /// @src 131:2502:3207  "ExtensionsLib.newExtensions(..."
+                mstore(_10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0x696e4d8c00000000000000000000000000000000000000000000000000000000)
+                mstore(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ add(_10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 4), 288)
+                let tail := abi_encode_bytes(memPtr, add(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 292))
+                let _11 := 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc
+                mstore(add(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 36), add(sub(tail, /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _11))
+                let tail_1 := abi_encode_bytes(memPtr_1, tail)
+                mstore(add(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 68), add(sub(tail_1, /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _11))
+                let tail_2 := abi_encode_bytes(memPtr_2, tail_1)
+                mstore(add(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 100), add(sub(tail_2, /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _11))
+                let tail_3 := abi_encode_bytes(expr_98518_mpos, tail_2)
+                mstore(add(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 132), add(sub(tail_3, /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _11))
+                let tail_4 := abi_encode_bytes(memPtr_3, tail_3)
+                mstore(add(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 164), add(sub(tail_4, /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _11))
+                let tail_5 := abi_encode_bytes(var_permit_mpos, tail_4)
+                mstore(add(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 196), add(sub(tail_5, /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _11))
+                let tail_6 := abi_encode_bytes(memPtr_4, tail_5)
+                mstore(add(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 228), add(sub(tail_6, /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _11))
+                let tail_7 := abi_encode_bytes(expr_98539_mpos, tail_6)
+                mstore(add(/** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 260), add(sub(tail_7, /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _11))
+                /// @src 131:2502:3207  "ExtensionsLib.newExtensions(..."
+                let _12 := delegatecall(gas(), /** @src 131:2502:2515  "ExtensionsLib" */ linkersymbol("src/libs/ExtensionsLib.sol:ExtensionsLib"), /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10, sub(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ abi_encode_bytes(memPtr_5, tail_7), /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _10), _10, /** @src -1:-1:-1 */ 0)
+                /// @src 131:2502:3207  "ExtensionsLib.newExtensions(..."
+                if iszero(_12)
+                {
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    let pos := mload(_1)
+                    returndatacopy(pos, /** @src -1:-1:-1 */ 0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ returndatasize())
+                    revert(pos, returndatasize())
+                }
+                /// @src 131:2502:3207  "ExtensionsLib.newExtensions(..."
+                let expr_mpos := /** @src -1:-1:-1 */ 0
+                /// @src 131:2502:3207  "ExtensionsLib.newExtensions(..."
+                if _12
+                {
+                    let _13 := returndatasize()
+                    returndatacopy(_10, /** @src -1:-1:-1 */ 0, /** @src 131:2502:3207  "ExtensionsLib.newExtensions(..." */ _13)
+                    finalize_allocation(_10, _13)
+                    let _14 := add(_10, _13)
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    if slt(sub(_14, _10), /** @src 131:2252:2473  "abi.encodePacked(..." */ _2)
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    {
+                        revert(/** @src -1:-1:-1 */ 0, 0)
+                    }
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    let offset := mload(_10)
+                    if gt(offset, 0xffffffffffffffff)
+                    {
+                        revert(/** @src -1:-1:-1 */ 0, 0)
+                    }
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    let _15 := add(_10, offset)
+                    if iszero(slt(add(_15, 0x1f), _14))
+                    {
+                        revert(/** @src -1:-1:-1 */ 0, 0)
+                    }
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    let _16 := mload(_15)
+                    let _17 := array_allocation_size_bytes(_16)
+                    let memPtr_6 := mload(_1)
+                    finalize_allocation(memPtr_6, _17)
+                    mstore(memPtr_6, _16)
+                    if gt(add(add(_15, _16), /** @src 131:2252:2473  "abi.encodePacked(..." */ _2), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _14)
+                    {
+                        revert(/** @src -1:-1:-1 */ 0, 0)
+                    }
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    copy_memory_to_memory_with_cleanup(add(_15, /** @src 131:2252:2473  "abi.encodePacked(..." */ _2), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ add(memPtr_6, /** @src 131:2252:2473  "abi.encodePacked(..." */ _2), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _16)
+                    /// @src 131:2502:3207  "ExtensionsLib.newExtensions(..."
+                    expr_mpos := memPtr_6
+                }
+                /// @src 131:2483:3207  "return..."
+                var_mpos := expr_mpos
+            }
+            /// @ast-id 98967 @src 131:7419:7928  "function isValidOrderSig(..."
+            function fun_isValidOrderSig(var_order_98924_mpos, var_v, var_r, var_s) -> var
+            {
+                /// @src 131:7675:7694  "getOrderHash(order)"
+                let expr := fun_getOrderHash(var_order_98924_mpos)
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let _1 := 0xffffffffffffffffffffffffffffffffffffffff
+                let cleaned := and(mload(/** @src 131:7794:7805  "order.maker" */ add(var_order_98924_mpos, 32)), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _1)
+                /// @src 131:7834:7921  "ecrecover(..."
+                let _2 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                mstore(_2, expr)
+                mstore(add(_2, /** @src 131:7794:7805  "order.maker" */ 32), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ and(var_v, 0xff))
+                mstore(add(_2, 64), var_r)
+                mstore(add(_2, 96), var_s)
+                /// @src 131:7834:7921  "ecrecover(..."
+                mstore(/** @src -1:-1:-1 */ 0, 0)
+                /// @src 131:7834:7921  "ecrecover(..."
+                if iszero(staticcall(gas(), 1, _2, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 128, /** @src -1:-1:-1 */ 0, /** @src 131:7794:7805  "order.maker" */ 32))
+                /// @src 131:7834:7921  "ecrecover(..."
+                {
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    let pos := mload(64)
+                    returndatacopy(pos, /** @src -1:-1:-1 */ 0, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ returndatasize())
+                    revert(pos, returndatasize())
+                }
+                /// @src 131:7818:7921  "return maker == ecrecover(..."
+                var := /** @src 131:7825:7921  "maker == ecrecover(..." */ eq(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ cleaned, and(/** @src 131:7834:7921  "ecrecover(..." */ mload(/** @src -1:-1:-1 */ 0), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ _1))
+            }
+            /// @ast-id 89272 @src 88:1796:1958  "function _checkOwner() internal view virtual {..."
+            function fun_checkOwner()
+            {
+                /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                let cleaned := and(sload(/** @src 88:1710:1716  "_owner" */ 0x00), /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff)
+                /// @src 88:1851:1952  "if (owner() != _msgSender()) {..."
+                if /** @src 88:1855:1878  "owner() != _msgSender()" */ iszero(eq(/** @src 131:1002:14934  "contract Resolver is Ownable {..." */ cleaned, /** @src 98:735:745  "msg.sender" */ caller()))
+                /// @src 88:1851:1952  "if (owner() != _msgSender()) {..."
+                {
+                    /// @src 88:1901:1941  "OwnableUnauthorizedAccount(_msgSender())"
+                    let _1 := /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ mload(64)
+                    /// @src 88:1901:1941  "OwnableUnauthorizedAccount(_msgSender())"
+                    mstore(_1, 7938186097999196165550678859506685896924014503924332068426884830790147899392)
+                    /// @src 131:1002:14934  "contract Resolver is Ownable {..."
+                    mstore(/** @src 88:1901:1941  "OwnableUnauthorizedAccount(_msgSender())" */ add(_1, 4), /** @src 98:735:745  "msg.sender" */ caller())
+                    /// @src 88:1901:1941  "OwnableUnauthorizedAccount(_msgSender())"
+                    revert(_1, /** @src 131:1002:14934  "contract Resolver is Ownable {..." */ 36)
+                }
+            }
+        }
+        data ".metadata" hex"a26469706673582212201c56f7e3ec9781c8dec7743cb472b406f6715de6d5575321b33966afa26945a064736f6c63430008170033"
+    }
+}

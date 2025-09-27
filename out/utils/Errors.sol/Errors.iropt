@@ -1,0 +1,25 @@
+/// @use-src 100:"dependencies/openzepplin-contracts-1/contracts/utils/Errors.sol"
+object "Errors_90629" {
+    code {
+        {
+            /// @src 100:314:696  "library Errors {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("Errors_90629_deployed")
+            codecopy(_1, dataoffset("Errors_90629_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 100:"dependencies/openzepplin-contracts-1/contracts/utils/Errors.sol"
+    object "Errors_90629_deployed" {
+        code {
+            {
+                /// @src 100:314:696  "library Errors {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220e59500f4de20a496803d2bff3097832f1d4f247d5f555c2cf34defe42aa5d23164736f6c63430008170033"
+    }
+}

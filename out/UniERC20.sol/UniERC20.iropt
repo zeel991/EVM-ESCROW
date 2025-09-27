@@ -1,0 +1,25 @@
+/// @use-src 125:"dependencies/solidity-utils-1/contracts/libraries/UniERC20.sol"
+object "UniERC20_97732" {
+    code {
+        {
+            /// @src 125:551:7505  "library UniERC20 {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("UniERC20_97732_deployed")
+            codecopy(_1, dataoffset("UniERC20_97732_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 125:"dependencies/solidity-utils-1/contracts/libraries/UniERC20.sol"
+    object "UniERC20_97732_deployed" {
+        code {
+            {
+                /// @src 125:551:7505  "library UniERC20 {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a264697066735822122091103caf2fd0dd2805c3f109a5908d3feee125f5ea9c6315d7327c6ef7fc8e5f64736f6c63430008170033"
+    }
+}

@@ -1,0 +1,185 @@
+/// @use-src 132:"src/libs/ExtensionsLib.sol"
+object "ExtensionsLib_99725" {
+    code {
+        {
+            /// @src 132:57:1877  "library ExtensionsLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("ExtensionsLib_99725_deployed")
+            codecopy(_1, dataoffset("ExtensionsLib_99725_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 132:"src/libs/ExtensionsLib.sol"
+    object "ExtensionsLib_99725_deployed" {
+        code {
+            {
+                /// @src 132:57:1877  "library ExtensionsLib {..."
+                let _1 := 64
+                mstore(_1, memoryguard(0x80))
+                let _2 := 4
+                if iszero(lt(calldatasize(), _2))
+                {
+                    if eq(0x696e4d8c, shr(224, calldataload(0)))
+                    {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 288) { revert(0, 0) }
+                        let offset := calldataload(_2)
+                        let _3 := 0xffffffffffffffff
+                        if gt(offset, _3) { revert(0, 0) }
+                        let value0 := abi_decode_bytes(add(_2, offset), calldatasize())
+                        let offset_1 := calldataload(36)
+                        if gt(offset_1, _3) { revert(0, 0) }
+                        let value1 := abi_decode_bytes(add(_2, offset_1), calldatasize())
+                        let offset_2 := calldataload(68)
+                        if gt(offset_2, _3) { revert(0, 0) }
+                        let value2 := abi_decode_bytes(add(_2, offset_2), calldatasize())
+                        let offset_3 := calldataload(100)
+                        if gt(offset_3, _3) { revert(0, 0) }
+                        let value3 := abi_decode_bytes(add(_2, offset_3), calldatasize())
+                        let offset_4 := calldataload(132)
+                        if gt(offset_4, _3) { revert(0, 0) }
+                        let value4 := abi_decode_bytes(add(_2, offset_4), calldatasize())
+                        let offset_5 := calldataload(164)
+                        if gt(offset_5, _3) { revert(0, 0) }
+                        let value5 := abi_decode_bytes(add(_2, offset_5), calldatasize())
+                        let offset_6 := calldataload(196)
+                        if gt(offset_6, _3) { revert(0, 0) }
+                        let value6 := abi_decode_bytes(add(_2, offset_6), calldatasize())
+                        let offset_7 := calldataload(228)
+                        if gt(offset_7, _3) { revert(0, 0) }
+                        let value7 := abi_decode_bytes(add(_2, offset_7), calldatasize())
+                        let offset_8 := calldataload(260)
+                        if gt(offset_8, _3) { revert(0, 0) }
+                        let value8 := abi_decode_bytes(add(_2, offset_8), calldatasize())
+                        let _4 := mload(/** @src 132:808:831  "makerAssetSuffix.length" */ value0)
+                        /// @src 132:909:940  "takerAssetSuffix.length + total"
+                        let _5 := checked_add_uint256(/** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:909:932  "takerAssetSuffix.length" */ value1), /** @src 132:909:940  "takerAssetSuffix.length + total" */ _4)
+                        /// @src 132:57:1877  "library ExtensionsLib {..."
+                        let _6 := 32
+                        /// @src 132:957:989  "total += takerAssetSuffix.length"
+                        let expr := checked_add_uint256(_4, /** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:966:989  "takerAssetSuffix.length" */ value1))
+                        /// @src 132:999:1049  "offsets |= (makingAmountData.length + total << 64)"
+                        let expr_1 := or(/** @src 132:897:947  "offsets |= (takerAssetSuffix.length + total << 32)" */ or(_4, /** @src 132:57:1877  "library ExtensionsLib {..." */ shl(_6, /** @src 132:909:940  "takerAssetSuffix.length + total" */ _5)), /** @src 132:57:1877  "library ExtensionsLib {..." */ shl(_1, /** @src 132:1011:1042  "makingAmountData.length + total" */ checked_add_uint256(/** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1011:1034  "makingAmountData.length" */ value2), /** @src 132:1011:1042  "makingAmountData.length + total" */ expr)))
+                        /// @src 132:1059:1091  "total += makingAmountData.length"
+                        let expr_2 := checked_add_uint256(expr, /** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1068:1091  "makingAmountData.length" */ value2))
+                        /// @src 132:1101:1151  "offsets |= (takingAmountData.length + total << 96)"
+                        let expr_3 := or(expr_1, /** @src 132:57:1877  "library ExtensionsLib {..." */ shl(96, /** @src 132:1113:1144  "takingAmountData.length + total" */ checked_add_uint256(/** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1113:1136  "takingAmountData.length" */ value3), /** @src 132:1113:1144  "takingAmountData.length + total" */ expr_2)))
+                        /// @src 132:1161:1193  "total += takingAmountData.length"
+                        let expr_4 := checked_add_uint256(expr_2, /** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1170:1193  "takingAmountData.length" */ value3))
+                        /// @src 132:1203:1247  "offsets |= (predicate.length + total << 128)"
+                        let expr_5 := or(expr_3, /** @src 132:57:1877  "library ExtensionsLib {..." */ shl(128, /** @src 132:1215:1239  "predicate.length + total" */ checked_add_uint256(/** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1215:1231  "predicate.length" */ value4), /** @src 132:1215:1239  "predicate.length + total" */ expr_4)))
+                        /// @src 132:1257:1282  "total += predicate.length"
+                        let expr_6 := checked_add_uint256(expr_4, /** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1266:1282  "predicate.length" */ value4))
+                        /// @src 132:1292:1338  "offsets |= (makerPermit.length + total << 160)"
+                        let expr_7 := or(expr_5, /** @src 132:57:1877  "library ExtensionsLib {..." */ shl(160, /** @src 132:1304:1330  "makerPermit.length + total" */ checked_add_uint256(/** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1304:1322  "makerPermit.length" */ value5), /** @src 132:1304:1330  "makerPermit.length + total" */ expr_6)))
+                        /// @src 132:1348:1375  "total += makerPermit.length"
+                        let expr_8 := checked_add_uint256(expr_6, /** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1357:1375  "makerPermit.length" */ value5))
+                        /// @src 132:1385:1438  "offsets |= (preInteractionData.length + total << 192)"
+                        let expr_9 := or(expr_7, /** @src 132:57:1877  "library ExtensionsLib {..." */ shl(192, /** @src 132:1397:1430  "preInteractionData.length + total" */ checked_add_uint256(/** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1397:1422  "preInteractionData.length" */ value6), /** @src 132:1397:1430  "preInteractionData.length + total" */ expr_8)))
+                        /// @src 132:1492:1546  "offsets |= (postInteractionData.length + total << 224)"
+                        let expr_10 := or(expr_9, /** @src 132:57:1877  "library ExtensionsLib {..." */ shl(224, /** @src 132:1504:1538  "postInteractionData.length + total" */ checked_add_uint256(/** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1504:1530  "postInteractionData.length" */ value7), /** @src 132:1448:1482  "total += preInteractionData.length" */ checked_add_uint256(expr_8, /** @src 132:57:1877  "library ExtensionsLib {..." */ mload(/** @src 132:1457:1482  "preInteractionData.length" */ value6)))))
+                        /// @src 132:1563:1867  "abi.encodePacked(..."
+                        let expr_mpos := /** @src 132:57:1877  "library ExtensionsLib {..." */ mload(_1)
+                        /// @src 132:1563:1867  "abi.encodePacked(..."
+                        let _7 := add(expr_mpos, /** @src 132:57:1877  "library ExtensionsLib {..." */ _6)
+                        mstore(_7, expr_10)
+                        let length := mload(value0)
+                        copy_memory_to_memory_with_cleanup(add(value0, _6), add(/** @src 132:1563:1867  "abi.encodePacked(..." */ expr_mpos, /** @src 132:57:1877  "library ExtensionsLib {..." */ _1), length)
+                        let _8 := add(/** @src 132:1563:1867  "abi.encodePacked(..." */ expr_mpos, /** @src 132:57:1877  "library ExtensionsLib {..." */ length)
+                        let length_1 := mload(value1)
+                        copy_memory_to_memory_with_cleanup(add(value1, _6), add(_8, _1), length_1)
+                        let _9 := add(_8, length_1)
+                        let length_2 := mload(value2)
+                        copy_memory_to_memory_with_cleanup(add(value2, _6), add(_9, _1), length_2)
+                        let _10 := add(_9, length_2)
+                        let length_3 := mload(value3)
+                        copy_memory_to_memory_with_cleanup(add(value3, _6), add(_10, _1), length_3)
+                        let _11 := add(_10, length_3)
+                        let length_4 := mload(value4)
+                        copy_memory_to_memory_with_cleanup(add(value4, _6), add(_11, _1), length_4)
+                        let _12 := add(_11, length_4)
+                        let length_5 := mload(value5)
+                        copy_memory_to_memory_with_cleanup(add(value5, _6), add(_12, _1), length_5)
+                        let _13 := add(_12, length_5)
+                        let length_6 := mload(value6)
+                        copy_memory_to_memory_with_cleanup(add(value6, _6), add(_13, _1), length_6)
+                        let _14 := add(_13, length_6)
+                        let length_7 := mload(value7)
+                        copy_memory_to_memory_with_cleanup(add(value7, _6), add(_14, _1), length_7)
+                        let _15 := add(_14, length_7)
+                        let length_8 := mload(value8)
+                        copy_memory_to_memory_with_cleanup(add(value8, _6), add(_15, _1), length_8)
+                        /// @src 132:1563:1867  "abi.encodePacked(..."
+                        let _16 := sub(/** @src 132:57:1877  "library ExtensionsLib {..." */ add(_15, length_8), /** @src 132:1563:1867  "abi.encodePacked(..." */ expr_mpos)
+                        mstore(expr_mpos, add(_16, /** @src 132:57:1877  "library ExtensionsLib {..." */ _6))
+                        /// @src 132:1563:1867  "abi.encodePacked(..."
+                        finalize_allocation(expr_mpos, add(_16, /** @src 132:57:1877  "library ExtensionsLib {..." */ _1))
+                        let memPos := mload(_1)
+                        mstore(memPos, _6)
+                        let length_9 := mload(expr_mpos)
+                        mstore(add(memPos, _6), length_9)
+                        copy_memory_to_memory_with_cleanup(_7, add(memPos, _1), length_9)
+                        return(memPos, add(sub(add(memPos, and(add(length_9, 31), /** @src 132:1563:1867  "abi.encodePacked(..." */ 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)), /** @src 132:57:1877  "library ExtensionsLib {..." */ memPos), _1))
+                    }
+                }
+                revert(0, 0)
+            }
+            function finalize_allocation(memPtr, size)
+            {
+                let newFreePtr := add(memPtr, and(add(size, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0))
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function abi_decode_bytes(offset, end) -> array
+            {
+                if iszero(slt(add(offset, 0x1f), end)) { revert(0, 0) }
+                let _1 := calldataload(offset)
+                if gt(_1, 0xffffffffffffffff)
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 132:57:1877  "library ExtensionsLib {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 132:57:1877  "library ExtensionsLib {..." */ 0x24)
+                }
+                let memPtr := mload(64)
+                finalize_allocation(memPtr, add(and(add(_1, 0x1f), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0), 0x20))
+                mstore(memPtr, _1)
+                if gt(add(add(offset, _1), 0x20), end)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 132:57:1877  "library ExtensionsLib {..."
+                calldatacopy(add(memPtr, 0x20), add(offset, 0x20), _1)
+                mstore(add(add(memPtr, _1), 0x20), /** @src -1:-1:-1 */ 0)
+                /// @src 132:57:1877  "library ExtensionsLib {..."
+                array := memPtr
+            }
+            function copy_memory_to_memory_with_cleanup(src, dst, length)
+            {
+                let i := 0
+                for { } lt(i, length) { i := add(i, 32) }
+                {
+                    mstore(add(dst, i), mload(add(src, i)))
+                }
+                mstore(add(dst, length), 0)
+            }
+            function checked_add_uint256(x, y) -> sum
+            {
+                sum := add(x, y)
+                if gt(x, sum)
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x11)
+                    revert(0, 0x24)
+                }
+            }
+        }
+        data ".metadata" hex"a264697066735822122096ff866e95aec2a76c4b38710ee7bf6d21c12a645acf756a6af5977175f7e5a964736f6c63430008170033"
+    }
+}

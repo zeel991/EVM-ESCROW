@@ -1,0 +1,25 @@
+/// @use-src 51:"dependencies/forge-std-1.9.6/src/StdJson.sol"
+object "stdJson_52376" {
+    code {
+        {
+            /// @src 51:610:9702  "library stdJson {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("stdJson_52376_deployed")
+            codecopy(_1, dataoffset("stdJson_52376_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 51:"dependencies/forge-std-1.9.6/src/StdJson.sol"
+    object "stdJson_52376_deployed" {
+        code {
+            {
+                /// @src 51:610:9702  "library stdJson {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a264697066735822122017ef4e57c47dc81abc419c8f00fa3d9bddf504f341bf2cdd15b78a94cdb861b064736f6c63430008170033"
+    }
+}

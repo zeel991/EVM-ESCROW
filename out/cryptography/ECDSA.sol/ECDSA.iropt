@@ -1,0 +1,25 @@
+/// @use-src 107:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/ECDSA.sol"
+object "ECDSA_91810" {
+    code {
+        {
+            /// @src 107:344:7730  "library ECDSA {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("ECDSA_91810_deployed")
+            codecopy(_1, dataoffset("ECDSA_91810_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 107:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/ECDSA.sol"
+    object "ECDSA_91810_deployed" {
+        code {
+            {
+                /// @src 107:344:7730  "library ECDSA {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212200bf2201bc07c0630aa5755f8d21a960b5ec8fad0c38f94f1389bb8087eae553564736f6c63430008170033"
+    }
+}

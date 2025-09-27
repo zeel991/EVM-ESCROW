@@ -1,0 +1,268 @@
+/// @use-src 66:"dependencies/limit-order-protocol-4.3.2/contracts/helpers/PredicateHelper.sol"
+object "PredicateHelper_85906" {
+    code {
+        {
+            /// @src 66:152:3910  "contract PredicateHelper {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("PredicateHelper_85906_deployed")
+            codecopy(_1, dataoffset("PredicateHelper_85906_deployed"), _2)
+            return(_1, _2)
+        }
+    }
+    /// @use-src 66:"dependencies/limit-order-protocol-4.3.2/contracts/helpers/PredicateHelper.sol"
+    object "PredicateHelper_85906_deployed" {
+        code {
+            {
+                /// @src 66:152:3910  "contract PredicateHelper {..."
+                let _1 := 64
+                mstore(_1, memoryguard(0x80))
+                let _2 := 4
+                if iszero(lt(calldatasize(), _2))
+                {
+                    switch shr(224, calldataload(0))
+                    case 0x4f38e2b8 {
+                        if callvalue() { revert(0, 0) }
+                        let param, param_1, param_2 := abi_decode_uint256t_bytes_calldata(calldatasize())
+                        /// @src 66:2933:2972  "_staticcallForUint(address(this), data)"
+                        let expr_component, expr_component_1 := fun_staticcallForUint(/** @src 66:2960:2964  "this" */ address(), /** @src 66:2933:2972  "_staticcallForUint(address(this), data)" */ param_1, param_2)
+                        /// @src 66:2989:3011  "success && res > value"
+                        let expr := expr_component
+                        if expr_component
+                        {
+                            expr := /** @src 66:3000:3011  "res > value" */ gt(expr_component_1, param)
+                        }
+                        /// @src 66:152:3910  "contract PredicateHelper {..."
+                        let memPos := mload(_1)
+                        mstore(memPos, iszero(iszero(expr)))
+                        return(memPos, 32)
+                    }
+                    case 0x6fe7b0ba {
+                        if callvalue() { revert(0, 0) }
+                        let param_3, param_4, param_5 := abi_decode_uint256t_bytes_calldata(calldatasize())
+                        /// @src 66:2070:2109  "_staticcallForUint(address(this), data)"
+                        let expr_component_2, expr_component_3 := fun_staticcallForUint(/** @src 66:2097:2101  "this" */ address(), /** @src 66:2070:2109  "_staticcallForUint(address(this), data)" */ param_4, param_5)
+                        /// @src 66:2126:2149  "success && res == value"
+                        let expr_1 := expr_component_2
+                        if expr_component_2
+                        {
+                            expr_1 := /** @src 66:2137:2149  "res == value" */ eq(expr_component_3, param_3)
+                        }
+                        /// @src 66:152:3910  "contract PredicateHelper {..."
+                        let memPos_1 := mload(_1)
+                        mstore(memPos_1, iszero(iszero(expr_1)))
+                        return(memPos_1, 32)
+                    }
+                    case 0x74261145 {
+                        if callvalue() { revert(0, 0) }
+                        let param_6, param_7, param_8 := abi_decode_uint256t_bytes_calldata(calldatasize())
+                        let ret := fun_or(param_6, param_7, param_8)
+                        let memPos_2 := mload(_1)
+                        mstore(memPos_2, iszero(iszero(ret)))
+                        return(memPos_2, 32)
+                    }
+                    case 0xbf15fcd8 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _1) { revert(0, 0) }
+                        let value := calldataload(_2)
+                        if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+                        let offset := calldataload(36)
+                        if gt(offset, 0xffffffffffffffff) { revert(0, 0) }
+                        let value1, value2 := abi_decode_bytes_calldata(add(_2, offset), calldatasize())
+                        /// @src 66:3273:3305  "_staticcallForUint(target, data)"
+                        let expr_component_4, expr_component_5 := fun_staticcallForUint(value, value1, value2)
+                        /// @src 66:3315:3363  "if (!success) revert ArbitraryStaticCallFailed()"
+                        if /** @src 66:3319:3327  "!success" */ iszero(expr_component_4)
+                        /// @src 66:3315:3363  "if (!success) revert ArbitraryStaticCallFailed()"
+                        {
+                            /// @src 66:3336:3363  "ArbitraryStaticCallFailed()"
+                            let _3 := /** @src 66:152:3910  "contract PredicateHelper {..." */ mload(_1)
+                            /// @src 66:3336:3363  "ArbitraryStaticCallFailed()"
+                            mstore(_3, 14070392741672692180705461251204629197078130122206583115235269088907328749568)
+                            revert(_3, /** @src 66:152:3910  "contract PredicateHelper {..." */ _2)
+                        }
+                        let memPos_3 := mload(_1)
+                        mstore(memPos_3, expr_component_5)
+                        return(memPos_3, 32)
+                    }
+                    case 0xbf797959 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        let offset_1 := calldataload(_2)
+                        if gt(offset_1, 0xffffffffffffffff) { revert(0, 0) }
+                        let value0, value1_1 := abi_decode_bytes_calldata(add(_2, offset_1), calldatasize())
+                        /// @src 66:1649:1688  "_staticcallForUint(address(this), data)"
+                        let expr_component_6, expr_component_7 := fun_staticcallForUint(/** @src 66:1676:1680  "this" */ address(), /** @src 66:1649:1688  "_staticcallForUint(address(this), data)" */ value0, value1_1)
+                        /// @src 66:1705:1724  "success && res == 0"
+                        let expr_2 := expr_component_6
+                        if expr_component_6
+                        {
+                            expr_2 := /** @src 66:1716:1724  "res == 0" */ iszero(expr_component_7)
+                        }
+                        /// @src 66:152:3910  "contract PredicateHelper {..."
+                        let memPos_4 := mload(_1)
+                        mstore(memPos_4, iszero(iszero(expr_2)))
+                        return(memPos_4, 32)
+                    }
+                    case 0xbfa75143 {
+                        if callvalue() { revert(0, 0) }
+                        let param_9, param_10, param_11 := abi_decode_uint256t_bytes_calldata(calldatasize())
+                        let ret_1 := fun_and(param_9, param_10, param_11)
+                        let memPos_5 := mload(_1)
+                        mstore(memPos_5, iszero(iszero(ret_1)))
+                        return(memPos_5, 32)
+                    }
+                    case 0xca4ece22 {
+                        if callvalue() { revert(0, 0) }
+                        let param_12, param_13, param_14 := abi_decode_uint256t_bytes_calldata(calldatasize())
+                        /// @src 66:2501:2540  "_staticcallForUint(address(this), data)"
+                        let expr_component_8, expr_component_9 := fun_staticcallForUint(/** @src 66:2528:2532  "this" */ address(), /** @src 66:2501:2540  "_staticcallForUint(address(this), data)" */ param_13, param_14)
+                        /// @src 66:2557:2579  "success && res < value"
+                        let expr_3 := expr_component_8
+                        if expr_component_8
+                        {
+                            expr_3 := /** @src 66:2568:2579  "res < value" */ lt(expr_component_9, param_12)
+                        }
+                        /// @src 66:152:3910  "contract PredicateHelper {..."
+                        let memPos_6 := mload(_1)
+                        mstore(memPos_6, iszero(iszero(expr_3)))
+                        return(memPos_6, 32)
+                    }
+                }
+                revert(0, 0)
+            }
+            function abi_decode_bytes_calldata(offset, end) -> arrayPos, length
+            {
+                if iszero(slt(add(offset, 0x1f), end)) { revert(0, 0) }
+                length := calldataload(offset)
+                if gt(length, 0xffffffffffffffff) { revert(0, 0) }
+                arrayPos := add(offset, 0x20)
+                if gt(add(add(offset, length), 0x20), end) { revert(0, 0) }
+            }
+            function abi_decode_uint256t_bytes_calldata(dataEnd) -> value0, value1, value2
+            {
+                if slt(add(dataEnd, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 64) { revert(0, 0) }
+                value0 := calldataload(4)
+                let offset := calldataload(36)
+                if gt(offset, 0xffffffffffffffff)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 66:152:3910  "contract PredicateHelper {..."
+                let value1_1, value2_1 := abi_decode_bytes_calldata(add(4, offset), dataEnd)
+                value1 := value1_1
+                value2 := value2_1
+            }
+            function calldata_array_index_range_access_bytes_calldata(offset, length, startIndex, endIndex) -> offsetOut, lengthOut
+            {
+                if gt(startIndex, endIndex) { revert(0, 0) }
+                if gt(endIndex, length) { revert(0, 0) }
+                offsetOut := add(offset, startIndex)
+                lengthOut := sub(endIndex, startIndex)
+            }
+            /// @ast-id 85687 @src 66:364:802  "function or(uint256 offsets, bytes calldata data) public view returns(bool) {..."
+            function fun_or(var_offsets, var_data_85630_offset, var_data_85630_length) -> var
+            {
+                /// @src 66:450:466  "uint256 previous"
+                let var_previous := /** @src 66:152:3910  "contract PredicateHelper {..." */ 0
+                /// @src 66:476:774  "for (uint256 current; (current = uint32(offsets)) != 0; offsets >>= 32) {..."
+                for { }
+                /** @src 66:481:496  "uint256 current" */ 1
+                {
+                    /// @src 66:532:546  "offsets >>= 32"
+                    var_offsets := /** @src 66:152:3910  "contract PredicateHelper {..." */ shr(/** @src 66:544:546  "32" */ 0x20, /** @src 66:152:3910  "contract PredicateHelper {..." */ var_offsets)
+                }
+                /// @src 66:532:546  "offsets >>= 32"
+                {
+                    /// @src 66:152:3910  "contract PredicateHelper {..."
+                    let _1 := and(/** @src 66:509:524  "uint32(offsets)" */ var_offsets, /** @src 66:152:3910  "contract PredicateHelper {..." */ 0xffffffff)
+                    /// @src 66:498:530  "(current = uint32(offsets)) != 0"
+                    if iszero(_1) { break }
+                    /// @src 66:626:648  "data[previous:current]"
+                    let expr_offset, expr_85666_length := calldata_array_index_range_access_bytes_calldata(var_data_85630_offset, var_data_85630_length, var_previous, _1)
+                    /// @src 66:592:649  "_staticcallForUint(address(this), data[previous:current])"
+                    let expr_85667_component, expr_component := fun_staticcallForUint(/** @src 66:619:623  "this" */ address(), /** @src 66:592:649  "_staticcallForUint(address(this), data[previous:current])" */ expr_offset, expr_85666_length)
+                    /// @src 66:667:686  "success && res == 1"
+                    let expr := expr_85667_component
+                    if expr_85667_component
+                    {
+                        expr := /** @src 66:678:686  "res == 1" */ eq(expr_component, /** @src 66:685:686  "1" */ 0x01)
+                    }
+                    /// @src 66:663:732  "if (success && res == 1) {..."
+                    if expr
+                    {
+                        /// @src 66:706:717  "return true"
+                        var := /** @src 66:713:717  "true" */ 0x01
+                        /// @src 66:706:717  "return true"
+                        leave
+                    }
+                    /// @src 66:745:763  "previous = current"
+                    var_previous := _1
+                }
+                /// @src 66:783:795  "return false"
+                var := /** @src 66:152:3910  "contract PredicateHelper {..." */ 0
+            }
+            /// @ast-id 85750 @src 66:951:1391  "function and(uint256 offsets, bytes calldata data) public view returns(bool) {..."
+            function fun_and(var_offsets, var_data_85692_offset, var_data_length) -> var
+            {
+                /// @src 66:1038:1054  "uint256 previous"
+                let var_previous := /** @src 66:152:3910  "contract PredicateHelper {..." */ 0
+                /// @src 66:1064:1364  "for (uint256 current; (current = uint32(offsets)) != 0; offsets >>= 32) {..."
+                for { }
+                /** @src 66:1069:1084  "uint256 current" */ 1
+                {
+                    /// @src 66:1120:1134  "offsets >>= 32"
+                    var_offsets := /** @src 66:152:3910  "contract PredicateHelper {..." */ shr(/** @src 66:1132:1134  "32" */ 0x20, /** @src 66:152:3910  "contract PredicateHelper {..." */ var_offsets)
+                }
+                /// @src 66:1120:1134  "offsets >>= 32"
+                {
+                    /// @src 66:152:3910  "contract PredicateHelper {..."
+                    let _1 := and(/** @src 66:1097:1112  "uint32(offsets)" */ var_offsets, /** @src 66:152:3910  "contract PredicateHelper {..." */ 0xffffffff)
+                    /// @src 66:1086:1118  "(current = uint32(offsets)) != 0"
+                    if iszero(_1) { break }
+                    /// @src 66:1214:1236  "data[previous:current]"
+                    let expr_85728_offset, expr_length := calldata_array_index_range_access_bytes_calldata(var_data_85692_offset, var_data_length, var_previous, _1)
+                    /// @src 66:1180:1237  "_staticcallForUint(address(this), data[previous:current])"
+                    let expr_component, expr_component_1 := fun_staticcallForUint(/** @src 66:1207:1211  "this" */ address(), /** @src 66:1180:1237  "_staticcallForUint(address(this), data[previous:current])" */ expr_85728_offset, expr_length)
+                    /// @src 66:1255:1275  "!success || res != 1"
+                    let expr := /** @src 66:1255:1263  "!success" */ iszero(expr_component)
+                    /// @src 66:1255:1275  "!success || res != 1"
+                    if /** @src 66:152:3910  "contract PredicateHelper {..." */ iszero(/** @src 66:1255:1263  "!success" */ expr)
+                    /// @src 66:1255:1275  "!success || res != 1"
+                    {
+                        expr := /** @src 66:1267:1275  "res != 1" */ iszero(eq(expr_component_1, /** @src 66:1274:1275  "1" */ 0x01))
+                    }
+                    /// @src 66:1251:1322  "if (!success || res != 1) {..."
+                    if expr
+                    {
+                        /// @src 66:1295:1307  "return false"
+                        var := /** @src 66:152:3910  "contract PredicateHelper {..." */ 0
+                        /// @src 66:1295:1307  "return false"
+                        leave
+                    }
+                    /// @src 66:1335:1353  "previous = current"
+                    var_previous := _1
+                }
+                /// @src 66:1373:1384  "return true"
+                var := /** @src 66:1380:1384  "true" */ 0x01
+            }
+            /// @ast-id 85905 @src 66:3396:3908  "function _staticcallForUint(address target, bytes calldata data) internal view returns(bool success, uint256 res) {..."
+            function fun_staticcallForUint(var_target, var_data_offset, var_data_85896_length) -> var_success, var_res
+            {
+                /// @src 66:3497:3508  "uint256 res"
+                var_res := /** @src 66:152:3910  "contract PredicateHelper {..." */ 0
+                /// @src 66:3520:3902  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                let usr$ptr := mload(0x40)
+                calldatacopy(usr$ptr, var_data_offset, var_data_85896_length)
+                let var_success_1 := staticcall(gas(), var_target, usr$ptr, var_data_85896_length, /** @src 66:152:3910  "contract PredicateHelper {..." */ 0, /** @src 66:3520:3902  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x20)
+                var_success := and(var_success_1, eq(returndatasize(), 0x20))
+                if var_success
+                {
+                    var_res := mload(/** @src 66:152:3910  "contract PredicateHelper {..." */ 0)
+                }
+            }
+        }
+        data ".metadata" hex"a26469706673582212206fd25124b56cd6fde244ed1b7bc16050dce7c171d9385f13a2482bf23822eafc64736f6c63430008170033"
+    }
+}

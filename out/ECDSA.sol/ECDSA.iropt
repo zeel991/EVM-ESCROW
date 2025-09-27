@@ -1,0 +1,25 @@
+/// @use-src 121:"dependencies/solidity-utils-1/contracts/libraries/ECDSA.sol"
+object "ECDSA_96703" {
+    code {
+        {
+            /// @src 121:310:17771  "library ECDSA {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("ECDSA_96703_deployed")
+            codecopy(_1, dataoffset("ECDSA_96703_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 121:"dependencies/solidity-utils-1/contracts/libraries/ECDSA.sol"
+    object "ECDSA_96703_deployed" {
+        code {
+            {
+                /// @src 121:310:17771  "library ECDSA {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212205fa43c6b64347022a1ea59331e442b4e617d4b2c403266426b8517cab1dee23664736f6c63430008170033"
+    }
+}

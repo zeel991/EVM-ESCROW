@@ -1,0 +1,25 @@
+/// @use-src 109:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/Hashes.sol"
+object "Hashes_92077" {
+    code {
+        {
+            /// @src 109:110:950  "library Hashes {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("Hashes_92077_deployed")
+            codecopy(_1, dataoffset("Hashes_92077_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 109:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/Hashes.sol"
+    object "Hashes_92077_deployed" {
+        code {
+            {
+                /// @src 109:110:950  "library Hashes {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212202bf32204471a51ad57b48f8b594076fd77fc6b58a4f538bc507f77dbf574b61d64736f6c63430008170033"
+    }
+}

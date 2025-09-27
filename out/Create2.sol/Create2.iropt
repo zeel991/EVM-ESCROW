@@ -1,0 +1,25 @@
+/// @use-src 99:"dependencies/openzepplin-contracts-1/contracts/utils/Create2.sol"
+object "Create2_90612" {
+    code {
+        {
+            /// @src 99:533:4218  "library Create2 {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("Create2_90612_deployed")
+            codecopy(_1, dataoffset("Create2_90612_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 99:"dependencies/openzepplin-contracts-1/contracts/utils/Create2.sol"
+    object "Create2_90612_deployed" {
+        code {
+            {
+                /// @src 99:533:4218  "library Create2 {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220d136e9a9f17344a7834a00bfee8f1f4087b5cf5af919dfe15d5b008f8e86a3cb64736f6c63430008170033"
+    }
+}

@@ -1,0 +1,25 @@
+/// @use-src 105:"dependencies/openzepplin-contracts-1/contracts/utils/StorageSlot.sol"
+object "StorageSlot_91207" {
+    code {
+        {
+            /// @src 105:1407:4430  "library StorageSlot {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("StorageSlot_91207_deployed")
+            codecopy(_1, dataoffset("StorageSlot_91207_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 105:"dependencies/openzepplin-contracts-1/contracts/utils/StorageSlot.sol"
+    object "StorageSlot_91207_deployed" {
+        code {
+            {
+                /// @src 105:1407:4430  "library StorageSlot {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220785b948bab9f2644898b98e9f7d7bf8777c906cd40be3df09ce6fae4fbf461e064736f6c63430008170033"
+    }
+}

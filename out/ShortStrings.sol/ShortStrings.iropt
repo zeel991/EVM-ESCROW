@@ -1,0 +1,25 @@
+/// @use-src 104:"dependencies/openzepplin-contracts-1/contracts/utils/ShortStrings.sol"
+object "ShortStrings_91083" {
+    code {
+        {
+            /// @src 104:1255:4308  "library ShortStrings {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("ShortStrings_91083_deployed")
+            codecopy(_1, dataoffset("ShortStrings_91083_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 104:"dependencies/openzepplin-contracts-1/contracts/utils/ShortStrings.sol"
+    object "ShortStrings_91083_deployed" {
+        code {
+            {
+                /// @src 104:1255:4308  "library ShortStrings {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220bbf507c7a79ba61c3454fb654e65c2975e3d5b2b904807d5f82bfcc418c8dcbd64736f6c63430008170033"
+    }
+}

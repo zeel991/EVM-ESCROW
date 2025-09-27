@@ -1,0 +1,25 @@
+/// @use-src 14:"dependencies/cross-chain-swap-1/contracts/libraries/ImmutablesLib.sol"
+object "ImmutablesLib_1966" {
+    code {
+        {
+            /// @src 14:216:1138  "library ImmutablesLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("ImmutablesLib_1966_deployed")
+            codecopy(_1, dataoffset("ImmutablesLib_1966_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 14:"dependencies/cross-chain-swap-1/contracts/libraries/ImmutablesLib.sol"
+    object "ImmutablesLib_1966_deployed" {
+        code {
+            {
+                /// @src 14:216:1138  "library ImmutablesLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212200bf50510b341fd7892493697e08caeb655dce8ce5a834fa23844b169a9ae2d7364736f6c63430008170033"
+    }
+}

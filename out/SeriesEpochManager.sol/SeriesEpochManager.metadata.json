@@ -1,0 +1,202 @@
+{
+  "compiler": {
+    "version": "0.8.23+commit.f704f362"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "AdvanceEpochFailed"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "maker",
+            "type": "address",
+            "indexed": true
+          },
+          {
+            "internalType": "uint256",
+            "name": "series",
+            "type": "uint256",
+            "indexed": false
+          },
+          {
+            "internalType": "uint256",
+            "name": "newEpoch",
+            "type": "uint256",
+            "indexed": false
+          }
+        ],
+        "type": "event",
+        "name": "EpochIncreased",
+        "anonymous": false
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint96",
+            "name": "series",
+            "type": "uint96"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "advanceEpoch"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "maker",
+            "type": "address"
+          },
+          {
+            "internalType": "uint96",
+            "name": "series",
+            "type": "uint96"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "epoch",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "maker",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "series",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "makerEpoch",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "epochEquals",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint96",
+            "name": "series",
+            "type": "uint96"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "increaseEpoch"
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {
+        "epochEquals(address,uint256,uint256)": {
+          "returns": {
+            "_0": "Result True if `maker` has specified epoch. Otherwise, false"
+          }
+        }
+      },
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "advanceEpoch(uint96,uint256)": {
+          "notice": "Advances nonce by specified amount"
+        },
+        "epoch(address,uint96)": {
+          "notice": "Returns nonce for `maker` and `series`"
+        },
+        "epochEquals(address,uint256,uint256)": {
+          "notice": "Checks if `maker` has specified `makerEpoch` for `series`"
+        },
+        "increaseEpoch(uint96)": {
+          "notice": "Advances nonce by one"
+        }
+      },
+      "version": 1
+    }
+  },
+  "settings": {
+    "remappings": [
+      "@1inch/limit-order-protocol-contract/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "@1inch/limit-order-settlement/=dependencies/cross-chain-swap-1/lib/limit-order-settlement/",
+      "@1inch/solidity-utils/=dependencies/solidity-utils-1/",
+      "@openzeppelin/=dependencies/openzepplin-contracts-1/",
+      "cross-chain-swap-1/=dependencies/cross-chain-swap-1/",
+      "cross-chain-swap@1/=dependencies/cross-chain-swap-1/contracts/",
+      "ds-test/=dependencies/cross-chain-swap-1/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=dependencies/cross-chain-swap-1/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std-1.9.6/=dependencies/forge-std-1.9.6/src/",
+      "forge-std/=dependencies/cross-chain-swap-1/lib/forge-std/src/",
+      "forge-std@v1/=dependencies/forge-std-1.9.6/",
+      "limit-order-protocol-4.3.2/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-protocol/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "limit-order-protocol@4/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-settlement-1/=dependencies/limit-order-settlement-1/contracts/",
+      "limit-order-settlement/=dependencies/limit-order-settlement-1/",
+      "murky-1/=dependencies/murky-1/",
+      "murky/=dependencies/murky-1/",
+      "openzeppelin-contracts/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts-1/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts/=dependencies/openzepplin-contracts-1/",
+      "solidity-utils-1/=dependencies/solidity-utils-1/contracts/",
+      "solidity-utils/=dependencies/solidity-utils-1/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "dependencies/limit-order-protocol-4.3.2/contracts/helpers/SeriesEpochManager.sol": "SeriesEpochManager"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": {
+    "dependencies/limit-order-protocol-4.3.2/contracts/helpers/SeriesEpochManager.sol": {
+      "keccak256": "0xa0cf9372278023fe93a831a33167dc3b491034c81d6ce05deb63d2f30330f542",
+      "urls": [
+        "bzz-raw://65d2fd64230efbe4de4def65b08fa7c92aa55d9d267574565599e0af02a9029e",
+        "dweb:/ipfs/QmdsNjkVpAq8szVXTrwAP1pmCxta3VmHnM7iKnZhtYYYSb"
+      ],
+      "license": "MIT"
+    }
+  },
+  "version": 1
+}

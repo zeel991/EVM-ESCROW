@@ -1,0 +1,909 @@
+/// @use-src 82:"dependencies/limit-order-settlement-1/contracts/FeeBankCharger.sol", 87:"dependencies/limit-order-settlement-1/contracts/interfaces/IFeeBankCharger.sol"
+object "FeeBankCharger_88145" {
+    code {
+        {
+            /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+            let _1 := memoryguard(0xa0)
+            if callvalue() { revert(0, 0) }
+            let programSize := datasize("FeeBankCharger_88145")
+            let argSize := sub(codesize(), programSize)
+            let newFreePtr := add(_1, and(add(argSize, 31), not(31)))
+            let _2 := sub(shl(64, 1), 1)
+            if or(gt(newFreePtr, _2), lt(newFreePtr, _1))
+            {
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ shl(224, 0x4e487b71))
+                mstore(4, 0x41)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ 0x24)
+            }
+            let _3 := 64
+            mstore(_3, newFreePtr)
+            codecopy(_1, programSize, argSize)
+            if slt(sub(add(_1, argSize), _1), _3)
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+            let value := mload(_1)
+            let _4 := sub(shl(160, 1), 1)
+            let _5 := and(value, _4)
+            if iszero(eq(value, _5))
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+            let value_1 := mload(add(_1, 32))
+            let _6 := and(value_1, _4)
+            if iszero(eq(value_1, _6))
+            {
+                revert(/** @src -1:-1:-1 */ 0, 0)
+            }
+            /// @src 82:971:1005  "new FeeBank(this, feeToken, owner)"
+            let _7 := /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ mload(_3)
+            /// @src 82:971:1005  "new FeeBank(this, feeToken, owner)"
+            let _8 := datasize("FeeBank_87986")
+            let _9 := add(_7, _8)
+            if or(gt(_9, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ _2), /** @src 82:971:1005  "new FeeBank(this, feeToken, owner)" */ lt(_9, _7))
+            {
+                /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+                mstore(/** @src -1:-1:-1 */ 0, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ shl(224, 0x4e487b71))
+                mstore(4, 0x41)
+                revert(/** @src -1:-1:-1 */ 0, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ 0x24)
+            }
+            /// @src 82:971:1005  "new FeeBank(this, feeToken, owner)"
+            datacopy(_7, dataoffset("FeeBank_87986"), _8)
+            /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+            mstore(_9, /** @src 82:983:987  "this" */ address())
+            /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+            mstore(add(_9, 32), _5)
+            mstore(add(_9, _3), _6)
+            /// @src 82:971:1005  "new FeeBank(this, feeToken, owner)"
+            let expr_address := create(/** @src -1:-1:-1 */ 0, /** @src 82:971:1005  "new FeeBank(this, feeToken, owner)" */ _7, add(sub(/** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ _9, /** @src 82:971:1005  "new FeeBank(this, feeToken, owner)" */ _7), /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ 96))
+            /// @src 82:971:1005  "new FeeBank(this, feeToken, owner)"
+            if iszero(expr_address)
+            {
+                /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+                let pos := mload(_3)
+                returndatacopy(pos, /** @src -1:-1:-1 */ 0, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ returndatasize())
+                revert(pos, returndatasize())
+            }
+            /// @src 82:960:1005  "FEE_BANK = new FeeBank(this, feeToken, owner)"
+            mstore(128, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ and(/** @src 82:960:1005  "FEE_BANK = new FeeBank(this, feeToken, owner)" */ expr_address, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ _4))
+            let _10 := mload(_3)
+            let _11 := datasize("FeeBankCharger_88145_deployed")
+            codecopy(_10, dataoffset("FeeBankCharger_88145_deployed"), _11)
+            setimmutable(_10, "88007", mload(/** @src 82:960:1005  "FEE_BANK = new FeeBank(this, feeToken, owner)" */ 128))
+            /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+            return(_10, _11)
+        }
+    }
+    /// @use-src 82:"dependencies/limit-order-settlement-1/contracts/FeeBankCharger.sol"
+    object "FeeBankCharger_88145_deployed" {
+        code {
+            {
+                /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+                let _1 := memoryguard(0x80)
+                let _2 := 64
+                mstore(_2, _1)
+                if iszero(lt(calldatasize(), 4))
+                {
+                    switch shr(224, calldataload(0))
+                    case 0x2ce26aeb {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        mstore(_1, and(/** @src 82:603:637  "IFeeBank public immutable FEE_BANK" */ loadimmutable("88007"), /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ 0xffffffffffffffffffffffffffffffffffffffff))
+                        return(_1, 32)
+                    }
+                    case 0x3ee5ef1f {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0 := abi_decode_address()
+                        let _3 := 0xffffffffffffffffffffffffffffffffffffffff
+                        /// @src 82:819:882  "if (msg.sender != address(FEE_BANK)) revert OnlyFeeBankAccess()"
+                        if /** @src 82:823:854  "msg.sender != address(FEE_BANK)" */ iszero(eq(/** @src 82:823:833  "msg.sender" */ caller(), /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ and(/** @src 82:845:853  "FEE_BANK" */ loadimmutable("88007"), /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ _3)))
+                        /// @src 82:819:882  "if (msg.sender != address(FEE_BANK)) revert OnlyFeeBankAccess()"
+                        {
+                            /// @src 82:863:882  "OnlyFeeBankAccess()"
+                            let _4 := /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ mload(_2)
+                            /// @src 82:863:882  "OnlyFeeBankAccess()"
+                            mstore(_4, 74328175059481453437604231104437452444488494962329826054093404848904843821056)
+                            revert(_4, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ 4)
+                        }
+                        mstore(0, and(value0, _3))
+                        mstore(32, 0)
+                        let dataSlot := keccak256(0, _2)
+                        let sum := add(sload(dataSlot), calldataload(36))
+                        sstore(dataSlot, sum)
+                        let memPos := mload(_2)
+                        mstore(memPos, sum)
+                        return(memPos, 32)
+                    }
+                    case 0x5886216f {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        mstore(0, and(abi_decode_address(), 0xffffffffffffffffffffffffffffffffffffffff))
+                        mstore(32, 0)
+                        let _5 := sload(keccak256(0, _2))
+                        let memPos_1 := mload(_2)
+                        mstore(memPos_1, _5)
+                        return(memPos_1, 32)
+                    }
+                    case 0x85eda2de {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0_1 := abi_decode_address()
+                        let _6 := 0xffffffffffffffffffffffffffffffffffffffff
+                        /// @src 82:819:882  "if (msg.sender != address(FEE_BANK)) revert OnlyFeeBankAccess()"
+                        if /** @src 82:823:854  "msg.sender != address(FEE_BANK)" */ iszero(eq(/** @src 82:823:833  "msg.sender" */ caller(), /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ and(/** @src 82:845:853  "FEE_BANK" */ loadimmutable("88007"), /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ _6)))
+                        /// @src 82:819:882  "if (msg.sender != address(FEE_BANK)) revert OnlyFeeBankAccess()"
+                        {
+                            /// @src 82:863:882  "OnlyFeeBankAccess()"
+                            let _7 := /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ mload(_2)
+                            /// @src 82:863:882  "OnlyFeeBankAccess()"
+                            mstore(_7, 74328175059481453437604231104437452444488494962329826054093404848904843821056)
+                            revert(_7, /** @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..." */ 4)
+                        }
+                        mstore(0, and(value0_1, _6))
+                        mstore(32, 0)
+                        let dataSlot_1 := keccak256(0, _2)
+                        let _8 := sload(/** @src 82:1846:1881  "_creditAllowance[account] -= amount" */ dataSlot_1)
+                        /// @src 82:431:2673  "contract FeeBankCharger is IFeeBankCharger {..."
+                        let diff := sub(_8, calldataload(36))
+                        if gt(diff, _8)
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(4, 0x11)
+                            revert(0, 36)
+                        }
+                        sstore(dataSlot_1, diff)
+                        let memPos_2 := mload(_2)
+                        mstore(memPos_2, diff)
+                        return(memPos_2, 32)
+                    }
+                }
+                revert(0, 0)
+            }
+            function abi_decode_address() -> value
+            {
+                value := calldataload(4)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+            }
+        }
+        data ".metadata" hex"a26469706673582212206b35f3ce59d64a14ffaaf33a14b151b3bd2ff9ee1f4fec24ecd63d59750625e764736f6c63430008170033"
+    }
+    /// @use-src 81:"dependencies/limit-order-settlement-1/contracts/FeeBank.sol", 86:"dependencies/limit-order-settlement-1/contracts/interfaces/IFeeBank.sol", 88:"dependencies/openzepplin-contracts-1/contracts/access/Ownable.sol", 98:"dependencies/openzepplin-contracts-1/contracts/utils/Context.sol"
+    object "FeeBank_87986" {
+        code {
+            {
+                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                let _1 := memoryguard(0xc0)
+                if callvalue() { revert(0, 0) }
+                let programSize := datasize("FeeBank_87986")
+                let argSize := sub(codesize(), programSize)
+                let newFreePtr := add(_1, and(add(argSize, 31), not(31)))
+                if or(gt(newFreePtr, sub(shl(64, 1), 1)), lt(newFreePtr, _1))
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ shl(224, 0x4e487b71))
+                    mstore(4, 0x41)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0x24)
+                }
+                mstore(64, newFreePtr)
+                codecopy(_1, programSize, argSize)
+                if slt(sub(add(_1, argSize), _1), 96)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                let value := mload(_1)
+                let _2 := sub(shl(160, 1), 1)
+                if iszero(eq(value, and(value, _2)))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                let value_1 := mload(add(_1, 32))
+                let _3 := and(value_1, _2)
+                if iszero(eq(value_1, _3))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                let value_2 := mload(add(_1, 64))
+                let _4 := and(value_2, _2)
+                if iszero(eq(value_2, _4))
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 88:1269:1364  "if (initialOwner == address(0)) {..."
+                if /** @src 88:1273:1299  "initialOwner == address(0)" */ iszero(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _4)
+                /// @src 88:1269:1364  "if (initialOwner == address(0)) {..."
+                {
+                    /// @src 88:1322:1353  "OwnableInvalidOwner(address(0))"
+                    let _5 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(64)
+                    /// @src 88:1322:1353  "OwnableInvalidOwner(address(0))"
+                    mstore(_5, shl(224, 0x1e4fbdf7))
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    mstore(/** @src 88:1322:1353  "OwnableInvalidOwner(address(0))" */ add(_5, 4), /** @src -1:-1:-1 */ 0)
+                    /// @src 88:1322:1353  "OwnableInvalidOwner(address(0))"
+                    revert(_5, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 36)
+                }
+                let _6 := sload(/** @src -1:-1:-1 */ 0)
+                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                sstore(/** @src -1:-1:-1 */ 0, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ or(and(_6, not(sub(shl(160, 1), 1))), _4))
+                /// @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)"
+                let _7 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(64)
+                /// @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)"
+                log3(/** @src -1:-1:-1 */ 0, 0, /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ and(_6, _2), /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ _4)
+                /// @src 81:1163:1220  "if (address(feeToken) == address(0)) revert ZeroAddress()"
+                if /** @src 81:1167:1198  "address(feeToken) == address(0)" */ iszero(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _3)
+                /// @src 81:1163:1220  "if (address(feeToken) == address(0)) revert ZeroAddress()"
+                {
+                    /// @src 81:1207:1220  "ZeroAddress()"
+                    mstore(_7, shl(224, 0xd92e233d))
+                    revert(_7, 4)
+                }
+                /// @src 81:1230:1248  "_CHARGER = charger"
+                mstore(160, value)
+                /// @src 81:1258:1279  "_FEE_TOKEN = feeToken"
+                mstore(128, value_1)
+                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                let _8 := mload(64)
+                let _9 := datasize("FeeBank_87986_deployed")
+                codecopy(_8, dataoffset("FeeBank_87986_deployed"), _9)
+                setimmutable(_8, "87651", mload(/** @src 81:1258:1279  "_FEE_TOKEN = feeToken" */ 128))
+                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                setimmutable(_8, "87654", mload(/** @src 81:1230:1248  "_CHARGER = charger" */ 160))
+                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                return(_8, _9)
+            }
+        }
+        /// @use-src 81:"dependencies/limit-order-settlement-1/contracts/FeeBank.sol", 88:"dependencies/openzepplin-contracts-1/contracts/access/Ownable.sol", 98:"dependencies/openzepplin-contracts-1/contracts/utils/Context.sol", 122:"dependencies/solidity-utils-1/contracts/libraries/RevertReasonForwarder.sol", 123:"dependencies/solidity-utils-1/contracts/libraries/SafeERC20.sol", 125:"dependencies/solidity-utils-1/contracts/libraries/UniERC20.sol"
+        object "FeeBank_87986_deployed" {
+            code {
+                {
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    let _1 := 64
+                    mstore(_1, memoryguard(0x80))
+                    let _2 := 4
+                    if iszero(lt(calldatasize(), _2))
+                    {
+                        switch shr(224, calldataload(0))
+                        case 0x205c2878 {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _1) { revert(0, 0) }
+                            let value0 := abi_decode_address()
+                            let ret := /** @src 81:2739:2767  "_withdrawTo(account, amount)" */ fun_withdrawTo(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ value0, calldataload(36))
+                            let memPos := mload(_1)
+                            mstore(memPos, ret)
+                            return(memPos, 32)
+                        }
+                        case 0x2e1a7d4d {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                            /// @src 81:2533:2571  "return _withdrawTo(msg.sender, amount)"
+                            let var := /** @src 81:2540:2571  "_withdrawTo(msg.sender, amount)" */ fun_withdrawTo(/** @src 81:2552:2562  "msg.sender" */ caller(), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ calldataload(_2))
+                            let memPos_1 := mload(_1)
+                            mstore(memPos_1, var)
+                            return(memPos_1, 32)
+                        }
+                        case 0x2f4f21e2 {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _1) { revert(0, 0) }
+                            let value0_1 := abi_decode_address()
+                            let ret_1 := /** @src 81:1823:1851  "_depositFor(account, amount)" */ fun_depositFor(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ value0_1, calldataload(36))
+                            let memPos_2 := mload(_1)
+                            mstore(memPos_2, ret_1)
+                            return(memPos_2, 32)
+                        }
+                        case 0x32d323a5 {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 96) { revert(0, 0) }
+                            let value0_2 := abi_decode_address()
+                            let offset := calldataload(68)
+                            if gt(offset, 0xffffffffffffffff) { revert(0, 0) }
+                            let value2, value3 := abi_decode_bytes_calldata(add(_2, offset), calldatasize())
+                            let ret_2 := fun_depositForWithPermit(value0_2, calldataload(36), value2, value3)
+                            let memPos_3 := mload(_1)
+                            mstore(memPos_3, ret_2)
+                            return(memPos_3, 32)
+                        }
+                        case 0x5886216f {
+                            if callvalue() { revert(0, 0) }
+                            let _3 := 32
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _3) { revert(0, 0) }
+                            let value0_3 := abi_decode_address()
+                            let _4 := 0xffffffffffffffffffffffffffffffffffffffff
+                            /// @src 81:1446:1479  "_CHARGER.availableCredit(account)"
+                            let _5 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(_1)
+                            /// @src 81:1446:1479  "_CHARGER.availableCredit(account)"
+                            mstore(_5, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0x5886216f00000000000000000000000000000000000000000000000000000000)
+                            mstore(/** @src 81:1446:1479  "_CHARGER.availableCredit(account)" */ add(_5, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _2), and(value0_3, _4))
+                            /// @src 81:1446:1479  "_CHARGER.availableCredit(account)"
+                            let _6 := staticcall(gas(), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ and(/** @src 81:1446:1454  "_CHARGER" */ loadimmutable("87654"), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _4), /** @src 81:1446:1479  "_CHARGER.availableCredit(account)" */ _5, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 36, /** @src 81:1446:1479  "_CHARGER.availableCredit(account)" */ _5, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _3)
+                            /// @src 81:1446:1479  "_CHARGER.availableCredit(account)"
+                            if iszero(_6)
+                            {
+                                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                                let pos := mload(_1)
+                                returndatacopy(pos, 0, returndatasize())
+                                revert(pos, returndatasize())
+                            }
+                            /// @src 81:1446:1479  "_CHARGER.availableCredit(account)"
+                            let expr := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0
+                            /// @src 81:1446:1479  "_CHARGER.availableCredit(account)"
+                            if _6
+                            {
+                                let _7 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _3
+                                /// @src 81:1446:1479  "_CHARGER.availableCredit(account)"
+                                if gt(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _3, /** @src 81:1446:1479  "_CHARGER.availableCredit(account)" */ returndatasize()) { _7 := returndatasize() }
+                                finalize_allocation(_5, _7)
+                                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                                if slt(sub(/** @src 81:1446:1479  "_CHARGER.availableCredit(account)" */ add(_5, _7), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _5), _3) { revert(0, 0) }
+                                /// @src 81:1446:1479  "_CHARGER.availableCredit(account)"
+                                expr := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(_5)
+                            }
+                            let memPos_4 := mload(_1)
+                            mstore(memPos_4, expr)
+                            return(memPos_4, _3)
+                        }
+                        case 0x715018a6 {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                            /// @src 88:1500:1562  "modifier onlyOwner() {..."
+                            fun_checkOwner()
+                            /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                            let _8 := sload(0)
+                            sstore(0, and(_8, 0xffffffffffffffffffffffff0000000000000000000000000000000000000000))
+                            /// @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)"
+                            log3(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0, 0, /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ and(_8, 0xffffffffffffffffffffffffffffffffffffffff), 0)
+                            return(0, 0)
+                        }
+                        case 0x78e3214f {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _1) { revert(0, 0) }
+                            let value := calldataload(_2)
+                            let _9 := and(value, 0xffffffffffffffffffffffffffffffffffffffff)
+                            if iszero(eq(value, _9)) { revert(0, 0) }
+                            let value_1 := calldataload(36)
+                            /// @src 88:1500:1562  "modifier onlyOwner() {..."
+                            fun_checkOwner()
+                            /// @src 125:2174:2586  "if (amount > 0) {..."
+                            if /** @src 125:2178:2188  "amount > 0" */ iszero(iszero(value_1))
+                            /// @src 125:2174:2586  "if (amount > 0) {..."
+                            {
+                                /// @src 125:1195:1242  "token == _ZERO_ADDRESS || token == _ETH_ADDRESS"
+                                let expr_1 := /** @src 125:1195:1217  "token == _ZERO_ADDRESS" */ iszero(_9)
+                                /// @src 125:1195:1242  "token == _ZERO_ADDRESS || token == _ETH_ADDRESS"
+                                if iszero(expr_1)
+                                {
+                                    expr_1 := /** @src 125:1221:1242  "token == _ETH_ADDRESS" */ eq(_9, /** @src 125:832:874  "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE" */ 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee)
+                                }
+                                /// @src 125:2204:2576  "if (isETH(token)) {..."
+                                switch /** @src 125:2208:2220  "isETH(token)" */ expr_1
+                                case /** @src 125:2204:2576  "if (isETH(token)) {..." */ 0 {
+                                    /// @src 125:2531:2561  "token.safeTransfer(to, amount)"
+                                    fun_safeTransfer(value, /** @src 81:4865:4875  "msg.sender" */ caller(), /** @src 125:2531:2561  "token.safeTransfer(to, amount)" */ value_1)
+                                }
+                                default /// @src 125:2204:2576  "if (isETH(token)) {..."
+                                {
+                                    /// @src 125:2240:2304  "if (address(this).balance < amount) revert InsufficientBalance()"
+                                    if /** @src 125:2244:2274  "address(this).balance < amount" */ lt(/** @src 125:2244:2265  "address(this).balance" */ selfbalance(), /** @src 125:2244:2274  "address(this).balance < amount" */ value_1)
+                                    /// @src 125:2240:2304  "if (address(this).balance < amount) revert InsufficientBalance()"
+                                    {
+                                        /// @src 125:2283:2304  "InsufficientBalance()"
+                                        let _10 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(_1)
+                                        /// @src 125:2283:2304  "InsufficientBalance()"
+                                        mstore(_10, 110743273496371374632994135140998895989701373770681279250997989510589964091392)
+                                        revert(_10, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _2)
+                                    }
+                                    /// @src 125:2408:2434  "to.call{value: amount}(\"\")"
+                                    let expr_component := call(gas(), /** @src 81:4865:4875  "msg.sender" */ caller(), /** @src 125:2408:2434  "to.call{value: amount}(\"\")" */ value_1, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0, 0, 0, 0)
+                                    switch returndatasize()
+                                    case 0 { }
+                                    default {
+                                        let _11 := returndatasize()
+                                        if gt(_11, 0xffffffffffffffff)
+                                        {
+                                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                                            mstore(_2, 0x41)
+                                            revert(0, 36)
+                                        }
+                                        let memPtr := mload(_1)
+                                        finalize_allocation(memPtr, add(and(add(_11, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0), 32))
+                                        mstore(memPtr, _11)
+                                        returndatacopy(add(memPtr, 32), 0, returndatasize())
+                                    }
+                                    /// @src 125:2452:2492  "if (!success) revert ETHTransferFailed()"
+                                    if /** @src 125:2456:2464  "!success" */ iszero(expr_component)
+                                    /// @src 125:2452:2492  "if (!success) revert ETHTransferFailed()"
+                                    {
+                                        /// @src 125:2473:2492  "ETHTransferFailed()"
+                                        let _12 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(_1)
+                                        /// @src 125:2473:2492  "ETHTransferFailed()"
+                                        mstore(_12, 80139019785921233838021937748306483835483991986386859617900773619338015932416)
+                                        revert(_12, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _2)
+                                    }
+                                }
+                            }
+                            return(0, 0)
+                        }
+                        case 0x8da5cb5b {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                            let value_2 := and(sload(0), 0xffffffffffffffffffffffffffffffffffffffff)
+                            let memPos_5 := mload(_1)
+                            mstore(memPos_5, value_2)
+                            return(memPos_5, 32)
+                        }
+                        case 0x97a2cb64 {
+                            if callvalue() { revert(0, 0) }
+                            let _13 := 32
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _13) { revert(0, 0) }
+                            let offset_1 := calldataload(_2)
+                            let _14 := 0xffffffffffffffff
+                            if gt(offset_1, _14) { revert(0, 0) }
+                            if iszero(slt(add(offset_1, 35), calldatasize())) { revert(0, 0) }
+                            let length := calldataload(add(_2, offset_1))
+                            if gt(length, _14) { revert(0, 0) }
+                            let _15 := 36
+                            let _16 := 5
+                            if gt(add(add(offset_1, shl(5, length)), 36), calldatasize()) { revert(0, 0) }
+                            /// @src 88:1500:1562  "modifier onlyOwner() {..."
+                            fun_checkOwner()
+                            /// @src 88:1554:1555  "_"
+                            let var_totalAccountFees := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0
+                            /// @src 81:3197:3210  "uint256 i = 0"
+                            let var_i := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0
+                            let _17 := 0xffffffffffffffffffffffffffffffffffffffff
+                            let _18 := and(/** @src 81:3397:3405  "_CHARGER" */ loadimmutable("87654"), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _17)
+                            /// @src 81:3192:3637  "for (uint256 i = 0; i < accountsLength; ++i) {..."
+                            for { }
+                            /** @src 81:3212:3230  "i < accountsLength" */ lt(var_i, length)
+                            /// @src 81:3197:3210  "uint256 i = 0"
+                            {
+                                /// @src 81:3232:3235  "++i"
+                                var_i := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ add(/** @src 81:3232:3235  "++i" */ var_i, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 1)
+                            }
+                            /// @src 81:3232:3235  "++i"
+                            {
+                                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                                let value_3 := calldataload(add(add(offset_1, shl(_16, var_i)), _15))
+                                let _19 := and(value_3, _17)
+                                if iszero(eq(value_3, _19)) { revert(0, 0) }
+                                mstore(0, _19)
+                                let _20 := 1
+                                mstore(_13, _20)
+                                let _21 := sload(keccak256(0, _1))
+                                /// @src 81:3397:3430  "_CHARGER.availableCredit(account)"
+                                let _22 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(_1)
+                                /// @src 81:3397:3430  "_CHARGER.availableCredit(account)"
+                                mstore(_22, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0x5886216f00000000000000000000000000000000000000000000000000000000)
+                                mstore(/** @src 81:3397:3430  "_CHARGER.availableCredit(account)" */ add(_22, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _2), _19)
+                                /// @src 81:3397:3430  "_CHARGER.availableCredit(account)"
+                                let _23 := staticcall(gas(), _18, _22, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _15, /** @src 81:3397:3430  "_CHARGER.availableCredit(account)" */ _22, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _13)
+                                /// @src 81:3397:3430  "_CHARGER.availableCredit(account)"
+                                if iszero(_23)
+                                {
+                                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                                    let pos_1 := mload(_1)
+                                    returndatacopy(pos_1, 0, returndatasize())
+                                    revert(pos_1, returndatasize())
+                                }
+                                /// @src 81:3397:3430  "_CHARGER.availableCredit(account)"
+                                let expr_2 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0
+                                /// @src 81:3397:3430  "_CHARGER.availableCredit(account)"
+                                if _23
+                                {
+                                    let _24 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _13
+                                    /// @src 81:3397:3430  "_CHARGER.availableCredit(account)"
+                                    if gt(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _13, /** @src 81:3397:3430  "_CHARGER.availableCredit(account)" */ returndatasize()) { _24 := returndatasize() }
+                                    finalize_allocation(_22, _24)
+                                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                                    if slt(sub(/** @src 81:3397:3430  "_CHARGER.availableCredit(account)" */ add(_22, _24), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _22), _13) { revert(0, 0) }
+                                    /// @src 81:3397:3430  "_CHARGER.availableCredit(account)"
+                                    expr_2 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(_22)
+                                }
+                                mstore(0, _19)
+                                mstore(_13, _20)
+                                sstore(keccak256(0, _1), expr_2)
+                                /// @src 81:3510:3563  "totalAccountFees += accountDeposit - availableCredit_"
+                                var_totalAccountFees := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ add(/** @src 81:3510:3563  "totalAccountFees += accountDeposit - availableCredit_" */ var_totalAccountFees, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ sub(/** @src 81:3530:3563  "accountDeposit - availableCredit_" */ _21, expr_2))
+                            }
+                            /// @src 81:3692:3708  "totalAccountFees"
+                            fun_safeTransfer(/** @src 81:3656:3666  "_FEE_TOKEN" */ loadimmutable("87651"), /** @src 81:3680:3690  "msg.sender" */ caller(), /** @src 81:3692:3708  "totalAccountFees" */ var_totalAccountFees)
+                            /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                            let memPos_6 := mload(_1)
+                            mstore(memPos_6, var_totalAccountFees)
+                            return(memPos_6, _13)
+                        }
+                        case 0xb6b55f25 {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                            /// @src 81:1617:1655  "return _depositFor(msg.sender, amount)"
+                            let var_1 := /** @src 81:1624:1655  "_depositFor(msg.sender, amount)" */ fun_depositFor(/** @src 81:1636:1646  "msg.sender" */ caller(), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ calldataload(_2))
+                            let memPos_7 := mload(_1)
+                            mstore(memPos_7, var_1)
+                            return(memPos_7, 32)
+                        }
+                        case 0xbfe91734 {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _1) { revert(0, 0) }
+                            let offset_2 := calldataload(36)
+                            if gt(offset_2, 0xffffffffffffffff) { revert(0, 0) }
+                            let value1, value2_1 := abi_decode_bytes_calldata(add(_2, offset_2), calldatasize())
+                            let ret_3 := /** @src 81:2039:2087  "depositForWithPermit(msg.sender, amount, permit)" */ fun_depositForWithPermit(/** @src 81:2060:2070  "msg.sender" */ caller(), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ calldataload(_2), value1, value2_1)
+                            let memPos_8 := mload(_1)
+                            mstore(memPos_8, ret_3)
+                            return(memPos_8, 32)
+                        }
+                        case 0xf2fde38b {
+                            if callvalue() { revert(0, 0) }
+                            if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                            let value0_4 := abi_decode_address()
+                            /// @src 88:1500:1562  "modifier onlyOwner() {..."
+                            fun_checkOwner()
+                            /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                            let _25 := 0xffffffffffffffffffffffffffffffffffffffff
+                            let _26 := and(/** @src 88:2627:2649  "newOwner == address(0)" */ value0_4, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _25)
+                            /// @src 88:2623:2714  "if (newOwner == address(0)) {..."
+                            if /** @src 88:2627:2649  "newOwner == address(0)" */ iszero(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _26)
+                            /// @src 88:2623:2714  "if (newOwner == address(0)) {..."
+                            {
+                                /// @src 88:2672:2703  "OwnableInvalidOwner(address(0))"
+                                let _27 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(_1)
+                                /// @src 88:2672:2703  "OwnableInvalidOwner(address(0))"
+                                mstore(_27, 13710277464781854216000659759875001615964737203828340066645871065499466465280)
+                                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                                mstore(/** @src 88:2672:2703  "OwnableInvalidOwner(address(0))" */ add(_27, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _2), 0)
+                                /// @src 88:2672:2703  "OwnableInvalidOwner(address(0))"
+                                revert(_27, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 36)
+                            }
+                            let _28 := sload(0)
+                            sstore(0, or(and(_28, 0xffffffffffffffffffffffff0000000000000000000000000000000000000000), _26))
+                            /// @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)"
+                            log3(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0, 0, /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ and(_28, _25), /** @src 88:3052:3092  "OwnershipTransferred(oldOwner, newOwner)" */ _26)
+                            /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                            return(0, 0)
+                        }
+                    }
+                    revert(0, 0)
+                }
+                function abi_decode_address() -> value
+                {
+                    value := calldataload(4)
+                    if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+                }
+                function abi_decode_bytes_calldata(offset, end) -> arrayPos, length
+                {
+                    if iszero(slt(add(offset, 0x1f), end)) { revert(0, 0) }
+                    length := calldataload(offset)
+                    if gt(length, 0xffffffffffffffff) { revert(0, 0) }
+                    arrayPos := add(offset, 0x20)
+                    if gt(add(add(offset, length), 0x20), end) { revert(0, 0) }
+                }
+                /// @ast-id 87781 @src 81:2168:2400  "function depositForWithPermit(..."
+                function fun_depositForWithPermit(var_account, var_amount, var_permit_offset, var_permit_length) -> var
+                {
+                    /// @src 81:2319:2329  "_FEE_TOKEN"
+                    let _1 := loadimmutable("87651")
+                    /// @src 123:11688:11739  "tryPermit(token, msg.sender, address(this), permit)"
+                    let var_success := /** @src -1:-1:-1 */ 0
+                    /// @src 123:15145:15165  "_getPermit2Address()"
+                    let var_permit2 := /** @src -1:-1:-1 */ 0
+                    /// @src 123:26489:26968  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    switch chainid()
+                    case 324 {
+                        var_permit2 := 0x225e31d15943971f47ad3022f714fa
+                    }
+                    case 300 {
+                        var_permit2 := 0x225e31d15943971f47ad3022f714fa
+                    }
+                    case 260 {
+                        var_permit2 := 0x225e31d15943971f47ad3022f714fa
+                    }
+                    default {
+                        var_permit2 := 0x22d473030f116ddee9f6b43ac78ba3
+                    }
+                    /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    let usr$ptr := mload(0x40)
+                    switch var_permit_length
+                    case 100 {
+                        mstore(usr$ptr, /** @src 123:15265:15293  "IERC20Permit.permit.selector" */ 0xd505accf00000000000000000000000000000000000000000000000000000000)
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        mstore(add(usr$ptr, 0x04), /** @src 123:11705:11715  "msg.sender" */ caller())
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        mstore(add(usr$ptr, 0x24), /** @src 123:11725:11729  "this" */ address())
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        let usr$vs := calldataload(add(var_permit_offset, 0x44))
+                        calldatacopy(add(usr$ptr, 0x44), var_permit_offset, 0x20)
+                        mstore(add(usr$ptr, 0x64), add(shr(224, calldataload(add(var_permit_offset, 0x20))), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))
+                        mstore(add(usr$ptr, 0x84), add(27, shr(255, usr$vs)))
+                        calldatacopy(add(usr$ptr, 0xa4), add(var_permit_offset, 0x24), 0x20)
+                        mstore(add(usr$ptr, 0xc4), and(usr$vs, 0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))
+                        var_success := call(gas(), _1, /** @src -1:-1:-1 */ 0, /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$ptr, 0xe4, /** @src -1:-1:-1 */ 0, 0)
+                    }
+                    case /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 72 {
+                        mstore(usr$ptr, /** @src 123:15330:15360  "IDaiLikePermit.permit.selector" */ 0x8fcbaf0c00000000000000000000000000000000000000000000000000000000)
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        mstore(add(usr$ptr, 0x04), /** @src 123:11705:11715  "msg.sender" */ caller())
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        mstore(add(usr$ptr, 0x24), /** @src 123:11725:11729  "this" */ address())
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        let usr$vs_1 := calldataload(add(var_permit_offset, 0x28))
+                        mstore(add(usr$ptr, 0x44), shr(224, calldataload(var_permit_offset)))
+                        mstore(add(usr$ptr, 0x64), add(shr(224, calldataload(add(var_permit_offset, 0x04))), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))
+                        mstore(add(usr$ptr, 0x84), true)
+                        mstore(add(usr$ptr, 0xa4), add(27, shr(255, usr$vs_1)))
+                        calldatacopy(add(usr$ptr, 0xc4), add(var_permit_offset, 0x08), 0x20)
+                        mstore(add(usr$ptr, 0xe4), and(usr$vs_1, 0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))
+                        var_success := call(gas(), _1, /** @src -1:-1:-1 */ 0, /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$ptr, 0x104, /** @src -1:-1:-1 */ 0, 0)
+                    }
+                    case /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 224 {
+                        mstore(usr$ptr, /** @src 123:15265:15293  "IERC20Permit.permit.selector" */ 0xd505accf00000000000000000000000000000000000000000000000000000000)
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        calldatacopy(add(usr$ptr, 0x04), var_permit_offset, 224)
+                        var_success := call(gas(), _1, /** @src -1:-1:-1 */ 0, /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$ptr, 0xe4, /** @src -1:-1:-1 */ 0, 0)
+                    }
+                    case /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 256 {
+                        mstore(usr$ptr, /** @src 123:15330:15360  "IDaiLikePermit.permit.selector" */ 0x8fcbaf0c00000000000000000000000000000000000000000000000000000000)
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        calldatacopy(add(usr$ptr, 0x04), var_permit_offset, 256)
+                        var_success := call(gas(), _1, /** @src -1:-1:-1 */ 0, /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$ptr, 0x104, /** @src -1:-1:-1 */ 0, 0)
+                    }
+                    case /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 96 {
+                        mstore(usr$ptr, /** @src 123:15395:15419  "IPermit2.permit.selector" */ 0x2b67b57000000000000000000000000000000000000000000000000000000000)
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        mstore(add(usr$ptr, 0x04), /** @src 123:11705:11715  "msg.sender" */ caller())
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        mstore(add(usr$ptr, 0x24), _1)
+                        calldatacopy(add(usr$ptr, 0x50), var_permit_offset, 0x14)
+                        let _2 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+                        let _3 := 0xffffffffffff
+                        mstore(add(usr$ptr, 0x64), and(_3, add(shr(224, calldataload(add(var_permit_offset, 0x14))), _2)))
+                        mstore(add(usr$ptr, 0x84), shr(224, calldataload(add(var_permit_offset, 0x18))))
+                        mstore(add(usr$ptr, 0xa4), /** @src 123:11725:11729  "this" */ address())
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        mstore(add(usr$ptr, 0xc4), and(_3, add(shr(224, calldataload(add(var_permit_offset, 0x1c))), _2)))
+                        mstore(add(usr$ptr, 0xe4), 0x100)
+                        mstore(add(usr$ptr, 0x104), 0x40)
+                        calldatacopy(add(usr$ptr, 0x124), add(var_permit_offset, 0x20), 0x20)
+                        calldatacopy(add(usr$ptr, 0x144), add(var_permit_offset, 0x40), 0x20)
+                        var_success := call(gas(), var_permit2, /** @src -1:-1:-1 */ 0, /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$ptr, 0x164, /** @src -1:-1:-1 */ 0, 0)
+                    }
+                    case /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 352 {
+                        mstore(usr$ptr, /** @src 123:15395:15419  "IPermit2.permit.selector" */ 0x2b67b57000000000000000000000000000000000000000000000000000000000)
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        calldatacopy(add(usr$ptr, 0x04), var_permit_offset, 352)
+                        var_success := call(gas(), var_permit2, /** @src -1:-1:-1 */ 0, /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$ptr, 0x164, /** @src -1:-1:-1 */ 0, 0)
+                    }
+                    default /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    {
+                        mstore(usr$ptr, /** @src 123:15460:15490  "IERC7597Permit.permit.selector" */ 0x9fd5a6cf00000000000000000000000000000000000000000000000000000000)
+                        /// @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                        calldatacopy(add(usr$ptr, 0x04), var_permit_offset, var_permit_length)
+                        var_success := call(gas(), _1, /** @src -1:-1:-1 */ 0, /** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$ptr, add(var_permit_length, 0x04), /** @src -1:-1:-1 */ 0, 0)
+                    }
+                    /// @src 123:11683:11773  "if (!tryPermit(token, msg.sender, address(this), permit)) RevertReasonForwarder.reRevert()"
+                    if /** @src 123:11687:11739  "!tryPermit(token, msg.sender, address(this), permit)" */ iszero(/** @src 123:11688:11739  "tryPermit(token, msg.sender, address(this), permit)" */ var_success)
+                    /// @src 123:11683:11773  "if (!tryPermit(token, msg.sender, address(this), permit)) RevertReasonForwarder.reRevert()"
+                    {
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        let pos := mload(/** @src 123:15500:22448  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x40)
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        returndatacopy(pos, /** @src -1:-1:-1 */ 0, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ returndatasize())
+                        revert(pos, returndatasize())
+                    }
+                    /// @src 81:2358:2393  "return _depositFor(account, amount)"
+                    var := /** @src 81:2365:2393  "_depositFor(account, amount)" */ fun_depositFor(var_account, var_amount)
+                }
+                /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                function finalize_allocation(memPtr, size)
+                {
+                    let newFreePtr := add(memPtr, and(add(size, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0))
+                    if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                    {
+                        mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                        mstore(4, 0x41)
+                        revert(0, 0x24)
+                    }
+                    mstore(64, newFreePtr)
+                }
+                function abi_encode_address_uint256(headStart, value0, value1) -> tail
+                {
+                    tail := add(headStart, 64)
+                    mstore(headStart, and(value0, 0xffffffffffffffffffffffffffffffffffffffff))
+                    mstore(add(headStart, 32), value1)
+                }
+                /// @ast-id 87962 @src 81:4187:4573  "function _withdrawTo(address account, uint256 amount) internal returns (uint256 totalAvailableCredit) {..."
+                function fun_withdrawTo(var_account, var_amount) -> var_totalAvailableCredit
+                {
+                    /// @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)"
+                    let _1 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(64)
+                    /// @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)"
+                    mstore(_1, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0x85eda2de00000000000000000000000000000000000000000000000000000000)
+                    /// @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)"
+                    let _2 := call(gas(), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ and(/** @src 81:4322:4330  "_CHARGER" */ loadimmutable("87654"), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff), /** @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)" */ 0, _1, sub(abi_encode_address_uint256(add(_1, 4), /** @src 81:4355:4365  "msg.sender" */ caller(), /** @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)" */ var_amount), _1), _1, 32)
+                    if iszero(_2)
+                    {
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        let pos := mload(64)
+                        returndatacopy(pos, /** @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)" */ 0, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ returndatasize())
+                        revert(pos, returndatasize())
+                    }
+                    /// @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)"
+                    let expr := 0
+                    if _2
+                    {
+                        let _3 := 32
+                        if gt(32, returndatasize()) { _3 := returndatasize() }
+                        finalize_allocation(_1, _3)
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        if slt(sub(/** @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)" */ add(_1, _3), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _1), /** @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)" */ 32)
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        {
+                            revert(/** @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)" */ 0, 0)
+                        }
+                        expr := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(_1)
+                    }
+                    /// @src 81:4299:4374  "totalAvailableCredit = _CHARGER.decreaseAvailableCredit(msg.sender, amount)"
+                    var_totalAvailableCredit := expr
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    mstore(/** @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)" */ 0, /** @src 81:4355:4365  "msg.sender" */ caller())
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    mstore(/** @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)" */ 32, /** @src 81:4408:4424  "_accountDeposits" */ 0x01)
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    let dataSlot := keccak256(/** @src 81:4322:4374  "_CHARGER.decreaseAvailableCredit(msg.sender, amount)" */ 0, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 64)
+                    sstore(dataSlot, sub(sload(/** @src 81:4408:4446  "_accountDeposits[msg.sender] -= amount" */ dataSlot), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ var_amount))
+                    /// @src 81:4559:4565  "amount"
+                    fun_safeTransfer(/** @src 81:4526:4536  "_FEE_TOKEN" */ loadimmutable("87651"), /** @src 81:4559:4565  "amount" */ var_account, var_amount)
+                }
+                /// @ast-id 87928 @src 81:3722:4181  "function _depositFor(address account, uint256 amount) internal returns (uint256 totalAvailableCredit) {..."
+                function fun_depositFor(var_account, var_amount) -> var_totalAvailableCredit
+                {
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    let _1 := 0xffffffffffffffffffffffffffffffffffffffff
+                    let _2 := and(/** @src 81:3838:3859  "account == address(0)" */ var_account, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _1)
+                    /// @src 81:3834:3881  "if (account == address(0)) revert ZeroAddress()"
+                    if /** @src 81:3838:3859  "account == address(0)" */ iszero(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _2)
+                    /// @src 81:3834:3881  "if (account == address(0)) revert ZeroAddress()"
+                    {
+                        /// @src 81:3868:3881  "ZeroAddress()"
+                        let _3 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(64)
+                        /// @src 81:3868:3881  "ZeroAddress()"
+                        mstore(_3, 98233406313227496322093762137447883647064756579170498572149413615135132483584)
+                        revert(_3, 4)
+                    }
+                    /// @src 81:3891:3901  "_FEE_TOKEN"
+                    let _address := loadimmutable("87651")
+                    /// @src 123:4836:4848  "bool success"
+                    let var_success := /** @src 81:3857:3858  "0" */ 0x00
+                    /// @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    let usr$data := mload(0x40)
+                    mstore(usr$data, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0x23b872dd00000000000000000000000000000000000000000000000000000000)
+                    /// @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    mstore(add(usr$data, 0x04), /** @src 81:3919:3929  "msg.sender" */ caller())
+                    /// @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    mstore(add(usr$data, 0x24), /** @src 81:3939:3943  "this" */ address())
+                    /// @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    mstore(add(usr$data, 0x44), var_amount)
+                    let _4 := 0x20
+                    var_success := call(gas(), _address, /** @src 81:3857:3858  "0" */ 0x00, /** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$data, 0x64, /** @src 81:3857:3858  "0" */ 0x00, /** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ _4)
+                    if var_success
+                    {
+                        switch returndatasize()
+                        case 0 {
+                            var_success := iszero(iszero(extcodesize(_address)))
+                        }
+                        default {
+                            var_success := and(gt(returndatasize(), 31), eq(mload(/** @src 81:3857:3858  "0" */ 0x00), /** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 1))
+                        }
+                    }
+                    /// @src 123:5513:5558  "if (!success) revert SafeTransferFromFailed()"
+                    if /** @src 123:5517:5525  "!success" */ iszero(var_success)
+                    /// @src 123:5513:5558  "if (!success) revert SafeTransferFromFailed()"
+                    {
+                        /// @src 123:5534:5558  "SafeTransferFromFailed()"
+                        let _5 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(/** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x40)
+                        /// @src 123:5534:5558  "SafeTransferFromFailed()"
+                        mstore(_5, 110374166187588801913946698976126249490110510634612352977647251556744850046976)
+                        revert(_5, /** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x04)
+                    }
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    mstore(/** @src 81:3857:3858  "0" */ 0x00, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _2)
+                    mstore(/** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ _4, /** @src 81:3987:4003  "_accountDeposits" */ 0x01)
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    let dataSlot := keccak256(/** @src 81:3857:3858  "0" */ 0x00, /** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x40)
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    sstore(dataSlot, add(sload(/** @src 81:3987:4022  "_accountDeposits[account] += amount" */ dataSlot), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ var_amount))
+                    /// @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)"
+                    let _6 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(/** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x40)
+                    /// @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)"
+                    mstore(_6, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0x3ee5ef1f00000000000000000000000000000000000000000000000000000000)
+                    /// @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)"
+                    let _7 := call(gas(), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ and(/** @src 81:4125:4133  "_CHARGER" */ loadimmutable("87654"), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _1), /** @src 81:3857:3858  "0" */ 0x00, /** @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)" */ _6, sub(abi_encode_address_uint256(add(_6, /** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x04), /** @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)" */ var_account, var_amount), _6), _6, /** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ _4)
+                    /// @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)"
+                    if iszero(_7)
+                    {
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        let pos := mload(/** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x40)
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        returndatacopy(pos, /** @src 81:3857:3858  "0" */ 0x00, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ returndatasize())
+                        revert(pos, returndatasize())
+                    }
+                    /// @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)"
+                    let expr := /** @src 81:3857:3858  "0" */ 0x00
+                    /// @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)"
+                    if _7
+                    {
+                        let _8 := /** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ _4
+                        /// @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)"
+                        if gt(/** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ _4, /** @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)" */ returndatasize()) { _8 := returndatasize() }
+                        finalize_allocation(_6, _8)
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        if slt(sub(/** @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)" */ add(_6, _8), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ _6), /** @src 123:4858:5504  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ _4)
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        {
+                            revert(/** @src 81:3857:3858  "0" */ 0x00, 0x00)
+                        }
+                        /// @src 81:4125:4174  "_CHARGER.increaseAvailableCredit(account, amount)"
+                        expr := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(_6)
+                    }
+                    /// @src 81:4102:4174  "totalAvailableCredit = _CHARGER.increaseAvailableCredit(account, amount)"
+                    var_totalAvailableCredit := expr
+                }
+                /// @ast-id 89272 @src 88:1796:1958  "function _checkOwner() internal view virtual {..."
+                function fun_checkOwner()
+                {
+                    /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                    let value := and(sload(/** @src 88:1710:1716  "_owner" */ 0x00), /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0xffffffffffffffffffffffffffffffffffffffff)
+                    /// @src 88:1851:1952  "if (owner() != _msgSender()) {..."
+                    if /** @src 88:1855:1878  "owner() != _msgSender()" */ iszero(eq(/** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ value, /** @src 98:735:745  "msg.sender" */ caller()))
+                    /// @src 88:1851:1952  "if (owner() != _msgSender()) {..."
+                    {
+                        /// @src 88:1901:1941  "OwnableUnauthorizedAccount(_msgSender())"
+                        let _1 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(64)
+                        /// @src 88:1901:1941  "OwnableUnauthorizedAccount(_msgSender())"
+                        mstore(_1, 7938186097999196165550678859506685896924014503924332068426884830790147899392)
+                        /// @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..."
+                        mstore(/** @src 88:1901:1941  "OwnableUnauthorizedAccount(_msgSender())" */ add(_1, 4), /** @src 98:735:745  "msg.sender" */ caller())
+                        /// @src 88:1901:1941  "OwnableUnauthorizedAccount(_msgSender())"
+                        revert(_1, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 36)
+                    }
+                }
+                /// @ast-id 96909 @src 123:7810:8041  "function safeTransfer(..."
+                function fun_safeTransfer(var_token_address, var_to, var_amount)
+                {
+                    /// @src 123:7928:7981  "_makeCall(token, token.transfer.selector, to, amount)"
+                    let var_success := /** @src -1:-1:-1 */ 0
+                    /// @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    let usr$data := mload(0x40)
+                    mstore(usr$data, /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ 0xa9059cbb00000000000000000000000000000000000000000000000000000000)
+                    /// @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..."
+                    mstore(add(usr$data, 0x04), var_to)
+                    mstore(add(usr$data, 0x24), var_amount)
+                    var_success := call(gas(), var_token_address, /** @src -1:-1:-1 */ 0, /** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ usr$data, 0x44, /** @src -1:-1:-1 */ 0, /** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x20)
+                    if var_success
+                    {
+                        switch returndatasize()
+                        case 0 {
+                            var_success := iszero(iszero(extcodesize(var_token_address)))
+                        }
+                        default {
+                            var_success := and(gt(returndatasize(), 31), eq(mload(/** @src -1:-1:-1 */ 0), /** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 1))
+                        }
+                    }
+                    /// @src 123:7923:8035  "if (!_makeCall(token, token.transfer.selector, to, amount)) {..."
+                    if /** @src 123:7927:7981  "!_makeCall(token, token.transfer.selector, to, amount)" */ iszero(/** @src 123:7928:7981  "_makeCall(token, token.transfer.selector, to, amount)" */ var_success)
+                    /// @src 123:7923:8035  "if (!_makeCall(token, token.transfer.selector, to, amount)) {..."
+                    {
+                        /// @src 123:8004:8024  "SafeTransferFailed()"
+                        let _1 := /** @src 81:762:4894  "contract FeeBank is IFeeBank, Ownable {..." */ mload(/** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x40)
+                        /// @src 123:8004:8024  "SafeTransferFailed()"
+                        mstore(_1, 113755469973488008261891852925509130495932403331355224139077055273297483137024)
+                        revert(_1, /** @src 123:23337:23941  "assembly (\"memory-safe\") { // solhint-disable-line no-inline-assembly..." */ 0x04)
+                    }
+                }
+            }
+            data ".metadata" hex"a2646970667358221220dceb55796c77dfb08a4f90cae9fbee1ef2e9d44e0b7bc26da333d2105f12185a64736f6c63430008170033"
+        }
+    }
+}

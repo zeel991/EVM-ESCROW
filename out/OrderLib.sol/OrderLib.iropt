@@ -1,0 +1,25 @@
+/// @use-src 64:"dependencies/limit-order-protocol-4.3.2/contracts/OrderLib.sol"
+object "OrderLib_83940" {
+    code {
+        {
+            /// @src 64:769:6997  "library OrderLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("OrderLib_83940_deployed")
+            codecopy(_1, dataoffset("OrderLib_83940_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 64:"dependencies/limit-order-protocol-4.3.2/contracts/OrderLib.sol"
+    object "OrderLib_83940_deployed" {
+        code {
+            {
+                /// @src 64:769:6997  "library OrderLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220e5936537a256188249f32b7da894c2b86153ff04977acdfef49f4a2981b94e6364736f6c63430008170033"
+    }
+}

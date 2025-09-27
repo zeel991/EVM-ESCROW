@@ -1,0 +1,718 @@
+/// @use-src 30:"dependencies/cross-chain-swap-1/lib/forge-std/src/interfaces/IERC20.sol", 33:"dependencies/cross-chain-swap-1/lib/forge-std/src/mocks/MockERC20.sol"
+object "MockERC20_29644" {
+    code {
+        {
+            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("MockERC20_29644_deployed")
+            codecopy(_1, dataoffset("MockERC20_29644_deployed"), _2)
+            return(_1, _2)
+        }
+    }
+    /// @use-src 33:"dependencies/cross-chain-swap-1/lib/forge-std/src/mocks/MockERC20.sol"
+    object "MockERC20_29644_deployed" {
+        code {
+            {
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                let _1 := memoryguard(0x80)
+                let _2 := 64
+                mstore(_2, _1)
+                let _3 := 4
+                if iszero(lt(calldatasize(), _3))
+                {
+                    switch shr(224, calldataload(0))
+                    case 0x06fdde03 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        finalize_allocation(_1, sub(abi_encode_string_storage(_1), _1))
+                        let memPos := mload(_2)
+                        return(memPos, sub(abi_encode_string(memPos, _1), memPos))
+                    }
+                    case 0x095ea7b3 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0 := abi_decode_address()
+                        let value := calldataload(36)
+                        mstore(0, /** @src 33:3167:3177  "msg.sender" */ caller())
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(32, /** @src 33:3156:3166  "_allowance" */ 0x05)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let _4 := keccak256(0, _2)
+                        let _5 := and(value0, 0xffffffffffffffffffffffffffffffffffffffff)
+                        mstore(0, _5)
+                        mstore(32, _4)
+                        sstore(keccak256(0, _2), value)
+                        /// @src 33:3212:3249  "Approval(msg.sender, spender, amount)"
+                        let _6 := /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ mload(_2)
+                        mstore(_6, value)
+                        /// @src 33:3212:3249  "Approval(msg.sender, spender, amount)"
+                        log3(_6, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 32, /** @src 33:3212:3249  "Approval(msg.sender, spender, amount)" */ 0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925, /** @src 33:3167:3177  "msg.sender" */ caller(), /** @src 33:3212:3249  "Approval(msg.sender, spender, amount)" */ _5)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let memPos_1 := mload(_2)
+                        mstore(memPos_1, 1)
+                        return(memPos_1, 32)
+                    }
+                    case 0x1624f6c6 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 96) { revert(0, 0) }
+                        let offset := calldataload(_3)
+                        let _7 := 0xffffffffffffffff
+                        if gt(offset, _7) { revert(0, 0) }
+                        let value0_1 := abi_decode_string(add(_3, offset), calldatasize())
+                        let offset_1 := calldataload(36)
+                        if gt(offset_1, _7) { revert(0, 0) }
+                        let value1 := abi_decode_string(add(_3, offset_1), calldatasize())
+                        let value_1 := calldataload(68)
+                        let _8 := and(value_1, 0xff)
+                        if iszero(eq(value_1, _8)) { revert(0, 0) }
+                        if iszero(/** @src 33:2610:2622  "!initialized" */ iszero(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ and(sload(/** @src 33:2611:2622  "initialized" */ 0x09), /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0xff)))
+                        {
+                            let memPtr := mload(_2)
+                            mstore(memPtr, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                            mstore(add(memPtr, _3), 32)
+                            mstore(add(memPtr, 36), 19)
+                            mstore(add(memPtr, 68), "ALREADY_INITIALIZED")
+                            revert(memPtr, 100)
+                        }
+                        let newLen := mload(value0_1)
+                        if gt(newLen, _7)
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x41)
+                            revert(0, 36)
+                        }
+                        let _9 := extract_byte_array_length(sload(0))
+                        let _10 := 31
+                        if gt(_9, _10)
+                        {
+                            mstore(0, 0)
+                            let _11 := 18569430475105882587588266137607568536673111973893317399460219858819262702947
+                            let deleteStart := add(_11, shr(5, add(newLen, _10)))
+                            if lt(newLen, 32) { deleteStart := _11 }
+                            let _12 := add(_11, shr(5, add(_9, _10)))
+                            let start := deleteStart
+                            for { } lt(start, _12) { start := add(start, 1) }
+                            { sstore(start, 0) }
+                        }
+                        let srcOffset := 0
+                        srcOffset := 32
+                        switch gt(newLen, _10)
+                        case 1 {
+                            let loopEnd := and(newLen, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)
+                            mstore(0, 0)
+                            let dstPtr := 18569430475105882587588266137607568536673111973893317399460219858819262702947
+                            let i := 0
+                            for { } lt(i, loopEnd) { i := add(i, 32) }
+                            {
+                                sstore(dstPtr, mload(add(value0_1, srcOffset)))
+                                dstPtr := add(dstPtr, 1)
+                                srcOffset := add(srcOffset, 32)
+                            }
+                            if lt(loopEnd, newLen)
+                            {
+                                let lastValue := mload(add(value0_1, srcOffset))
+                                sstore(dstPtr, and(lastValue, not(shr(and(shl(3, newLen), 248), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))))
+                            }
+                            sstore(0, add(shl(1, newLen), 1))
+                        }
+                        default {
+                            let value_2 := 0
+                            if newLen
+                            {
+                                value_2 := mload(add(value0_1, srcOffset))
+                            }
+                            sstore(0, or(and(value_2, not(shr(shl(3, newLen), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))), shl(1, newLen)))
+                        }
+                        let newLen_1 := mload(value1)
+                        if gt(newLen_1, _7)
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x41)
+                            revert(0, 36)
+                        }
+                        /// @src 33:2680:2697  "_symbol = symbol_"
+                        let _13 := 0x01
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let _14 := extract_byte_array_length(sload(/** @src 33:2680:2697  "_symbol = symbol_" */ _13))
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        if gt(_14, _10)
+                        {
+                            mstore(0, /** @src 33:2680:2697  "_symbol = symbol_" */ _13)
+                            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                            let _15 := 80084422859880547211683076133703299733277748156566366325829078699459944778998
+                            let deleteStart_1 := add(_15, shr(5, add(newLen_1, _10)))
+                            if lt(newLen_1, 32) { deleteStart_1 := _15 }
+                            let _16 := add(_15, shr(5, add(_14, _10)))
+                            let start_1 := deleteStart_1
+                            for { }
+                            lt(start_1, _16)
+                            {
+                                start_1 := add(start_1, /** @src 33:2680:2697  "_symbol = symbol_" */ _13)
+                            }
+                            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                            { sstore(start_1, 0) }
+                        }
+                        let srcOffset_1 := 0
+                        srcOffset_1 := 32
+                        switch gt(newLen_1, _10)
+                        case 1 {
+                            let loopEnd_1 := and(newLen_1, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)
+                            mstore(0, /** @src 33:2680:2697  "_symbol = symbol_" */ _13)
+                            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                            let dstPtr_1 := 80084422859880547211683076133703299733277748156566366325829078699459944778998
+                            let i_1 := 0
+                            for { } lt(i_1, loopEnd_1) { i_1 := add(i_1, 32) }
+                            {
+                                sstore(dstPtr_1, mload(add(value1, srcOffset_1)))
+                                dstPtr_1 := add(dstPtr_1, /** @src 33:2680:2697  "_symbol = symbol_" */ _13)
+                                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                                srcOffset_1 := add(srcOffset_1, 32)
+                            }
+                            if lt(loopEnd_1, newLen_1)
+                            {
+                                let lastValue_1 := mload(add(value1, srcOffset_1))
+                                sstore(dstPtr_1, and(lastValue_1, not(shr(and(shl(3, newLen_1), 248), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))))
+                            }
+                            sstore(/** @src 33:2680:2697  "_symbol = symbol_" */ _13, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ add(shl(/** @src 33:2680:2697  "_symbol = symbol_" */ _13, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ newLen_1), /** @src 33:2680:2697  "_symbol = symbol_" */ _13))
+                        }
+                        default /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        {
+                            let value_3 := 0
+                            if newLen_1
+                            {
+                                value_3 := mload(add(value1, srcOffset_1))
+                            }
+                            sstore(/** @src 33:2680:2697  "_symbol = symbol_" */ _13, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ or(and(value_3, not(shr(shl(3, newLen_1), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))), shl(/** @src 33:2680:2697  "_symbol = symbol_" */ _13, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ newLen_1)))
+                        }
+                        let _17 := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00
+                        sstore(/** @src 33:2707:2728  "_decimals = decimals_" */ 0x02, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ or(and(sload(/** @src 33:2707:2728  "_decimals = decimals_" */ 0x02), /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _17), _8))
+                        sstore(/** @src 33:2739:2772  "INITIAL_CHAIN_ID = _pureChainId()" */ 0x06, /** @src 33:7884:7937  "assembly {..." */ chainid())
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        sstore(/** @src 33:2782:2833  "INITIAL_DOMAIN_SEPARATOR = computeDomainSeparator()" */ 0x07, /** @src 33:2809:2833  "computeDomainSeparator()" */ fun_computeDomainSeparator())
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        sstore(/** @src 33:2611:2622  "initialized" */ 0x09, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ or(and(sload(/** @src 33:2611:2622  "initialized" */ 0x09), /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _17), /** @src 33:2680:2697  "_symbol = symbol_" */ _13))
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        return(0, 0)
+                    }
+                    case 0x18160ddd {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let _18 := sload(/** @src 33:1403:1415  "_totalSupply" */ 0x03)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let memPos_2 := mload(_2)
+                        mstore(memPos_2, _18)
+                        return(memPos_2, 32)
+                    }
+                    case 0x23b872dd {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 96) { revert(0, 0) }
+                        let value0_2 := abi_decode_address()
+                        let value1_1 := abi_decode_address_8758()
+                        let value_4 := calldataload(68)
+                        let _19 := 0xffffffffffffffffffffffffffffffffffffffff
+                        let _20 := and(value0_2, _19)
+                        mstore(0, _20)
+                        let _21 := 32
+                        mstore(_21, /** @src 33:3709:3719  "_allowance" */ 0x05)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let dataSlot := keccak256(0, _2)
+                        mstore(0, /** @src 33:3726:3736  "msg.sender" */ caller())
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(_21, dataSlot)
+                        let _22 := sload(keccak256(0, _2))
+                        /// @src 33:3784:3864  "if (allowed != ~uint256(0)) _allowance[from][msg.sender] = _sub(allowed, amount)"
+                        if /** @src 33:3788:3810  "allowed != ~uint256(0)" */ iszero(eq(_22, /** @src 33:3799:3810  "~uint256(0)" */ 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff))
+                        /// @src 33:3784:3864  "if (allowed != ~uint256(0)) _allowance[from][msg.sender] = _sub(allowed, amount)"
+                        {
+                            /// @src 33:3843:3864  "_sub(allowed, amount)"
+                            let _23 := fun_sub(_22, value_4)
+                            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                            mstore(0, _20)
+                            mstore(_21, /** @src 33:3709:3719  "_allowance" */ 0x05)
+                            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                            let _24 := keccak256(0, _2)
+                            mstore(0, /** @src 33:3726:3736  "msg.sender" */ caller())
+                            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                            mstore(_21, _24)
+                            sstore(keccak256(0, _2), _23)
+                        }
+                        mstore(0, _20)
+                        mstore(_21, _3)
+                        /// @src 33:3894:3924  "_sub(_balanceOf[from], amount)"
+                        let _25 := fun_sub(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ sload(keccak256(0, _2)), /** @src 33:3894:3924  "_sub(_balanceOf[from], amount)" */ value_4)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(0, _20)
+                        mstore(_21, _3)
+                        sstore(keccak256(0, _2), _25)
+                        let _26 := and(value1_1, _19)
+                        mstore(0, _26)
+                        /// @src 33:3951:3979  "_add(_balanceOf[to], amount)"
+                        let _27 := fun_add(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ sload(keccak256(0, _2)), /** @src 33:3951:3979  "_add(_balanceOf[to], amount)" */ value_4)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(0, _26)
+                        mstore(_21, _3)
+                        sstore(keccak256(0, _2), _27)
+                        /// @src 33:3995:4021  "Transfer(from, to, amount)"
+                        let _28 := /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ mload(_2)
+                        mstore(_28, value_4)
+                        /// @src 33:3995:4021  "Transfer(from, to, amount)"
+                        log3(_28, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _21, /** @src 33:3995:4021  "Transfer(from, to, amount)" */ 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef, _20, _26)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let memPos_3 := mload(_2)
+                        mstore(memPos_3, 1)
+                        return(memPos_3, _21)
+                    }
+                    case 0x313ce567 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let value_5 := and(sload(/** @src 33:953:962  "_decimals" */ 0x02), /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0xff)
+                        let memPos_4 := mload(_2)
+                        mstore(memPos_4, value_5)
+                        return(memPos_4, 32)
+                    }
+                    case 0x3644e515 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let ret := fun_DOMAIN_SEPARATOR()
+                        let memPos_5 := mload(_2)
+                        mstore(memPos_5, ret)
+                        return(memPos_5, 32)
+                    }
+                    case 0x70a08231 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        mstore(0, and(abi_decode_address(), 0xffffffffffffffffffffffffffffffffffffffff))
+                        mstore(32, _3)
+                        let _29 := sload(keccak256(0, _2))
+                        let memPos_6 := mload(_2)
+                        mstore(memPos_6, _29)
+                        return(memPos_6, 32)
+                    }
+                    case 0x7ecebe00 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 32) { revert(0, 0) }
+                        mstore(0, and(abi_decode_address(), 0xffffffffffffffffffffffffffffffffffffffff))
+                        mstore(32, /** @src 33:1970:2011  "mapping(address => uint256) public nonces" */ 8)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let _30 := sload(keccak256(0, _2))
+                        let memPos_7 := mload(_2)
+                        mstore(memPos_7, _30)
+                        return(memPos_7, 32)
+                    }
+                    case 0x95d89b41 {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        let memPtr_1 := mload(_2)
+                        let ret_1 := 0
+                        /// @src 33:857:864  "_symbol"
+                        let _31 := 0x01
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let slotValue := sload(/** @src 33:857:864  "_symbol" */ 0x01)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let length := extract_byte_array_length(slotValue)
+                        mstore(memPtr_1, length)
+                        let _32 := 0x20
+                        switch and(slotValue, /** @src 33:857:864  "_symbol" */ 0x01)
+                        case /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0 {
+                            mstore(add(memPtr_1, 0x20), and(slotValue, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00))
+                            ret_1 := add(add(memPtr_1, shl(5, iszero(iszero(length)))), 0x20)
+                        }
+                        case 1 {
+                            mstore(0, /** @src 33:857:864  "_symbol" */ 0x01)
+                            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                            let dataPos := 80084422859880547211683076133703299733277748156566366325829078699459944778998
+                            let i_2 := 0
+                            for { } lt(i_2, length) { i_2 := add(i_2, _32) }
+                            {
+                                mstore(add(add(memPtr_1, i_2), _32), sload(dataPos))
+                                dataPos := add(dataPos, /** @src 33:857:864  "_symbol" */ _31)
+                            }
+                            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                            ret_1 := add(add(memPtr_1, i_2), 0x20)
+                        }
+                        finalize_allocation(memPtr_1, sub(ret_1, memPtr_1))
+                        let memPos_8 := mload(_2)
+                        return(memPos_8, sub(abi_encode_string(memPos_8, memPtr_1), memPos_8))
+                    }
+                    case 0xa9059cbb {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0_3 := abi_decode_address()
+                        let value_6 := calldataload(36)
+                        mstore(0, /** @src 33:3420:3430  "msg.sender" */ caller())
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(32, _3)
+                        /// @src 33:3404:3440  "_sub(_balanceOf[msg.sender], amount)"
+                        let _33 := fun_sub(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ sload(keccak256(0, _2)), /** @src 33:3404:3440  "_sub(_balanceOf[msg.sender], amount)" */ value_6)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(0, /** @src 33:3420:3430  "msg.sender" */ caller())
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(32, _3)
+                        sstore(keccak256(0, _2), _33)
+                        let _34 := and(value0_3, 0xffffffffffffffffffffffffffffffffffffffff)
+                        mstore(0, _34)
+                        /// @src 33:3467:3495  "_add(_balanceOf[to], amount)"
+                        let _35 := fun_add(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ sload(keccak256(0, _2)), /** @src 33:3467:3495  "_add(_balanceOf[to], amount)" */ value_6)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(0, _34)
+                        mstore(32, _3)
+                        sstore(keccak256(0, _2), _35)
+                        /// @src 33:3511:3543  "Transfer(msg.sender, to, amount)"
+                        let _36 := /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ mload(_2)
+                        mstore(_36, value_6)
+                        /// @src 33:3511:3543  "Transfer(msg.sender, to, amount)"
+                        log3(_36, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 32, /** @src 33:3511:3543  "Transfer(msg.sender, to, amount)" */ 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef, /** @src 33:3420:3430  "msg.sender" */ caller(), /** @src 33:3511:3543  "Transfer(msg.sender, to, amount)" */ _34)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let memPos_9 := mload(_2)
+                        mstore(memPos_9, 1)
+                        return(memPos_9, 32)
+                    }
+                    case 0xd505accf {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 224) { revert(0, 0) }
+                        let value0_4 := abi_decode_address()
+                        let value1_2 := abi_decode_address_8758()
+                        let value_7 := calldataload(68)
+                        let value_8 := calldataload(100)
+                        let value_9 := calldataload(132)
+                        let _37 := and(value_9, 0xff)
+                        if iszero(eq(value_9, _37)) { revert(0, 0) }
+                        if /** @src 33:4404:4431  "deadline >= block.timestamp" */ lt(value_8, /** @src 33:4416:4431  "block.timestamp" */ timestamp())
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        {
+                            let memPtr_2 := mload(_2)
+                            mstore(memPtr_2, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                            mstore(add(memPtr_2, _3), 32)
+                            mstore(add(memPtr_2, 36), 23)
+                            mstore(add(memPtr_2, 68), "PERMIT_DEADLINE_EXPIRED")
+                            revert(memPtr_2, 100)
+                        }
+                        /// @src 33:4617:4635  "DOMAIN_SEPARATOR()"
+                        let expr := fun_DOMAIN_SEPARATOR()
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let _38 := 0xffffffffffffffffffffffffffffffffffffffff
+                        let _39 := and(value0_4, _38)
+                        mstore(0, _39)
+                        let _40 := 32
+                        mstore(_40, /** @src 33:5026:5032  "nonces" */ 0x08)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let dataSlot_1 := keccak256(0, _2)
+                        let _41 := sload(/** @src 33:5026:5041  "nonces[owner]++" */ dataSlot_1)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        if eq(_41, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x11)
+                            revert(0, 36)
+                        }
+                        sstore(dataSlot_1, add(_41, 1))
+                        /// @src 33:4692:5105  "abi.encode(..."
+                        let expr_mpos := /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ mload(_2)
+                        /// @src 33:4692:5105  "abi.encode(..."
+                        let _42 := add(expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _40)
+                        mstore(_42, /** @src 33:4732:4889  "keccak256(..." */ 0x6e71edae12b1b97f4d1f60370fef10105fa2faae0126114a169c64845d6126c9)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(add(/** @src 33:4692:5105  "abi.encode(..." */ expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _2), _39)
+                        let _43 := and(value1_2, _38)
+                        mstore(add(/** @src 33:4692:5105  "abi.encode(..." */ expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 96), _43)
+                        mstore(add(/** @src 33:4692:5105  "abi.encode(..." */ expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 128), value_7)
+                        mstore(add(/** @src 33:4692:5105  "abi.encode(..." */ expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 160), _41)
+                        mstore(add(/** @src 33:4692:5105  "abi.encode(..." */ expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 192), value_8)
+                        /// @src 33:4692:5105  "abi.encode(..."
+                        mstore(expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 192)
+                        let newFreePtr := add(expr_mpos, 224)
+                        let _44 := 0xffffffffffffffff
+                        if or(gt(newFreePtr, _44), lt(newFreePtr, expr_mpos))
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x41)
+                            revert(0, 0x24)
+                        }
+                        mstore(_2, newFreePtr)
+                        /// @src 33:4657:5127  "keccak256(..."
+                        let expr_1 := keccak256(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _42, mload(/** @src 33:4657:5127  "keccak256(..." */ expr_mpos))
+                        /// @src 33:4547:5145  "abi.encodePacked(..."
+                        let _45 := add(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ expr_mpos, /** @src 33:4547:5145  "abi.encodePacked(..." */ 256)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(_45, 0x1901000000000000000000000000000000000000000000000000000000000000)
+                        mstore(add(expr_mpos, 258), expr)
+                        mstore(add(expr_mpos, 290), expr_1)
+                        /// @src 33:4547:5145  "abi.encodePacked(..."
+                        mstore(newFreePtr, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 66)
+                        let newFreePtr_1 := add(expr_mpos, 352)
+                        if or(gt(newFreePtr_1, _44), lt(newFreePtr_1, newFreePtr))
+                        {
+                            mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                            mstore(_3, 0x41)
+                            revert(0, 0x24)
+                        }
+                        mstore(_2, newFreePtr_1)
+                        mstore(newFreePtr_1, /** @src 33:4520:5159  "keccak256(..." */ keccak256(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _45, mload(/** @src 33:4520:5159  "keccak256(..." */ newFreePtr)))
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        mstore(add(expr_mpos, 384), _37)
+                        mstore(add(expr_mpos, 416), calldataload(164))
+                        mstore(add(expr_mpos, 448), calldataload(196))
+                        /// @src 33:4497:5214  "ecrecover(..."
+                        mstore(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0, 0)
+                        /// @src 33:4497:5214  "ecrecover(..."
+                        if iszero(staticcall(gas(), /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 1, /** @src 33:4497:5214  "ecrecover(..." */ newFreePtr_1, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 128, 0, _40))
+                        /// @src 33:4497:5214  "ecrecover(..."
+                        {
+                            /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                            let pos := mload(_2)
+                            returndatacopy(pos, 0, returndatasize())
+                            revert(pos, returndatasize())
+                        }
+                        /// @src 33:5233:5263  "recoveredAddress != address(0)"
+                        let _46 := /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ and(/** @src 33:4497:5214  "ecrecover(..." */ mload(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0), _38)
+                        /// @src 33:5233:5292  "recoveredAddress != address(0) && recoveredAddress == owner"
+                        let expr_2 := /** @src 33:5233:5263  "recoveredAddress != address(0)" */ iszero(iszero(_46))
+                        /// @src 33:5233:5292  "recoveredAddress != address(0) && recoveredAddress == owner"
+                        if expr_2
+                        {
+                            expr_2 := /** @src 33:5267:5292  "recoveredAddress == owner" */ eq(_46, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _39)
+                        }
+                        if iszero(expr_2)
+                        {
+                            let memPtr_3 := mload(_2)
+                            mstore(memPtr_3, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                            mstore(add(memPtr_3, _3), _40)
+                            mstore(add(memPtr_3, 36), 14)
+                            mstore(add(memPtr_3, 68), "INVALID_SIGNER")
+                            revert(memPtr_3, 100)
+                        }
+                        mstore(0, _46)
+                        mstore(_40, /** @src 33:5322:5332  "_allowance" */ 0x05)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let _47 := keccak256(0, _2)
+                        mstore(0, _43)
+                        mstore(_40, _47)
+                        sstore(keccak256(0, _2), value_7)
+                        /// @src 33:5383:5414  "Approval(owner, spender, value)"
+                        let _48 := /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ mload(_2)
+                        mstore(_48, value_7)
+                        /// @src 33:5383:5414  "Approval(owner, spender, value)"
+                        log3(_48, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _40, /** @src 33:5383:5414  "Approval(owner, spender, value)" */ 0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925, _39, _43)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        return(0, 0)
+                    }
+                    case 0xdd62ed3e {
+                        if callvalue() { revert(0, 0) }
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), _2) { revert(0, 0) }
+                        let value0_5 := abi_decode_address()
+                        let value1_3 := abi_decode_address_8758()
+                        let _49 := 0xffffffffffffffffffffffffffffffffffffffff
+                        mstore(0, and(value0_5, _49))
+                        mstore(32, /** @src 33:1659:1669  "_allowance" */ 0x05)
+                        /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                        let _50 := keccak256(0, _2)
+                        mstore(0, and(value1_3, _49))
+                        mstore(32, _50)
+                        let _51 := sload(keccak256(0, _2))
+                        let memPos_10 := mload(_2)
+                        mstore(memPos_10, _51)
+                        return(memPos_10, 32)
+                    }
+                }
+                revert(0, 0)
+            }
+            function abi_encode_string(headStart, value0) -> tail
+            {
+                let _1 := 32
+                mstore(headStart, 32)
+                let length := mload(value0)
+                mstore(add(headStart, 32), length)
+                let i := 0
+                for { } lt(i, length) { i := add(i, _1) }
+                {
+                    mstore(add(add(headStart, i), 64), mload(add(add(value0, i), _1)))
+                }
+                mstore(add(add(headStart, length), 64), 0)
+                tail := add(add(headStart, and(add(length, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)), 64)
+            }
+            function abi_decode_address() -> value
+            {
+                value := calldataload(4)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+            }
+            function abi_decode_address_8758() -> value
+            {
+                value := calldataload(36)
+                if iszero(eq(value, and(value, 0xffffffffffffffffffffffffffffffffffffffff))) { revert(0, 0) }
+            }
+            function finalize_allocation(memPtr, size)
+            {
+                let newFreePtr := add(memPtr, and(add(size, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0))
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function abi_decode_string(offset, end) -> array
+            {
+                if iszero(slt(add(offset, 0x1f), end)) { revert(0, 0) }
+                let _1 := calldataload(offset)
+                if gt(_1, 0xffffffffffffffff)
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0x24)
+                }
+                let memPtr := mload(64)
+                finalize_allocation(memPtr, add(and(add(_1, 0x1f), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0), 0x20))
+                mstore(memPtr, _1)
+                if gt(add(add(offset, _1), 0x20), end)
+                {
+                    revert(/** @src -1:-1:-1 */ 0, 0)
+                }
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                calldatacopy(add(memPtr, 0x20), add(offset, 0x20), _1)
+                mstore(add(add(memPtr, _1), 0x20), /** @src -1:-1:-1 */ 0)
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                array := memPtr
+            }
+            function extract_byte_array_length(data) -> length
+            {
+                length := shr(1, data)
+                let outOfPlaceEncoding := and(data, 1)
+                if iszero(outOfPlaceEncoding) { length := and(length, 0x7f) }
+                if eq(outOfPlaceEncoding, lt(length, 32))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x22)
+                    revert(0, 0x24)
+                }
+            }
+            function abi_encode_string_storage(pos) -> ret
+            {
+                let slotValue := sload(0)
+                let length := extract_byte_array_length(slotValue)
+                mstore(pos, length)
+                let _1 := 0x20
+                let _2 := 1
+                switch and(slotValue, 1)
+                case 0 {
+                    mstore(add(pos, 0x20), and(slotValue, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00))
+                    ret := add(add(pos, shl(5, iszero(iszero(length)))), 0x20)
+                }
+                case 1 {
+                    mstore(0, 0)
+                    let dataPos := 18569430475105882587588266137607568536673111973893317399460219858819262702947
+                    let i := 0
+                    for { } lt(i, length) { i := add(i, _1) }
+                    {
+                        mstore(add(add(pos, i), _1), sload(dataPos))
+                        dataPos := add(dataPos, _2)
+                    }
+                    ret := add(add(pos, i), 0x20)
+                }
+            }
+            /// @ast-id 29458 @src 33:5427:5605  "function DOMAIN_SEPARATOR() public view virtual returns (bytes32) {..."
+            function fun_DOMAIN_SEPARATOR() -> var
+            {
+                /// @src 33:5510:5544  "_pureChainId() == INITIAL_CHAIN_ID"
+                let expr := eq(/** @src 33:7884:7937  "assembly {..." */ chainid(), /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ sload(/** @src 33:5528:5544  "INITIAL_CHAIN_ID" */ 0x06))
+                /// @src 33:5510:5598  "_pureChainId() == INITIAL_CHAIN_ID ? INITIAL_DOMAIN_SEPARATOR : computeDomainSeparator()"
+                let expr_1 := /** @src -1:-1:-1 */ 0
+                /// @src 33:5510:5598  "_pureChainId() == INITIAL_CHAIN_ID ? INITIAL_DOMAIN_SEPARATOR : computeDomainSeparator()"
+                switch expr
+                case 0 {
+                    expr_1 := /** @src 33:5574:5598  "computeDomainSeparator()" */ fun_computeDomainSeparator()
+                }
+                default /// @src 33:5510:5598  "_pureChainId() == INITIAL_CHAIN_ID ? INITIAL_DOMAIN_SEPARATOR : computeDomainSeparator()"
+                {
+                    expr_1 := /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ sload(/** @src 33:5547:5571  "INITIAL_DOMAIN_SEPARATOR" */ 0x07)
+                }
+                /// @src 33:5503:5598  "return _pureChainId() == INITIAL_CHAIN_ID ? INITIAL_DOMAIN_SEPARATOR : computeDomainSeparator()"
+                var := expr_1
+            }
+            /// @ast-id 29488 @src 33:5611:6015  "function computeDomainSeparator() internal view virtual returns (bytes32) {..."
+            function fun_computeDomainSeparator() -> var
+            {
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                let memPtr := mload(64)
+                finalize_allocation(memPtr, sub(abi_encode_string_storage(memPtr), memPtr))
+                /// @src 33:5866:5889  "keccak256(bytes(_name))"
+                let expr := keccak256(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ add(/** @src 33:5866:5889  "keccak256(bytes(_name))" */ memPtr, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0x20), mload(/** @src 33:5866:5889  "keccak256(bytes(_name))" */ memPtr))
+                /// @src 33:5725:5998  "abi.encode(..."
+                let expr_mpos := /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ mload(64)
+                /// @src 33:5725:5998  "abi.encode(..."
+                let _1 := add(expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0x20)
+                mstore(_1, /** @src 33:5753:5848  "keccak256(\"EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)\")" */ 0x8b73c3c69bb8fe3d512ecc4cf759cc79239f7b179b0ffacaa9a75d522b39400f)
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                mstore(add(/** @src 33:5725:5998  "abi.encode(..." */ expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 64), expr)
+                mstore(add(/** @src 33:5725:5998  "abi.encode(..." */ expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 96), /** @src 33:5907:5921  "keccak256(\"1\")" */ 0xc89efdaa54c0f20c7adf612882df0950f5a951637e0307cdcb4c672f298b8bc6)
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                mstore(add(/** @src 33:5725:5998  "abi.encode(..." */ expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 128), /** @src 33:7884:7937  "assembly {..." */ chainid())
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                mstore(add(/** @src 33:5725:5998  "abi.encode(..." */ expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 160), /** @src 33:5979:5983  "this" */ address())
+                /// @src 33:5725:5998  "abi.encode(..."
+                mstore(expr_mpos, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 160)
+                let newFreePtr := add(expr_mpos, 192)
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, expr_mpos))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+                /// @src 33:5695:6008  "return keccak256(..."
+                var := /** @src 33:5702:6008  "keccak256(..." */ keccak256(/** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ _1, mload(/** @src 33:5702:6008  "keccak256(..." */ expr_mpos))
+            }
+            /// @ast-id 29604 @src 33:7038:7192  "function _sub(uint256 a, uint256 b) internal pure returns (uint256) {..."
+            function fun_sub(var_a, var_b) -> var
+            {
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                if /** @src 33:7124:7130  "a >= b" */ lt(var_a, var_b)
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                {
+                    let memPtr := mload(64)
+                    mstore(memPtr, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                    mstore(add(memPtr, 4), 32)
+                    mstore(add(memPtr, 36), 28)
+                    mstore(add(memPtr, 68), "ERC20: subtraction underflow")
+                    revert(memPtr, 100)
+                }
+                let diff := sub(var_a, var_b)
+                if gt(diff, var_a)
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x11)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0x24)
+                }
+                /// @src 33:7173:7185  "return a - b"
+                var := diff
+            }
+            /// @ast-id 29583 @src 33:6859:7032  "function _add(uint256 a, uint256 b) internal pure returns (uint256) {..."
+            function fun_add(var_a, var_b) -> var
+            {
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                let sum := add(var_a, var_b)
+                if gt(var_a, sum)
+                {
+                    mstore(/** @src -1:-1:-1 */ 0, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x11)
+                    revert(/** @src -1:-1:-1 */ 0, /** @src 33:369:8319  "contract MockERC20 is IERC20 {..." */ 0x24)
+                }
+                if /** @src 33:6972:6978  "c >= a" */ lt(sum, var_a)
+                /// @src 33:369:8319  "contract MockERC20 is IERC20 {..."
+                {
+                    let memPtr := mload(64)
+                    mstore(memPtr, 0x08c379a000000000000000000000000000000000000000000000000000000000)
+                    mstore(add(memPtr, 4), 32)
+                    mstore(add(memPtr, 36), 24)
+                    mstore(add(memPtr, 68), "ERC20: addition overflow")
+                    revert(memPtr, 100)
+                }
+                /// @src 33:7017:7025  "return c"
+                var := sum
+            }
+        }
+        data ".metadata" hex"a26469706673582212202e16478563547eef176903245b10dc470aac0dacc1b020f2c8e98ef5d76fbf5a64736f6c63430008170033"
+    }
+}

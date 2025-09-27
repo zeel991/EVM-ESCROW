@@ -1,0 +1,25 @@
+/// @use-src 112:"dependencies/openzepplin-contracts-1/contracts/utils/math/Math.sol"
+object "Math_94210" {
+    code {
+        {
+            /// @src 112:281:26945  "library Math {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("Math_94210_deployed")
+            codecopy(_1, dataoffset("Math_94210_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 112:"dependencies/openzepplin-contracts-1/contracts/utils/math/Math.sol"
+    object "Math_94210_deployed" {
+        code {
+            {
+                /// @src 112:281:26945  "library Math {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220087c128cda6530ac0b258e06a28b03938d2881ff49c8de9bd370115da310052264736f6c63430008170033"
+    }
+}

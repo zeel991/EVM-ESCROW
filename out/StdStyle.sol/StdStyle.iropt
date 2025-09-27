@@ -1,0 +1,25 @@
+/// @use-src 54:"dependencies/forge-std-1.9.6/src/StdStyle.sol"
+object "StdStyle_55724" {
+    code {
+        {
+            /// @src 54:100:10461  "library StdStyle {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("StdStyle_55724_deployed")
+            codecopy(_1, dataoffset("StdStyle_55724_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 54:"dependencies/forge-std-1.9.6/src/StdStyle.sol"
+    object "StdStyle_55724_deployed" {
+        code {
+            {
+                /// @src 54:100:10461  "library StdStyle {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220dc7ac5c454422ae422ce635eaf3659fe91f164b52edae1addb641f2ed56593c364736f6c63430008170033"
+    }
+}

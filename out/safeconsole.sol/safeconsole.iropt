@@ -1,0 +1,25 @@
+/// @use-src 62:"dependencies/forge-std-1.9.6/src/safeconsole.sol"
+object "safeconsole_83585" {
+    code {
+        {
+            /// @src 62:163:427534  "library safeconsole {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("safeconsole_83585_deployed")
+            codecopy(_1, dataoffset("safeconsole_83585_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 62:"dependencies/forge-std-1.9.6/src/safeconsole.sol"
+    object "safeconsole_83585_deployed" {
+        code {
+            {
+                /// @src 62:163:427534  "library safeconsole {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220d5f0094406e56070aa49455d8655edbac25a3490ba7480f66b6c8a04a350e9d064736f6c63430008170033"
+    }
+}

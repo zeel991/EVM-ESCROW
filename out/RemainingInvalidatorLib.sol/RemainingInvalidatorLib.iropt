@@ -1,0 +1,25 @@
+/// @use-src 79:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/RemainingInvalidatorLib.sol"
+object "RemainingInvalidatorLib_87416" {
+    code {
+        {
+            /// @src 79:469:3100  "library RemainingInvalidatorLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("RemainingInvalidatorLib_87416_deployed")
+            codecopy(_1, dataoffset("RemainingInvalidatorLib_87416_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 79:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/RemainingInvalidatorLib.sol"
+    object "RemainingInvalidatorLib_87416_deployed" {
+        code {
+            {
+                /// @src 79:469:3100  "library RemainingInvalidatorLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220143956d5919864bb7ac6b92fe596cc923c438f592ad76029a381a647eef90efb64736f6c63430008170033"
+    }
+}

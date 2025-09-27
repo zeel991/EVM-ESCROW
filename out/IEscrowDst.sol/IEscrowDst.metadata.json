@@ -1,0 +1,492 @@
+{
+  "compiler": {
+    "version": "0.8.23+commit.f704f362"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "InvalidCaller"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "InvalidImmutables"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "InvalidSecret"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "InvalidTime"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "NativeTokenSendingFailure"
+      },
+      {
+        "inputs": [],
+        "type": "event",
+        "name": "EscrowCancelled",
+        "anonymous": false
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "secret",
+            "type": "bytes32",
+            "indexed": false
+          }
+        ],
+        "type": "event",
+        "name": "EscrowWithdrawal",
+        "anonymous": false
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "token",
+            "type": "address",
+            "indexed": false
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256",
+            "indexed": false
+          }
+        ],
+        "type": "event",
+        "name": "FundsRescued",
+        "anonymous": false
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "FACTORY",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "PROXY_BYTECODE_HASH",
+        "outputs": [
+          {
+            "internalType": "bytes32",
+            "name": "",
+            "type": "bytes32"
+          }
+        ]
+      },
+      {
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "RESCUE_DELAY",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "struct IBaseEscrow.Immutables",
+            "name": "immutables",
+            "type": "tuple",
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "orderHash",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "hashlock",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "Address",
+                "name": "maker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "taker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "token",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "amount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "safetyDeposit",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Timelocks",
+                "name": "timelocks",
+                "type": "uint256"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "cancel"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "secret",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "struct IBaseEscrow.Immutables",
+            "name": "immutables",
+            "type": "tuple",
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "orderHash",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "hashlock",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "Address",
+                "name": "maker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "taker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "token",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "amount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "safetyDeposit",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Timelocks",
+                "name": "timelocks",
+                "type": "uint256"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "publicWithdraw"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "token",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "struct IBaseEscrow.Immutables",
+            "name": "immutables",
+            "type": "tuple",
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "orderHash",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "hashlock",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "Address",
+                "name": "maker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "taker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "token",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "amount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "safetyDeposit",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Timelocks",
+                "name": "timelocks",
+                "type": "uint256"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "rescueFunds"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "secret",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "struct IBaseEscrow.Immutables",
+            "name": "immutables",
+            "type": "tuple",
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "orderHash",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "hashlock",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "Address",
+                "name": "maker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "taker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "token",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "amount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "safetyDeposit",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Timelocks",
+                "name": "timelocks",
+                "type": "uint256"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "withdraw"
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {
+        "cancel((bytes32,bytes32,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "details": "The escrow can only be cancelled during the cancellation period. The safety deposit is sent to the caller.",
+          "params": {
+            "immutables": "The immutables of the escrow contract."
+          }
+        },
+        "publicWithdraw(bytes32,(bytes32,bytes32,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "details": "Withdrawal can only be made during the withdrawal period and with secret with hash matches the hashlock.",
+          "params": {
+            "immutables": "The immutables of the escrow contract.",
+            "secret": "The secret that unlocks the escrow."
+          }
+        },
+        "rescueFunds(address,uint256,(bytes32,bytes32,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "details": "Funds can only be rescued by the taker after the rescue delay.",
+          "params": {
+            "amount": "The amount of tokens to rescue.",
+            "immutables": "The immutables of the escrow contract.",
+            "token": "The address of the token to rescue. Zero address for native token."
+          }
+        },
+        "withdraw(bytes32,(bytes32,bytes32,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "details": "Withdrawal can only be made during the withdrawal period and with secret with hash matches the hashlock. The safety deposit is sent to the caller.",
+          "params": {
+            "immutables": "The immutables of the escrow contract.",
+            "secret": "The secret that unlocks the escrow."
+          }
+        }
+      },
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "FACTORY()": {
+          "notice": "Returns the address of the factory that created the escrow."
+        },
+        "PROXY_BYTECODE_HASH()": {
+          "notice": "Returns the bytecode hash of the proxy contract."
+        },
+        "RESCUE_DELAY()": {
+          "notice": "Returns the delay for rescuing funds from the escrow."
+        },
+        "cancel((bytes32,bytes32,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "notice": "Cancels the escrow and returns tokens to a predetermined recipient."
+        },
+        "publicWithdraw(bytes32,(bytes32,bytes32,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "notice": "Withdraws funds to maker"
+        },
+        "rescueFunds(address,uint256,(bytes32,bytes32,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "notice": "Rescues funds from the escrow."
+        },
+        "withdraw(bytes32,(bytes32,bytes32,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "notice": "Withdraws funds to a predetermined recipient."
+        }
+      },
+      "version": 1
+    }
+  },
+  "settings": {
+    "remappings": [
+      "@1inch/limit-order-protocol-contract/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "@1inch/limit-order-settlement/=dependencies/cross-chain-swap-1/lib/limit-order-settlement/",
+      "@1inch/solidity-utils/=dependencies/solidity-utils-1/",
+      "@openzeppelin/=dependencies/openzepplin-contracts-1/",
+      "cross-chain-swap-1/=dependencies/cross-chain-swap-1/",
+      "cross-chain-swap@1/=dependencies/cross-chain-swap-1/contracts/",
+      "ds-test/=dependencies/cross-chain-swap-1/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=dependencies/cross-chain-swap-1/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std-1.9.6/=dependencies/forge-std-1.9.6/src/",
+      "forge-std/=dependencies/cross-chain-swap-1/lib/forge-std/src/",
+      "forge-std@v1/=dependencies/forge-std-1.9.6/",
+      "limit-order-protocol-4.3.2/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-protocol/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "limit-order-protocol@4/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-settlement-1/=dependencies/limit-order-settlement-1/contracts/",
+      "limit-order-settlement/=dependencies/limit-order-settlement-1/",
+      "murky-1/=dependencies/murky-1/",
+      "murky/=dependencies/murky-1/",
+      "openzeppelin-contracts/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts-1/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts/=dependencies/openzepplin-contracts-1/",
+      "solidity-utils-1/=dependencies/solidity-utils-1/contracts/",
+      "solidity-utils/=dependencies/solidity-utils-1/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "dependencies/cross-chain-swap-1/contracts/interfaces/IEscrowDst.sol": "IEscrowDst"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": {
+    "dependencies/cross-chain-swap-1/contracts/interfaces/IBaseEscrow.sol": {
+      "keccak256": "0x79ac8e859e4562b08e5642a1f44b6ff9fb5d7197b8a916bc2353bc7422a241ae",
+      "urls": [
+        "bzz-raw://6ce144afed593d34eff1c7344ca7d8bb698dbc1108748457fd8c3e2fcba0ba22",
+        "dweb:/ipfs/QmSqxMBkyQfVMGw9TRoHyAgVn3JtoNpEkNCmTRL6ee2fvf"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/cross-chain-swap-1/contracts/interfaces/IEscrow.sol": {
+      "keccak256": "0x8b0063cd06290dfc5d4bb20a9bdddff356f3100bd63d5a0c3f1b8d30d028fc10",
+      "urls": [
+        "bzz-raw://78e81dc1ba169a0f328efc4824192f8906189e3cb2ed263543ecd1f9a61b7ac6",
+        "dweb:/ipfs/QmeaB5ymsLYZhUXrt4TFW6qYBPgLgUMEoAhggqAscZ2pNq"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/cross-chain-swap-1/contracts/interfaces/IEscrowDst.sol": {
+      "keccak256": "0x47e7f223fb5d3f14e66b42601ef0140be43168f8735ec685a63d5743267bd89f",
+      "urls": [
+        "bzz-raw://361250ff019f86ca38b972e3ce8a93d04d5bc29458ab90fa8e8e6dc27908d355",
+        "dweb:/ipfs/QmcUKvij9ygLt3XPXCmc9xTTpJ5HJw86YdJxeGYfBHMD4Z"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/cross-chain-swap-1/contracts/libraries/TimelocksLib.sol": {
+      "keccak256": "0xd6ad5f65d792a1bc4c40328afed51281b7855ebf69696125cbbec42b695e9379",
+      "urls": [
+        "bzz-raw://db449fb7a9bd6d334ed5aeb4e14297a729e2a97fbf20b22821e18446b67bbaf2",
+        "dweb:/ipfs/QmXUUBE2dyAF922kCaxhqDr1yL1s7t44di44ewWzEoKG3d"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/libraries/AddressLib.sol": {
+      "keccak256": "0xe860b410ed5371b9732daab80982eef0a42ae48474716a89725ca744e27b7d75",
+      "urls": [
+        "bzz-raw://3f12dfcc4aae2acb16afd6557ecbda6ec019e084463fd0fb08bc906d4416f59e",
+        "dweb:/ipfs/QmSC48i8UngVeNyHzEKPjaXAJ74sfCS9FBCyY8uH6eLEe1"
+      ],
+      "license": "MIT"
+    }
+  },
+  "version": 1
+}

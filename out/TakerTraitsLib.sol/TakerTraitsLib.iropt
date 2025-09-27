@@ -1,0 +1,25 @@
+/// @use-src 134:"src/libs/TakerTraitsLib.sol"
+object "TakerTraitsLib_100452" {
+    code {
+        {
+            /// @src 134:1299:5968  "library TakerTraitsLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("TakerTraitsLib_100452_deployed")
+            codecopy(_1, dataoffset("TakerTraitsLib_100452_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 134:"src/libs/TakerTraitsLib.sol"
+    object "TakerTraitsLib_100452_deployed" {
+        code {
+            {
+                /// @src 134:1299:5968  "library TakerTraitsLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220a7cbf48adb1349e9b3881b61e6734fc1e681c5ea3e56ec541a443baca690ca1564736f6c63430008170033"
+    }
+}

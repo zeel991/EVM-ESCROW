@@ -1,0 +1,25 @@
+/// @use-src 120:"dependencies/solidity-utils-1/contracts/libraries/AddressLib.sol"
+object "AddressLib_96356" {
+    code {
+        {
+            /// @src 120:229:2000  "library AddressLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("AddressLib_96356_deployed")
+            codecopy(_1, dataoffset("AddressLib_96356_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 120:"dependencies/solidity-utils-1/contracts/libraries/AddressLib.sol"
+    object "AddressLib_96356_deployed" {
+        code {
+            {
+                /// @src 120:229:2000  "library AddressLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212208ffb8e1a9f126a141007f5fede30b77fc9797c581fd4199066c05f517c70949964736f6c63430008170033"
+    }
+}

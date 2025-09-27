@@ -1,0 +1,25 @@
+/// @use-src 110:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/MerkleProof.sol"
+object "MerkleProof_92584" {
+    code {
+        {
+            /// @src 110:841:9262  "library MerkleProof {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("MerkleProof_92584_deployed")
+            codecopy(_1, dataoffset("MerkleProof_92584_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 110:"dependencies/openzepplin-contracts-1/contracts/utils/cryptography/MerkleProof.sol"
+    object "MerkleProof_92584_deployed" {
+        code {
+            {
+                /// @src 110:841:9262  "library MerkleProof {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212206e0adfdbf8e017e043c3a245d6909ed3a68b52cdd41aa72c3541dac140935a4464736f6c63430008170033"
+    }
+}

@@ -1,0 +1,25 @@
+/// @use-src 77:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/MakerTraitsLib.sol"
+object "MakerTraitsLib_87263" {
+    code {
+        {
+            /// @src 77:1403:8737  "library MakerTraitsLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("MakerTraitsLib_87263_deployed")
+            codecopy(_1, dataoffset("MakerTraitsLib_87263_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 77:"dependencies/limit-order-protocol-4.3.2/contracts/libraries/MakerTraitsLib.sol"
+    object "MakerTraitsLib_87263_deployed" {
+        code {
+            {
+                /// @src 77:1403:8737  "library MakerTraitsLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212200c0fba2d35d6d2b06320fd48cdd2e8a5dbab4f27c112897f37c0221f6fbcd46164736f6c63430008170033"
+    }
+}

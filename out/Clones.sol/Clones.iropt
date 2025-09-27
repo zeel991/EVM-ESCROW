@@ -1,0 +1,25 @@
+/// @use-src 92:"dependencies/openzepplin-contracts-1/contracts/proxy/Clones.sol"
+object "Clones_89674" {
+    code {
+        {
+            /// @src 92:771:5410  "library Clones {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("Clones_89674_deployed")
+            codecopy(_1, dataoffset("Clones_89674_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 92:"dependencies/openzepplin-contracts-1/contracts/proxy/Clones.sol"
+    object "Clones_89674_deployed" {
+        code {
+            {
+                /// @src 92:771:5410  "library Clones {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212203b274d365ca05c4cba5e55e7ddd7200f8d96dbbb102d94e9ab5516163f9a4efd64736f6c63430008170033"
+    }
+}

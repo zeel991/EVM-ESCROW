@@ -1,0 +1,25 @@
+/// @use-src 21:"dependencies/cross-chain-swap-1/lib/forge-std/src/StdJson.sol"
+object "stdJson_6419" {
+    code {
+        {
+            /// @src 21:830:6442  "library stdJson {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("stdJson_6419_deployed")
+            codecopy(_1, dataoffset("stdJson_6419_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 21:"dependencies/cross-chain-swap-1/lib/forge-std/src/StdJson.sol"
+    object "stdJson_6419_deployed" {
+        code {
+            {
+                /// @src 21:830:6442  "library stdJson {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220b1364b58a6bf3151b33aae1a4ceaf172546ff1911d3cb8bdc7ed0c97aea63feb64736f6c63430008170033"
+    }
+}

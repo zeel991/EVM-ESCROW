@@ -1,0 +1,977 @@
+{
+  "compiler": {
+    "version": "0.8.23+commit.f704f362"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "BadSignature"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "EpochManagerAndBitInvalidatorsAreIncompatible"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "InvalidPermit2Transfer"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "InvalidatedOrder"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "MakingAmountTooLow"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "MismatchArraysLengths"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "OrderExpired"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "OrderIsNotSuitableForMassInvalidation"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "PartialFillNotAllowed"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "PredicateIsNotTrue"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "PrivateOrder"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "ReentrancyDetected"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bool",
+            "name": "success",
+            "type": "bool"
+          },
+          {
+            "internalType": "bytes",
+            "name": "res",
+            "type": "bytes"
+          }
+        ],
+        "type": "error",
+        "name": "SimulationResults"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "SwapWithZeroAmount"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "TakingAmountExceeded"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "TakingAmountTooHigh"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "TransferFromMakerToTakerFailed"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "TransferFromTakerToMakerFailed"
+      },
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "WrongSeriesNonce"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "maker",
+            "type": "address",
+            "indexed": true
+          },
+          {
+            "internalType": "uint256",
+            "name": "slotIndex",
+            "type": "uint256",
+            "indexed": false
+          },
+          {
+            "internalType": "uint256",
+            "name": "slotValue",
+            "type": "uint256",
+            "indexed": false
+          }
+        ],
+        "type": "event",
+        "name": "BitInvalidatorUpdated",
+        "anonymous": false
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32",
+            "indexed": false
+          }
+        ],
+        "type": "event",
+        "name": "OrderCancelled",
+        "anonymous": false
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32",
+            "indexed": false
+          },
+          {
+            "internalType": "uint256",
+            "name": "remainingAmount",
+            "type": "uint256",
+            "indexed": false
+          }
+        ],
+        "type": "event",
+        "name": "OrderFilled",
+        "anonymous": false
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "maker",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "slot",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "bitInvalidatorForOrder",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "result",
+            "type": "uint256"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "MakerTraits",
+            "name": "makerTraits",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "additionalMask",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "bitsInvalidateForOrder"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "MakerTraits",
+            "name": "makerTraits",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "cancelOrder"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "MakerTraits[]",
+            "name": "makerTraits",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "bytes32[]",
+            "name": "orderHashes",
+            "type": "bytes32[]"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "cancelOrders"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "struct IOrderMixin.Order",
+            "name": "order",
+            "type": "tuple",
+            "components": [
+              {
+                "internalType": "uint256",
+                "name": "salt",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "maker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "receiver",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "makerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "takerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "makingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "takingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "MakerTraits",
+                "name": "makerTraits",
+                "type": "uint256"
+              }
+            ]
+          },
+          {
+            "internalType": "bytes",
+            "name": "signature",
+            "type": "bytes"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "TakerTraits",
+            "name": "takerTraits",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "fillContractOrder",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "makingAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "takingAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "struct IOrderMixin.Order",
+            "name": "order",
+            "type": "tuple",
+            "components": [
+              {
+                "internalType": "uint256",
+                "name": "salt",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "maker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "receiver",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "makerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "takerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "makingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "takingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "MakerTraits",
+                "name": "makerTraits",
+                "type": "uint256"
+              }
+            ]
+          },
+          {
+            "internalType": "bytes",
+            "name": "signature",
+            "type": "bytes"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "TakerTraits",
+            "name": "takerTraits",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "args",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "fillContractOrderArgs",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "makingAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "takingAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "struct IOrderMixin.Order",
+            "name": "order",
+            "type": "tuple",
+            "components": [
+              {
+                "internalType": "uint256",
+                "name": "salt",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "maker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "receiver",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "makerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "takerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "makingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "takingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "MakerTraits",
+                "name": "makerTraits",
+                "type": "uint256"
+              }
+            ]
+          },
+          {
+            "internalType": "bytes32",
+            "name": "r",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "vs",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "TakerTraits",
+            "name": "takerTraits",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "payable",
+        "type": "function",
+        "name": "fillOrder",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "makingAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "takingAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "struct IOrderMixin.Order",
+            "name": "order",
+            "type": "tuple",
+            "components": [
+              {
+                "internalType": "uint256",
+                "name": "salt",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "maker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "receiver",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "makerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "takerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "makingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "takingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "MakerTraits",
+                "name": "makerTraits",
+                "type": "uint256"
+              }
+            ]
+          },
+          {
+            "internalType": "bytes32",
+            "name": "r",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "vs",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "TakerTraits",
+            "name": "takerTraits",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "args",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "payable",
+        "type": "function",
+        "name": "fillOrderArgs",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "makingAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "takingAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "struct IOrderMixin.Order",
+            "name": "order",
+            "type": "tuple",
+            "components": [
+              {
+                "internalType": "uint256",
+                "name": "salt",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "maker",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "receiver",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "makerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "Address",
+                "name": "takerAsset",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "makingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "takingAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "MakerTraits",
+                "name": "makerTraits",
+                "type": "uint256"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "hashOrder",
+        "outputs": [
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "maker",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "rawRemainingInvalidatorForOrder",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "remainingRaw",
+            "type": "uint256"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "maker",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "orderHash",
+            "type": "bytes32"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "remainingInvalidatorForOrder",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "remaining",
+            "type": "uint256"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "name": "simulate"
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {
+        "bitInvalidatorForOrder(address,uint256)": {
+          "params": {
+            "maker": "Maker address",
+            "slot": "Slot number to return bitmask for"
+          },
+          "returns": {
+            "result": "Each bit represents whether corresponding was already invalidated"
+          }
+        },
+        "bitsInvalidateForOrder(uint256,uint256)": {
+          "params": {
+            "additionalMask": "Additional bitmask to invalidate orders",
+            "makerTraits": "Order makerTraits"
+          }
+        },
+        "cancelOrder(uint256,bytes32)": {
+          "params": {
+            "makerTraits": "Order makerTraits",
+            "orderHash": "Hash of the order to cancel"
+          }
+        },
+        "cancelOrders(uint256[],bytes32[])": {
+          "params": {
+            "makerTraits": "Orders makerTraits",
+            "orderHashes": "Hashes of the orders to cancel"
+          }
+        },
+        "fillContractOrder((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256),bytes,uint256,uint256)": {
+          "details": "See tests for examples",
+          "params": {
+            "amount": "Taker amount to fill",
+            "order": "Order quote to fill",
+            "signature": "Signature to confirm quote ownership",
+            "takerTraits": "Specifies threshold as maximum allowed takingAmount when takingAmount is zero, otherwise specifies minimum allowed makingAmount. The 2nd (0 based index) highest bit specifies whether taker wants to skip maker's permit."
+          },
+          "returns": {
+            "makingAmount": "Actual amount transferred from maker to taker",
+            "orderHash": "Hash of the filled order",
+            "takingAmount": "Actual amount transferred from taker to maker"
+          }
+        },
+        "fillContractOrderArgs((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256),bytes,uint256,uint256,bytes)": {
+          "details": "See tests for examples",
+          "params": {
+            "amount": "Taker amount to fill",
+            "args": "Arguments that are used by the taker (target, extension, interaction, permit)",
+            "order": "Order quote to fill",
+            "signature": "Signature to confirm quote ownership",
+            "takerTraits": "Specifies threshold as maximum allowed takingAmount when takingAmount is zero, otherwise specifies minimum allowed makingAmount. The 2nd (0 based index) highest bit specifies whether taker wants to skip maker's permit."
+          },
+          "returns": {
+            "makingAmount": "Actual amount transferred from maker to taker",
+            "orderHash": "Hash of the filled order",
+            "takingAmount": "Actual amount transferred from taker to maker"
+          }
+        },
+        "fillOrder((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256),bytes32,bytes32,uint256,uint256)": {
+          "params": {
+            "amount": "Taker amount to fill",
+            "order": "Order quote to fill",
+            "r": "R component of signature",
+            "takerTraits": "Specifies threshold as maximum allowed takingAmount when takingAmount is zero, otherwise specifies minimum allowed makingAmount. The 2nd (0 based index) highest bit specifies whether taker wants to skip maker's permit.",
+            "vs": "VS component of signature"
+          },
+          "returns": {
+            "makingAmount": "Actual amount transferred from maker to taker",
+            "orderHash": "Hash of the filled order",
+            "takingAmount": "Actual amount transferred from taker to maker"
+          }
+        },
+        "fillOrderArgs((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256),bytes32,bytes32,uint256,uint256,bytes)": {
+          "params": {
+            "amount": "Taker amount to fill",
+            "args": "Arguments that are used by the taker (target, extension, interaction, permit)",
+            "order": "Order quote to fill",
+            "r": "R component of signature",
+            "takerTraits": "Specifies threshold as maximum allowed takingAmount when takingAmount is zero, otherwise specifies minimum allowed makingAmount. The 2nd (0 based index) highest bit specifies whether taker wants to skip maker's permit.",
+            "vs": "VS component of signature"
+          },
+          "returns": {
+            "makingAmount": "Actual amount transferred from maker to taker",
+            "orderHash": "Hash of the filled order",
+            "takingAmount": "Actual amount transferred from taker to maker"
+          }
+        },
+        "hashOrder((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "params": {
+            "order": "Order"
+          },
+          "returns": {
+            "orderHash": "Hash of the order"
+          }
+        },
+        "rawRemainingInvalidatorForOrder(address,bytes32)": {
+          "params": {
+            "orderHash": "Hash of the order"
+          },
+          "returns": {
+            "remainingRaw": "Inverse of the remaining amount of the order if order was filled at least once, otherwise 0"
+          }
+        },
+        "remainingInvalidatorForOrder(address,bytes32)": {
+          "params": {
+            "orderHash": "Hash of the order"
+          },
+          "returns": {
+            "remaining": "Remaining amount of the order"
+          }
+        },
+        "simulate(address,bytes)": {
+          "details": "The function always reverts and returns the simulation results in revert data.",
+          "params": {
+            "data": "Data that will be passed to delegatee",
+            "target": "Addresses that will be delegated"
+          }
+        }
+      },
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "bitInvalidatorForOrder(address,uint256)": {
+          "notice": "Returns bitmask for double-spend invalidators based on lowest byte of order.info and filled quotes"
+        },
+        "bitsInvalidateForOrder(uint256,uint256)": {
+          "notice": "Cancels all quotes of the maker (works for bit-invalidating orders only)"
+        },
+        "cancelOrder(uint256,bytes32)": {
+          "notice": "Cancels order's quote"
+        },
+        "cancelOrders(uint256[],bytes32[])": {
+          "notice": "Cancels orders' quotes"
+        },
+        "fillContractOrder((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256),bytes,uint256,uint256)": {
+          "notice": "Same as `fillOrder` but uses contract-based signatures."
+        },
+        "fillContractOrderArgs((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256),bytes,uint256,uint256,bytes)": {
+          "notice": "Same as `fillContractOrder` but allows to specify arguments that are used by the taker."
+        },
+        "fillOrder((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256),bytes32,bytes32,uint256,uint256)": {
+          "notice": "Fills order's quote, fully or partially (whichever is possible)."
+        },
+        "fillOrderArgs((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256),bytes32,bytes32,uint256,uint256,bytes)": {
+          "notice": "Same as `fillOrder` but allows to specify arguments that are used by the taker."
+        },
+        "hashOrder((uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256))": {
+          "notice": "Returns order hash, hashed with limit order protocol contract EIP712"
+        },
+        "rawRemainingInvalidatorForOrder(address,bytes32)": {
+          "notice": "Returns bitmask for double-spend invalidators based on lowest byte of order.info and filled quotes"
+        },
+        "remainingInvalidatorForOrder(address,bytes32)": {
+          "notice": "Returns bitmask for double-spend invalidators based on lowest byte of order.info and filled quotes"
+        },
+        "simulate(address,bytes)": {
+          "notice": "Delegates execution to custom implementation. Could be used to validate if `transferFrom` works properly"
+        }
+      },
+      "version": 1
+    }
+  },
+  "settings": {
+    "remappings": [
+      "@1inch/limit-order-protocol-contract/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "@1inch/limit-order-settlement/=dependencies/cross-chain-swap-1/lib/limit-order-settlement/",
+      "@1inch/solidity-utils/=dependencies/solidity-utils-1/",
+      "@openzeppelin/=dependencies/openzepplin-contracts-1/",
+      "cross-chain-swap-1/=dependencies/cross-chain-swap-1/",
+      "cross-chain-swap@1/=dependencies/cross-chain-swap-1/contracts/",
+      "ds-test/=dependencies/cross-chain-swap-1/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=dependencies/cross-chain-swap-1/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std-1.9.6/=dependencies/forge-std-1.9.6/src/",
+      "forge-std/=dependencies/cross-chain-swap-1/lib/forge-std/src/",
+      "forge-std@v1/=dependencies/forge-std-1.9.6/",
+      "limit-order-protocol-4.3.2/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-protocol/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "limit-order-protocol@4/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-settlement-1/=dependencies/limit-order-settlement-1/contracts/",
+      "limit-order-settlement/=dependencies/limit-order-settlement-1/",
+      "murky-1/=dependencies/murky-1/",
+      "murky/=dependencies/murky-1/",
+      "openzeppelin-contracts/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts-1/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts/=dependencies/openzepplin-contracts-1/",
+      "solidity-utils-1/=dependencies/solidity-utils-1/contracts/",
+      "solidity-utils/=dependencies/solidity-utils-1/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "dependencies/limit-order-protocol-4.3.2/contracts/interfaces/IOrderMixin.sol": "IOrderMixin"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": {
+    "dependencies/limit-order-protocol-4.3.2/contracts/interfaces/IOrderMixin.sol": {
+      "keccak256": "0x39cfb84ae74a276eae63d7b3be898104045f98163405190227ddae3e85f6dd11",
+      "urls": [
+        "bzz-raw://a01b28e4f02c63d241ab1e2a73e3918f9c73b669f0a09346968e9bfce3145558",
+        "dweb:/ipfs/QmS4rHEKT5JJe8T7eU4ykFf1GDRnfHd68u67NHidrYpbqu"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/limit-order-protocol-4.3.2/contracts/libraries/MakerTraitsLib.sol": {
+      "keccak256": "0x9506febc99293a286356a03cb150ad82ccb88be1b4c908183e1273b41fcb902c",
+      "urls": [
+        "bzz-raw://6856cda827012834b33f95358877724322323b686f506a7ab78ab6b27e93f874",
+        "dweb:/ipfs/QmX1juk7zU59K6nmi63fz8RMEAeZvZHRUnn3JH7FEZzcyS"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/limit-order-protocol-4.3.2/contracts/libraries/TakerTraitsLib.sol": {
+      "keccak256": "0x144f154a46e8daa0fec5b8215f1d8d3b694cb939236aa7bf89976b27965c2837",
+      "urls": [
+        "bzz-raw://8f23137afedddf14558f8ed65b7ab2fbb1d9fef29d728208ed5688a7d3fcd974",
+        "dweb:/ipfs/QmfAzyJViWvYAgoSrnKHZSRx36VF8xwdLQjhEw1Y6PGok9"
+      ],
+      "license": "MIT"
+    },
+    "dependencies/solidity-utils-1/contracts/libraries/AddressLib.sol": {
+      "keccak256": "0xe860b410ed5371b9732daab80982eef0a42ae48474716a89725ca744e27b7d75",
+      "urls": [
+        "bzz-raw://3f12dfcc4aae2acb16afd6557ecbda6ec019e084463fd0fb08bc906d4416f59e",
+        "dweb:/ipfs/QmSC48i8UngVeNyHzEKPjaXAJ74sfCS9FBCyY8uH6eLEe1"
+      ],
+      "license": "MIT"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,25 @@
+/// @use-src 43:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/libraries/OffsetsLib.sol"
+object "OffsetsLib_44335" {
+    code {
+        {
+            /// @src 43:188:2109  "library OffsetsLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("OffsetsLib_44335_deployed")
+            codecopy(_1, dataoffset("OffsetsLib_44335_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 43:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/libraries/OffsetsLib.sol"
+    object "OffsetsLib_44335_deployed" {
+        code {
+            {
+                /// @src 43:188:2109  "library OffsetsLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a26469706673582212206f2d97f5a5aae6a9734257afeced25fd9ebc46eec7219ac630c16d9aca4b711764736f6c63430008170033"
+    }
+}

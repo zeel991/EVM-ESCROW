@@ -1,0 +1,25 @@
+/// @use-src 53:"dependencies/forge-std-1.9.6/src/StdStorage.sol"
+object "stdStorage_54513" {
+    code {
+        {
+            /// @src 53:12759:17840  "library stdStorage {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("stdStorage_54513_deployed")
+            codecopy(_1, dataoffset("stdStorage_54513_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 53:"dependencies/forge-std-1.9.6/src/StdStorage.sol"
+    object "stdStorage_54513_deployed" {
+        code {
+            {
+                /// @src 53:12759:17840  "library stdStorage {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220feb6853b9da273c5fb524f09fe39d0dcd5f4511698ac742087d2e8385486d15964736f6c63430008170033"
+    }
+}

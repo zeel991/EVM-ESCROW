@@ -1,0 +1,190 @@
+/// @use-src 49:"dependencies/forge-std-1.9.6/src/StdError.sol"
+object "stdError_51138" {
+    code {
+        {
+            /// @src 49:162:1012  "library stdError {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("stdError_51138_deployed")
+            codecopy(_1, dataoffset("stdError_51138_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 49:"dependencies/forge-std-1.9.6/src/StdError.sol"
+    object "stdError_51138_deployed" {
+        code {
+            {
+                /// @src 49:162:1012  "library stdError {..."
+                let _1 := memoryguard(0x80)
+                let _2 := 64
+                mstore(_2, _1)
+                if iszero(lt(calldatasize(), 4))
+                {
+                    switch shr(224, calldataload(0))
+                    case 0x05ee8612 {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 49:778:825  "abi.encodeWithSignature(\"Panic(uint256)\", 0x32)"
+                        mstore(add(_1, 0x20), 0x4e487b7100000000000000000000000000000000000000000000000000000000)
+                        /// @src 49:162:1012  "library stdError {..."
+                        mstore(/** @src 49:778:825  "abi.encodeWithSignature(\"Panic(uint256)\", 0x32)" */ add(_1, 36), /** @src 49:820:824  "0x32" */ 0x32)
+                        /// @src 49:778:825  "abi.encodeWithSignature(\"Panic(uint256)\", 0x32)"
+                        mstore(_1, 36)
+                        finalize_allocation(_1)
+                        /// @src 49:162:1012  "library stdError {..."
+                        let memPos := mload(_2)
+                        return(memPos, sub(abi_encode_bytes(memPos, _1), memPos))
+                    }
+                    case 0x10332977 {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 49:224:271  "abi.encodeWithSignature(\"Panic(uint256)\", 0x01)"
+                        let expr_mpos := /** @src 49:162:1012  "library stdError {..." */ mload(_2)
+                        /// @src 49:224:271  "abi.encodeWithSignature(\"Panic(uint256)\", 0x01)"
+                        mstore(add(expr_mpos, 0x20), 0x4e487b7100000000000000000000000000000000000000000000000000000000)
+                        /// @src 49:162:1012  "library stdError {..."
+                        mstore(/** @src 49:224:271  "abi.encodeWithSignature(\"Panic(uint256)\", 0x01)" */ add(expr_mpos, 36), /** @src 49:266:270  "0x01" */ 0x01)
+                        /// @src 49:224:271  "abi.encodeWithSignature(\"Panic(uint256)\", 0x01)"
+                        mstore(expr_mpos, 36)
+                        finalize_allocation(expr_mpos)
+                        /// @src 49:162:1012  "library stdError {..."
+                        let memPos_1 := mload(_2)
+                        return(memPos_1, sub(abi_encode_bytes(memPos_1, expr_mpos), memPos_1))
+                    }
+                    case 0x1de45560 {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 49:505:552  "abi.encodeWithSignature(\"Panic(uint256)\", 0x21)"
+                        let expr_mpos_1 := /** @src 49:162:1012  "library stdError {..." */ mload(_2)
+                        /// @src 49:505:552  "abi.encodeWithSignature(\"Panic(uint256)\", 0x21)"
+                        mstore(add(expr_mpos_1, 0x20), 0x4e487b7100000000000000000000000000000000000000000000000000000000)
+                        /// @src 49:162:1012  "library stdError {..."
+                        mstore(/** @src 49:505:552  "abi.encodeWithSignature(\"Panic(uint256)\", 0x21)" */ add(expr_mpos_1, 36), /** @src 49:547:551  "0x21" */ 0x21)
+                        /// @src 49:505:552  "abi.encodeWithSignature(\"Panic(uint256)\", 0x21)"
+                        mstore(expr_mpos_1, 36)
+                        finalize_allocation(expr_mpos_1)
+                        /// @src 49:162:1012  "library stdError {..."
+                        let memPos_2 := mload(_2)
+                        return(memPos_2, sub(abi_encode_bytes(memPos_2, expr_mpos_1), memPos_2))
+                    }
+                    case 0x8995290f {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 49:317:364  "abi.encodeWithSignature(\"Panic(uint256)\", 0x11)"
+                        let expr_mpos_2 := /** @src 49:162:1012  "library stdError {..." */ mload(_2)
+                        /// @src 49:317:364  "abi.encodeWithSignature(\"Panic(uint256)\", 0x11)"
+                        mstore(add(expr_mpos_2, 0x20), 0x4e487b7100000000000000000000000000000000000000000000000000000000)
+                        /// @src 49:162:1012  "library stdError {..."
+                        mstore(/** @src 49:317:364  "abi.encodeWithSignature(\"Panic(uint256)\", 0x11)" */ add(expr_mpos_2, 36), /** @src 49:359:363  "0x11" */ 0x11)
+                        /// @src 49:317:364  "abi.encodeWithSignature(\"Panic(uint256)\", 0x11)"
+                        mstore(expr_mpos_2, 36)
+                        finalize_allocation(expr_mpos_2)
+                        /// @src 49:162:1012  "library stdError {..."
+                        let memPos_3 := mload(_2)
+                        return(memPos_3, sub(abi_encode_bytes(memPos_3, expr_mpos_2), memPos_3))
+                    }
+                    case 0x986c5f68 {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 49:872:919  "abi.encodeWithSignature(\"Panic(uint256)\", 0x41)"
+                        let expr_mpos_3 := /** @src 49:162:1012  "library stdError {..." */ mload(_2)
+                        /// @src 49:872:919  "abi.encodeWithSignature(\"Panic(uint256)\", 0x41)"
+                        mstore(add(expr_mpos_3, 0x20), 0x4e487b7100000000000000000000000000000000000000000000000000000000)
+                        /// @src 49:162:1012  "library stdError {..."
+                        mstore(/** @src 49:872:919  "abi.encodeWithSignature(\"Panic(uint256)\", 0x41)" */ add(expr_mpos_3, 36), /** @src 49:914:918  "0x41" */ 0x41)
+                        /// @src 49:872:919  "abi.encodeWithSignature(\"Panic(uint256)\", 0x41)"
+                        mstore(expr_mpos_3, 36)
+                        finalize_allocation(expr_mpos_3)
+                        /// @src 49:162:1012  "library stdError {..."
+                        let memPos_4 := mload(_2)
+                        return(memPos_4, sub(abi_encode_bytes(memPos_4, expr_mpos_3), memPos_4))
+                    }
+                    case 0xb22dc54d {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 49:687:734  "abi.encodeWithSignature(\"Panic(uint256)\", 0x31)"
+                        let expr_mpos_4 := /** @src 49:162:1012  "library stdError {..." */ mload(_2)
+                        /// @src 49:687:734  "abi.encodeWithSignature(\"Panic(uint256)\", 0x31)"
+                        mstore(add(expr_mpos_4, 0x20), 0x4e487b7100000000000000000000000000000000000000000000000000000000)
+                        /// @src 49:162:1012  "library stdError {..."
+                        mstore(/** @src 49:687:734  "abi.encodeWithSignature(\"Panic(uint256)\", 0x31)" */ add(expr_mpos_4, 36), /** @src 49:729:733  "0x31" */ 0x31)
+                        /// @src 49:687:734  "abi.encodeWithSignature(\"Panic(uint256)\", 0x31)"
+                        mstore(expr_mpos_4, 36)
+                        finalize_allocation(expr_mpos_4)
+                        /// @src 49:162:1012  "library stdError {..."
+                        let memPos_5 := mload(_2)
+                        return(memPos_5, sub(abi_encode_bytes(memPos_5, expr_mpos_4), memPos_5))
+                    }
+                    case 0xb67689da {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 49:962:1009  "abi.encodeWithSignature(\"Panic(uint256)\", 0x51)"
+                        let expr_mpos_5 := /** @src 49:162:1012  "library stdError {..." */ mload(_2)
+                        /// @src 49:962:1009  "abi.encodeWithSignature(\"Panic(uint256)\", 0x51)"
+                        mstore(add(expr_mpos_5, 0x20), 0x4e487b7100000000000000000000000000000000000000000000000000000000)
+                        /// @src 49:162:1012  "library stdError {..."
+                        mstore(/** @src 49:962:1009  "abi.encodeWithSignature(\"Panic(uint256)\", 0x51)" */ add(expr_mpos_5, 36), /** @src 49:1004:1008  "0x51" */ 0x51)
+                        /// @src 49:962:1009  "abi.encodeWithSignature(\"Panic(uint256)\", 0x51)"
+                        mstore(expr_mpos_5, 36)
+                        finalize_allocation(expr_mpos_5)
+                        /// @src 49:162:1012  "library stdError {..."
+                        let memPos_6 := mload(_2)
+                        return(memPos_6, sub(abi_encode_bytes(memPos_6, expr_mpos_5), memPos_6))
+                    }
+                    case 0xd160e4de {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 49:601:648  "abi.encodeWithSignature(\"Panic(uint256)\", 0x22)"
+                        let expr_mpos_6 := /** @src 49:162:1012  "library stdError {..." */ mload(_2)
+                        /// @src 49:601:648  "abi.encodeWithSignature(\"Panic(uint256)\", 0x22)"
+                        mstore(add(expr_mpos_6, 0x20), 0x4e487b7100000000000000000000000000000000000000000000000000000000)
+                        /// @src 49:162:1012  "library stdError {..."
+                        mstore(/** @src 49:601:648  "abi.encodeWithSignature(\"Panic(uint256)\", 0x22)" */ add(expr_mpos_6, 36), /** @src 49:643:647  "0x22" */ 0x22)
+                        /// @src 49:601:648  "abi.encodeWithSignature(\"Panic(uint256)\", 0x22)"
+                        mstore(expr_mpos_6, 36)
+                        finalize_allocation(expr_mpos_6)
+                        /// @src 49:162:1012  "library stdError {..."
+                        let memPos_7 := mload(_2)
+                        return(memPos_7, sub(abi_encode_bytes(memPos_7, expr_mpos_6), memPos_7))
+                    }
+                    case 0xfa784a44 {
+                        if slt(add(calldatasize(), 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc), 0) { revert(0, 0) }
+                        /// @src 49:408:455  "abi.encodeWithSignature(\"Panic(uint256)\", 0x12)"
+                        let expr_mpos_7 := /** @src 49:162:1012  "library stdError {..." */ mload(_2)
+                        /// @src 49:408:455  "abi.encodeWithSignature(\"Panic(uint256)\", 0x12)"
+                        mstore(add(expr_mpos_7, 0x20), 0x4e487b7100000000000000000000000000000000000000000000000000000000)
+                        /// @src 49:162:1012  "library stdError {..."
+                        mstore(/** @src 49:408:455  "abi.encodeWithSignature(\"Panic(uint256)\", 0x12)" */ add(expr_mpos_7, 36), /** @src 49:450:454  "0x12" */ 0x12)
+                        /// @src 49:408:455  "abi.encodeWithSignature(\"Panic(uint256)\", 0x12)"
+                        mstore(expr_mpos_7, 36)
+                        finalize_allocation(expr_mpos_7)
+                        /// @src 49:162:1012  "library stdError {..."
+                        let memPos_8 := mload(_2)
+                        return(memPos_8, sub(abi_encode_bytes(memPos_8, expr_mpos_7), memPos_8))
+                    }
+                }
+                revert(0, 0)
+            }
+            function finalize_allocation(memPtr)
+            {
+                let newFreePtr := add(memPtr, 96)
+                if or(gt(newFreePtr, 0xffffffffffffffff), lt(newFreePtr, memPtr))
+                {
+                    mstore(0, 35408467139433450592217433187231851964531694900788300625387963629091585785856)
+                    mstore(4, 0x41)
+                    revert(0, 0x24)
+                }
+                mstore(64, newFreePtr)
+            }
+            function abi_encode_bytes(headStart, value0) -> tail
+            {
+                let _1 := 32
+                mstore(headStart, 32)
+                let length := mload(value0)
+                mstore(add(headStart, 32), length)
+                let i := 0
+                for { } lt(i, length) { i := add(i, _1) }
+                {
+                    mstore(add(add(headStart, i), 64), mload(add(add(value0, i), _1)))
+                }
+                mstore(add(add(headStart, length), 64), 0)
+                tail := add(add(headStart, and(add(length, 31), 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0)), 64)
+            }
+        }
+        data ".metadata" hex"a26469706673582212205eba808d0a9c4344518d1688cdb2fe4da441faba1e5497bd137a5ee72e9134b264736f6c63430008170033"
+    }
+}

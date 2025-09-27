@@ -1,0 +1,306 @@
+{
+  "compiler": {
+    "version": "0.8.23+commit.f704f362"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [],
+        "type": "error",
+        "name": "ArbitraryStaticCallFailed"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "offsets",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "and",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "arbitraryStaticCall",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "eq",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "gt",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "lt",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "not",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "offsets",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "name": "or",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ]
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {
+        "and(uint256,bytes)": {
+          "returns": {
+            "_0": "Result True if calls to all targets returned True. Otherwise, false"
+          }
+        },
+        "arbitraryStaticCall(address,bytes)": {
+          "returns": {
+            "_0": "Result Bytes transmuted to uint256"
+          }
+        },
+        "eq(uint256,bytes)": {
+          "params": {
+            "value": "Value to test"
+          },
+          "returns": {
+            "_0": "Result True if call to target returns the same value as `value`. Otherwise, false"
+          }
+        },
+        "gt(uint256,bytes)": {
+          "params": {
+            "value": "Value to test"
+          },
+          "returns": {
+            "_0": "Result True if call to target returns value which is bigger than `value`. Otherwise, false"
+          }
+        },
+        "lt(uint256,bytes)": {
+          "params": {
+            "value": "Value to test"
+          },
+          "returns": {
+            "_0": "Result True if call to target returns value which is lower than `value`. Otherwise, false"
+          }
+        },
+        "not(bytes)": {
+          "returns": {
+            "_0": "Result True if call to target returns 0. Otherwise, false"
+          }
+        },
+        "or(uint256,bytes)": {
+          "returns": {
+            "_0": "Result True if call to any target returned True. Otherwise, false"
+          }
+        }
+      },
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "and(uint256,bytes)": {
+          "notice": "Calls every target with corresponding data"
+        },
+        "arbitraryStaticCall(address,bytes)": {
+          "notice": "Performs an arbitrary call to target with data"
+        },
+        "eq(uint256,bytes)": {
+          "notice": "Calls target with specified data and tests if it's equal to the value"
+        },
+        "gt(uint256,bytes)": {
+          "notice": "Calls target with specified data and tests if it's bigger than value"
+        },
+        "lt(uint256,bytes)": {
+          "notice": "Calls target with specified data and tests if it's lower than value"
+        },
+        "not(bytes)": {
+          "notice": "Calls target with specified data and tests if it's equal to 0"
+        },
+        "or(uint256,bytes)": {
+          "notice": "Calls every target with corresponding data"
+        }
+      },
+      "version": 1
+    }
+  },
+  "settings": {
+    "remappings": [
+      "@1inch/limit-order-protocol-contract/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "@1inch/limit-order-settlement/=dependencies/cross-chain-swap-1/lib/limit-order-settlement/",
+      "@1inch/solidity-utils/=dependencies/solidity-utils-1/",
+      "@openzeppelin/=dependencies/openzepplin-contracts-1/",
+      "cross-chain-swap-1/=dependencies/cross-chain-swap-1/",
+      "cross-chain-swap@1/=dependencies/cross-chain-swap-1/contracts/",
+      "ds-test/=dependencies/cross-chain-swap-1/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=dependencies/cross-chain-swap-1/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std-1.9.6/=dependencies/forge-std-1.9.6/src/",
+      "forge-std/=dependencies/cross-chain-swap-1/lib/forge-std/src/",
+      "forge-std@v1/=dependencies/forge-std-1.9.6/",
+      "limit-order-protocol-4.3.2/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-protocol/=dependencies/cross-chain-swap-1/lib/limit-order-protocol/",
+      "limit-order-protocol@4/=dependencies/limit-order-protocol-4.3.2/contracts/",
+      "limit-order-settlement-1/=dependencies/limit-order-settlement-1/contracts/",
+      "limit-order-settlement/=dependencies/limit-order-settlement-1/",
+      "murky-1/=dependencies/murky-1/",
+      "murky/=dependencies/murky-1/",
+      "openzeppelin-contracts/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts-1/=dependencies/openzepplin-contracts-1/",
+      "openzepplin-contracts/=dependencies/openzepplin-contracts-1/",
+      "solidity-utils-1/=dependencies/solidity-utils-1/contracts/",
+      "solidity-utils/=dependencies/solidity-utils-1/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "dependencies/limit-order-protocol-4.3.2/contracts/helpers/PredicateHelper.sol": "PredicateHelper"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": {
+    "dependencies/limit-order-protocol-4.3.2/contracts/helpers/PredicateHelper.sol": {
+      "keccak256": "0xe62318715d108d282ae4ff9dc4122fbaf606228269314e762711c4054eea83d8",
+      "urls": [
+        "bzz-raw://09060bee15d87b3de592d07552fdba97121ba3726f9ce877b00329b37ec771e6",
+        "dweb:/ipfs/QmNz7JdxZd2e4NYaZXtgmenWaYmBAsL9PpqDCrmrBUNUKw"
+      ],
+      "license": "MIT"
+    }
+  },
+  "version": 1
+}

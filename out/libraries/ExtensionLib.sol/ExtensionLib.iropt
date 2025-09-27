@@ -1,0 +1,25 @@
+/// @use-src 41:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/libraries/ExtensionLib.sol"
+object "ExtensionLib_43937" {
+    code {
+        {
+            /// @src 41:245:5432  "library ExtensionLib {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("ExtensionLib_43937_deployed")
+            codecopy(_1, dataoffset("ExtensionLib_43937_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 41:"dependencies/cross-chain-swap-1/lib/limit-order-protocol/contracts/libraries/ExtensionLib.sol"
+    object "ExtensionLib_43937_deployed" {
+        code {
+            {
+                /// @src 41:245:5432  "library ExtensionLib {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220a5491dfe3c119bd2e27ba4ad0d81e8e8a5899e508c394384b3b2512ad3e8e85664736f6c63430008170033"
+    }
+}

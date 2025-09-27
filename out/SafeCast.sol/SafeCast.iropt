@@ -1,0 +1,25 @@
+/// @use-src 113:"dependencies/openzepplin-contracts-1/contracts/utils/math/SafeCast.sol"
+object "SafeCast_95975" {
+    code {
+        {
+            /// @src 113:769:34969  "library SafeCast {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("SafeCast_95975_deployed")
+            codecopy(_1, dataoffset("SafeCast_95975_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 113:"dependencies/openzepplin-contracts-1/contracts/utils/math/SafeCast.sol"
+    object "SafeCast_95975_deployed" {
+        code {
+            {
+                /// @src 113:769:34969  "library SafeCast {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220e4daf9d96380fbab92824dfde36fcf4dc643bf5091876b88c0d935bf4671545a64736f6c63430008170033"
+    }
+}

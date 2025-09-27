@@ -1,0 +1,25 @@
+/// @use-src 59:"dependencies/forge-std-1.9.6/src/console.sol"
+object "console_70343" {
+    code {
+        {
+            /// @src 59:66:69269  "library console {..."
+            let _1 := memoryguard(0x80)
+            mstore(64, _1)
+            if callvalue() { revert(0, 0) }
+            let _2 := datasize("console_70343_deployed")
+            codecopy(_1, dataoffset("console_70343_deployed"), _2)
+            setimmutable(_1, "library_deploy_address", address())
+            return(_1, _2)
+        }
+    }
+    /// @use-src 59:"dependencies/forge-std-1.9.6/src/console.sol"
+    object "console_70343_deployed" {
+        code {
+            {
+                /// @src 59:66:69269  "library console {..."
+                revert(0, 0)
+            }
+        }
+        data ".metadata" hex"a2646970667358221220dba2c31190775c850075682d94d473692b41c08b1440eadbb8a986df4c3558ce64736f6c63430008170033"
+    }
+}
